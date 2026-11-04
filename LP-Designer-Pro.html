@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LP Designer Pro v1.13</title>
+    <title>LP Designer Pro v1.14</title>
     <link rel="icon" type="image/png" href="assets/trend_watermark.png">
     <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 
@@ -1925,6 +1925,77 @@
             text-align: center;
         }
 
+        /* --- Date Lock (scoped: lp-date-lock*) --- */
+        .col-date .lp-date-lock,
+        .col-due .lp-date-lock {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .lp-date-lock > .table-input {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .lp-date-lock__btn {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            padding: 0;
+            border: none;
+            border-radius: 4px;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.15s ease, background-color 0.15s ease;
+        }
+
+        tr.matrix-row:hover .lp-date-lock__btn,
+        .lp-date-lock__btn:focus-visible {
+            opacity: 0.75;
+        }
+
+        .lp-date-lock__btn:hover {
+            opacity: 1;
+            background-color: var(--hover-bg-subtle);
+        }
+
+        .lp-date-lock__btn:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 1px;
+        }
+
+        .lp-date-lock__btn.lp-date-lock__btn--locked {
+            opacity: 1;
+            color: var(--accent-color);
+        }
+
+        .lp-date-lock.lp-date-lock--locked > .table-input:disabled {
+            background-color: rgba(37, 99, 235, 0.08);
+            color: var(--text-primary);
+            font-weight: 600;
+            cursor: not-allowed;
+            opacity: 1;
+        }
+
+        .lp-date-lock-calc input:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .manual-override-container.lp-date-lock-calc--mismatch::after {
+            background-color: #f59e0b;
+        }
+
+        .manual-override-container.lp-date-lock-calc--synced::after {
+            display: none;
+        }
+
         .manual-override-container {
             position: relative;
             display: block;
@@ -3366,6 +3437,14 @@
                                 Selected</button>
                             <button class="bulk-action-btn" onclick="executeBulkAction('updateCalc')">Update Calc
                                 Col.</button>
+                            <button type="button" class="bulk-action-btn" onclick="LPDateLock.bulkSetLock(true)"
+                                aria-label="Lock Live and Due Dates on selected rows"
+                                title="Freeze the dates on selected rows so Start Date changes won't move them">🔒 Lock
+                                Dates</button>
+                            <button type="button" class="bulk-action-btn" onclick="LPDateLock.bulkSetLock(false)"
+                                aria-label="Unlock Live and Due Dates on selected rows"
+                                title="Let the dates on selected rows follow Calc again">🔓 Unlock
+                                Dates</button>
                             <button class="bulk-action-btn" onclick="executeBulkAction('keep')">Keep Only
                                 Selected</button>
                             <button class="btn-bulk-delete" onclick="executeBulkAction('delete')">
@@ -4362,8 +4441,10 @@
                     let updatedCount = 0;
                     workspaceDataset.forEach(row => {
                         if (selectedRowIds.has(row.id)) {
-                            if (row.type !== 'Live Session' && row.dueDate) {
-                                const targetDate = new Date(row.dueDate);
+                            // Live Sessions store their date in liveSessionDate (dueDate is always blank for them)
+                            const sourceDateStr = row.type === 'Live Session' ? row.liveSessionDate : row.dueDate;
+                            if (sourceDateStr) {
+                                const targetDate = new Date(sourceDateStr);
                                 if (!isNaN(targetDate.getTime())) {
                                     const timeDiff = targetDate.getTime() - startDate.getTime();
                                     const daysDiff = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
@@ -4384,7 +4465,7 @@
                         finalizeBulkAction();
                         showCustomModal(`✅ Successfully calculated and populated Calc formulas for ${updatedCount} row(s).`, true);
                     } else {
-                        showCustomModal("No updates were made. Please make sure the selected rows have due dates populated and are not 'Live Sessions'.", true);
+                        showCustomModal("No updates were made. Please make sure the selected rows have a Due Date (or Live Session Date for Live Sessions) populated on or after the Hiring Start Date.", true);
                     }
                     return;
                 }
@@ -6129,6 +6210,12 @@
                         calcTooltip = `Manual Override. Calculated Date: ${row.originalCalculatedDueDate}`;
                     }
                     const typeStyle = getStyleRulesForCourseType(row.type);
+                    // Date Lock: lock status / Calc mismatch takes precedence over the manual-override dot
+                    const dateLockCalcStatus = LPDateLock.getCalcStatus(row);
+                    if (dateLockCalcStatus) {
+                        calcContainerClass = dateLockCalcStatus.className;
+                        calcTooltip = dateLockCalcStatus.tooltip;
+                    }
                     const selectArrowModifier = typeStyle.darkArrow ? 'table-input-darktext' : '';
 
                     tr.innerHTML = `
@@ -6163,7 +6250,7 @@
                     </select>
                 </td>
                 <td class="col-instructor"><input type="text" class="table-input ${instructorInputClass}" value="${escapeHtml(row.instructor)}" title="${escapeHtml(row.instructor)}" data-index="${idx}" data-field="instructor" placeholder="Instructor..."></td>
-                <td class="col-date"><div class="${dateContainerClass}"><input type="date" class="table-input ${dateInputClass}" value="${row.liveSessionDate}" data-index="${idx}" data-field="liveSessionDate" ${!canHaveTime && row.type !== '' ? 'disabled' : ''}></div></td>
+                <td class="col-date"><div class="${dateContainerClass} ${LPDateLock.cellClass(row, 'liveSessionDate')}"><input type="date" class="table-input ${dateInputClass}" value="${row.liveSessionDate}" data-index="${idx}" data-field="liveSessionDate" ${(!canHaveTime && row.type !== '') || LPDateLock.isFieldLocked(row, 'liveSessionDate') ? 'disabled' : ''}>${LPDateLock.renderButton(row, idx, 'liveSessionDate')}</div></td>
                 <td class="col-time">
                     <select class="table-input table-input-darktext pill-dropdown time-select ${timeInputClass}" data-index="${idx}" data-field="startTime" ${!canHaveTime && row.type !== '' ? 'disabled' : ''}>
                         <option value="">--:--</option>
@@ -6171,7 +6258,7 @@
                     </select>
                 </td>
                 <td class="col-duration"><input type="text" class="table-input ${durationInputClass}" value="${escapeHtml(row.duration)}" data-index="${idx}" data-field="duration" placeholder="0h"></td>
-                <td class="col-due"><div><input type="date" class="table-input ${dueInputClass}" value="${isLive ? '' : row.dueDate}" data-index="${idx}" data-field="dueDate" ${isLive ? 'disabled' : ''}></div></td>
+                <td class="col-due"><div class="${LPDateLock.cellClass(row, 'dueDate')}"><input type="date" class="table-input ${dueInputClass}" value="${isLive ? '' : row.dueDate}" data-index="${idx}" data-field="dueDate" ${isLive || LPDateLock.isFieldLocked(row, 'dueDate') ? 'disabled' : ''}>${LPDateLock.renderButton(row, idx, 'dueDate')}</div></td>
                 <td class="col-status">
                     <select class="table-input pill-dropdown ${statusInputClass} ${fieldsDisabledClass} ${row.eventStatus === 'Exists in Cornerstone' ? 'status-exists' : (row.eventStatus === 'Needs to be created in Cornerstone' ? 'status-needs' : '')}" data-index="${idx}" data-field="eventStatus" ${isLive ? '' : 'disabled'}>
                         <option value="" ${row.eventStatus === '' ? 'selected' : ''}>-- Select One --</option>
@@ -6190,7 +6277,7 @@
                 </td>
                 <td class="col-target"><span class="read-only-cell ${targetCellClass}" style="font-weight:600;">${escapeHtml(row.targetDateTime)}${sanityWarning}</span></td>
                 <td class="col-lp-notes"><div contenteditable="true" class="table-input content-editable-cell" data-index="${idx}" data-field="lpOwnerNotes" data-placeholder="Add Notes...">${parseRichText(row.lpOwnerNotes)}</div></td>
-                <td class="col-calc"><div class="${calcContainerClass}" data-tooltip="${calcTooltip}"><input type="text" class="table-input ${calcInputClass}" value="${escapeHtml(row.calc || '')}" data-index="${idx}" data-field="calc" placeholder="x.y"></div></td>
+                <td class="col-calc"><div class="${calcContainerClass}" data-tooltip="${calcTooltip}"><input type="text" class="table-input ${calcInputClass}" value="${escapeHtml(row.calc || '')}" data-index="${idx}" data-field="calc" placeholder="x.y" ${LPDateLock.isLocked(row) ? 'disabled aria-disabled="true"' : ''}></div></td>
             `;
                     tbody.appendChild(tr);
                 });
@@ -6198,6 +6285,157 @@
                 const table = document.getElementById('matrixTable');
                 document.getElementById('topScrollDummy').style.width = table.offsetWidth + 'px';
             }
+
+            /* =====================================================================
+               DATE LOCK MODULE
+               Freezes a row's calculated date so Start Date / Calc recalculation
+               won't move it. One lock per row, applied to whichever date Calc
+               drives: Live Date for Live Sessions, Due Date for everything else.
+               State changes go only through setLock()/release().
+               ===================================================================== */
+            const LPDateLock = (() => {
+                const LOCK_FLAG = 'isDateLocked';
+                const ICON_LOCKED = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
+                const ICON_UNLOCKED = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 7.5-2"></path></svg>';
+
+                // --- Read helpers (never mutate) ---
+                function getField(row) {
+                    if (!row) return null;
+                    return row.type === 'Live Session' ? 'liveSessionDate' : 'dueDate';
+                }
+
+                function isLocked(row) {
+                    return !!(row && row[LOCK_FLAG]);
+                }
+
+                function isFieldLocked(row, field) {
+                    return isLocked(row) && getField(row) === field;
+                }
+
+                function canLock(row) {
+                    const field = getField(row);
+                    return !!(field && row[field]);
+                }
+
+                // The lock control only appears on the Calc-driven date cell, once it has a value
+                function shouldShowControl(row, field) {
+                    return !!row && getField(row) === field && (isLocked(row) || canLock(row));
+                }
+
+                // --- Designated state handlers ---
+                function setLock(row, shouldLock) {
+                    if (!row) return false;
+                    const next = !!shouldLock && canLock(row);
+                    if (isLocked(row) === next) return false;
+                    row[LOCK_FLAG] = next;
+                    return true;
+                }
+
+                function release(row) {
+                    if (row && row[LOCK_FLAG]) row[LOCK_FLAG] = false;
+                }
+
+                // --- Render helpers (all dynamic values escaped / numeric) ---
+                function cellClass(row, field) {
+                    if (!shouldShowControl(row, field)) return '';
+                    return isFieldLocked(row, field) ? 'lp-date-lock lp-date-lock--locked' : 'lp-date-lock';
+                }
+
+                function renderButton(row, idx, field) {
+                    if (!shouldShowControl(row, field)) return '';
+                    const safeIdx = parseInt(idx, 10);
+                    if (Number.isNaN(safeIdx)) return '';
+                    const locked = isLocked(row);
+                    const label = locked
+                        ? 'Unlock date (it will follow Calc again)'
+                        : 'Lock date so Start Date changes will not move it';
+                    return `<button type="button" class="lp-date-lock__btn ${locked ? 'lp-date-lock__btn--locked' : ''}" data-lock-index="${safeIdx}" aria-pressed="${locked}" aria-label="${label}" title="${label}">${locked ? ICON_LOCKED : ICON_UNLOCKED}</button>`;
+                }
+
+                function getCalcStatus(row) {
+                    if (!isLocked(row)) return null;
+                    const lockedDate = escapeHtml(row[getField(row)] || '');
+                    const calculated = row.originalCalculatedDueDate || '';
+                    if (row.calc && calculated && calculated !== row[getField(row)]) {
+                        return {
+                            className: 'manual-override-container lp-date-lock-calc lp-date-lock-calc--mismatch',
+                            tooltip: `Date locked at ${lockedDate}. Calc would give ${escapeHtml(calculated)}. Use Update Calc Col. to re-sync Calc to the locked date.`
+                        };
+                    }
+                    return {
+                        className: 'manual-override-container lp-date-lock-calc lp-date-lock-calc--synced',
+                        tooltip: `Date locked at ${lockedDate}. Unlock the date to edit Calc.`
+                    };
+                }
+
+                // --- Actions ---
+                function toggleRow(index) {
+                    const row = workspaceDataset[index];
+                    if (!row) return;
+                    if (!isLocked(row) && !canLock(row)) return;
+                    try {
+                        recordStateSnapshot();
+                        setLock(row, !isLocked(row));
+                        runGlobalRecalculationEngine();
+                        const btn = document.querySelector(`[data-lock-index="${index}"]`);
+                        if (btn) btn.focus();
+                    } catch (err) {
+                        console.error('Date lock toggle failed:', err);
+                        showCustomModal('⚠️ Could not change the date lock for this row. Please try again.', true);
+                    }
+                }
+
+                function bulkSetLock(shouldLock) {
+                    try {
+                        if (!selectedRowIds || selectedRowIds.size === 0) return;
+                        const selectedRows = workspaceDataset.filter(row => selectedRowIds.has(row.id));
+                        const toChange = selectedRows.filter(row => isLocked(row) !== (!!shouldLock && canLock(row)));
+                        const skippedNoDate = shouldLock ? selectedRows.filter(row => !isLocked(row) && !canLock(row)).length : 0;
+
+                        if (toChange.length === 0) {
+                            const reason = shouldLock
+                                ? 'Selected rows are already locked or have no Live/Due Date to lock yet.'
+                                : 'Selected rows are already unlocked.';
+                            showCustomModal(`No changes were made. ${reason}`, true);
+                            return;
+                        }
+
+                        recordStateSnapshot();
+                        toChange.forEach(row => setLock(row, shouldLock));
+
+                        selectedRowIds.clear();
+                        updateBulkActionBar();
+                        runGlobalRecalculationEngine();
+
+                        let message = shouldLock
+                            ? `🔒 Locked dates on ${toChange.length} row(s). They won't move when the Start Date changes.`
+                            : `🔓 Unlocked dates on ${toChange.length} row(s). They will follow Calc again.`;
+                        if (skippedNoDate > 0) {
+                            message += ` ${skippedNoDate} row(s) skipped because they have no Live/Due Date yet.`;
+                        }
+                        showCustomModal(message, true);
+                    } catch (err) {
+                        console.error('Bulk date lock failed:', err);
+                        showCustomModal('⚠️ Could not update date locks. Please try again.', true);
+                    }
+                }
+
+                // Own delegated listener (keeps the existing table click handler untouched)
+                window.addEventListener('DOMContentLoaded', () => {
+                    const tbody = document.getElementById('matrixBody');
+                    if (!tbody) return;
+                    tbody.addEventListener('click', (e) => {
+                        const btn = e.target.closest('[data-lock-index]');
+                        if (!btn || !tbody.contains(btn)) return;
+                        e.preventDefault();
+                        const index = parseInt(btn.getAttribute('data-lock-index'), 10);
+                        if (Number.isNaN(index)) return;
+                        toggleRow(index);
+                    });
+                });
+
+                return { getField, isLocked, isFieldLocked, canLock, setLock, release, cellClass, renderButton, getCalcStatus, toggleRow, bulkSetLock };
+            })();
 
             function updateDueDateFromCalc(record) {
                 const startDateStr = document.getElementById('metaStartDate').value;
@@ -6211,7 +6449,7 @@
 
                 if (!startDateStr) {
                     record.originalCalculatedDueDate = '';
-                    if (!record.isDueDateOverridden) {
+                    if (!record.isDueDateOverridden && !LPDateLock.isLocked(record)) {
                         if (isLive) record.liveSessionDate = '';
                         else record.dueDate = '';
                     }
@@ -6240,7 +6478,7 @@
 
                 record.originalCalculatedDueDate = `${yyyy}-${mm}-${dd}`;
 
-                if (!record.isDueDateOverridden) {
+                if (!record.isDueDateOverridden && !LPDateLock.isLocked(record)) {
                     if (isLive) record.liveSessionDate = record.originalCalculatedDueDate;
                     else record.dueDate = record.originalCalculatedDueDate;
                 }
@@ -6398,6 +6636,8 @@
                                 record.eventStatus = ''; record.locatorNumber = '';
                             }
                             if (isLive) { record.dueDate = ''; }
+                            // Date Lock: a type change clears/moves dates, so release any lock
+                            LPDateLock.release(record);
 
                             if (record.type === 'eLearning' || record.type === 'Video') {
                                 record.instructor = 'Self-led';
@@ -7772,6 +8012,15 @@ Kind regards,`;
            RELEASE NOTES — add each new version at the TOP of this list
            ===================================================================== */
         const RELEASE_NOTES = [
+            {
+                version: '1.14',
+                date: '4 Nov 2026',
+                items: [
+                    "Date Lock: lock a row's Live Date or Due Date with the padlock in the date cell, or use Lock Dates / Unlock Dates on selected rows. Locked dates stay put when you change the Start Date or recalculate.",
+                    "Locked rows show an amber dot on Calc when it no longer matches the locked date. Use Update Calc Col. to re-sync. Changing a row's Type removes its lock.",
+                    "Update Calc Col. now includes Live Sessions, working out x.y from the Live Session Date."
+                ]
+            },
             {
                 version: '1.13',
                 date: '30 Sep 2026',
