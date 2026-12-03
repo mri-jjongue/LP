@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LP Designer Pro v1.14</title>
+    <title>LP Designer Pro v2.0</title>
     <link rel="icon" type="image/png" href="assets/trend_watermark.png">
     <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 
@@ -13,7 +13,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -3022,6 +3022,761 @@
         .delay-3 { animation-delay: 0.26s; }
         .delay-4 { animation-delay: 0.34s; }
         .delay-5 { animation-delay: 0.42s; }
+
+        /* =====================================================================
+           LP DESIGNER PRO v2 — VISUAL LAYER
+           Layered on top of the v1 stylesheet. Re-maps the v1 tokens to the
+           MRI palette, then styles the v2 layout (v2-* classes) and restyles
+           v1 components in place. No v1 selector is removed.
+           ===================================================================== */
+        :root {
+            --mri-white: #FFFFFF;
+            --mri-blue: #007AC6;
+            --mri-navy: #044D66;
+            --mri-green: #BBD437;
+            --mri-blue-dk: #0076A9;
+            --mri-ok: #0F845A;
+            --mri-warn: #FAA41A;
+            --mri-err: #FF6C36;
+            --mri-grey: #5C5D5F;
+
+            --bg-main: #F5F8F9;
+            --panel-bg: #FFFFFF;
+            --border-color: #DEDFDF;
+            --text-primary: #044D66;
+            --text-secondary: #5C5D5F;
+            --accent-color: #007AC6;
+            --accent-hover: #0076A9;
+            --success-color: #0F845A;
+            --success-hover: #0B6B49;
+            --excel-color: #007AC6;
+            --excel-hover: #0076A9;
+            --danger-color: #FF6C36;
+            --row-striped: transparent;
+            --input-bg: #FFFFFF;
+            --tab-inactive-bg: #F5F8F9;
+            --tab-hover-bg: #EAF3F9;
+            --th-bg: #FFFFFF;
+            --th-hover-bg: #F5F8F9;
+            --hover-bg-subtle: #F2F8FC;
+            --valid-green-bg: #E7F3EE;
+            --valid-green-text: #0F845A;
+            --valid-green-border: #B7DCCD;
+            --error-red-required: #FFF0EA;
+            --error-red-text: #B53F12;
+            --warning-amber-bg: #FFF6E8;
+            --warning-amber-text: #8A5600;
+            --warning-amber-border: #FDD9A0;
+            --disabled-gray-bg: #F5F8F9;
+
+            --v2-line-soft: #ECEEEF;
+            --v2-tint: #EAF3F9;         /* Bright Blue 8% */
+            --v2-tint-strong: #D4E8F5;  /* Bright Blue 17% */
+            --v2-rail: #044D66;
+            --v2-heading: #044D66;
+            --v2-link: #007AC6;
+            --v2-shadow: 0 1px 2px rgba(4, 77, 102, .08), 0 8px 24px rgba(4, 77, 102, .08);
+            --v2-shadow-pop: 0 2px 6px rgba(4, 77, 102, .12), 0 18px 40px rgba(4, 77, 102, .18);
+            --v2-r-s: 6px;
+            --v2-r-m: 10px;
+            --v2-insp-w: 320px;
+            --v2-top-h: 64px;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #04202B;
+            --panel-bg: #062C3B;
+            --border-color: #1B4D60;
+            --text-primary: #E6F0F4;
+            --text-secondary: #9BB4BE;
+            --accent-color: #3A9AD6;
+            --accent-hover: #59A9DA;
+            --row-striped: transparent;
+            --input-bg: #04202B;
+            --tab-inactive-bg: #062C3B;
+            --tab-hover-bg: #0B3A4D;
+            --th-bg: #062C3B;
+            --th-hover-bg: #0B3A4D;
+            --hover-bg-subtle: #0A3446;
+            --valid-green-bg: #0A3A2C;
+            --valid-green-text: #6FCBA5;
+            --valid-green-border: #145C44;
+            --error-red-required: #3D1A10;
+            --error-red-text: #FFA47F;
+            --warning-amber-bg: #3A2A0B;
+            --warning-amber-text: #FCC56B;
+            --warning-amber-border: #6B4A10;
+            --disabled-gray-bg: #062C3B;
+
+            --v2-line-soft: #0F3D4F;
+            --v2-tint: #0A3446;
+            --v2-tint-strong: #0E4760;
+            --v2-rail: #021821;
+            --v2-heading: #FFFFFF;
+            --v2-link: #59A9DA;
+            --v2-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+            --v2-shadow-pop: 0 2px 6px rgba(0, 0, 0, .35), 0 18px 40px rgba(0, 0, 0, .45);
+        }
+
+        /* --- Base ---------------------------------------------------------- */
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.45;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        input, select, textarea, button { font-family: inherit; }
+        :focus-visible { outline: 2px solid var(--mri-blue); outline-offset: 2px; }
+        .v2-i { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .v2-i--sm { width: 14px; height: 14px; }
+        .v2-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        .v2-h2 { font-size: 14px; font-weight: 700; color: var(--v2-heading); margin: 0; }
+        .v2-label { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+
+        /* --- Shell --------------------------------------------------------- */
+        .container.v2-app {
+            display: grid;
+            grid-template-columns: 64px minmax(0, 1fr);
+            min-height: 100vh;
+            padding: 0;
+            max-width: none;
+        }
+        .v2-main { display: flex; flex-direction: column; min-width: 0; }
+
+        /* --- Rail ---------------------------------------------------------- */
+        .v2-rail {
+            position: sticky; top: 0; height: 100vh;
+            background: var(--v2-rail);
+            display: flex; flex-direction: column; align-items: center;
+            padding: 12px 0; gap: 4px; z-index: 60;
+        }
+        .v2-rail__mark { width: 40px; height: 40px; border-radius: 10px; background: #fff; display: grid; place-items: center; margin-bottom: 14px; }
+        .title-watermark.v2-rail__icon { position: static; transform: none; width: 30px; height: auto; opacity: 1 !important; transition: none; z-index: auto; }
+        .v2-rail__btn {
+            width: 44px; height: 44px; border: 0; border-radius: 10px; padding: 0;
+            background: transparent; color: rgba(255, 255, 255, .72);
+            display: grid; place-items: center; position: relative; cursor: pointer;
+        }
+        .v2-rail__btn:hover { background: rgba(255, 255, 255, .09); color: #fff; }
+        .v2-rail__btn.is-active { background: rgba(255, 255, 255, .13); color: #fff; }
+        .v2-rail__btn.is-active::before { content: ''; position: absolute; left: -10px; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: var(--mri-green); }
+        .v2-rail__btn:focus-visible { outline-color: var(--mri-green); }
+        .v2-rail__spacer { flex: 1; }
+        .v2-rail .whats-new-dot { position: absolute; top: 9px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--mri-green); border: 2px solid var(--v2-rail); display: none; }
+        .v2-rail .whats-new-dot.visible { display: block; }
+        .v2-theme { cursor: pointer; }
+        .v2-theme:focus-within { outline: 2px solid var(--mri-green); outline-offset: 2px; }
+        .v2-theme__sun { display: none; }
+        [data-theme="dark"] .v2-theme__sun { display: block; }
+        [data-theme="dark"] .v2-theme__moon { display: none; }
+
+        /* --- Top bar ------------------------------------------------------- */
+        .v2-top {
+            position: sticky; top: 0; z-index: 50;
+            height: 64px; display: grid; align-items: center; column-gap: 20px;
+            /* Equal side columns keep the search centred; the actions never shrink, the tabs scroll instead */
+            grid-template-columns: minmax(0, 1fr) minmax(220px, 400px) minmax(max-content, 1fr);
+            padding: 0 20px; background: var(--panel-bg);
+            border-bottom: 1px solid var(--border-color);
+            margin: 0;
+        }
+        .v2-top__left { display: flex; align-items: center; gap: 12px; min-width: 0; align-self: stretch; }
+        .v2-top__right { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+        .v2-logo { width: 120px; height: auto; flex: none; display: block; }
+        .v2-logo--dark { display: none; }
+        [data-theme="dark"] .v2-logo--light { display: none; }
+        [data-theme="dark"] .v2-logo--dark { display: block; width: 96px; }
+        .v2-top__group { display: flex; gap: 2px; }
+
+        /* Workspace tabs (rendered by renderTabs) */
+        .v2-top .workspace-tabs-container {
+            flex: 1 1 auto; min-width: 0; align-self: stretch;
+            margin: 0 0 0 12px; padding: 0; border: 0; gap: 2px;
+            align-items: stretch; background: transparent;
+        }
+        .v2-top .workspace-tab {
+            background: transparent; border: 0; border-radius: 0; margin: 0;
+            padding: 0 12px; font-size: 13px; font-weight: 500;
+            color: var(--text-secondary); border-bottom: 2px solid transparent;
+            max-width: 220px;
+        }
+        .v2-top .workspace-tab:hover:not(.active) { background: transparent; color: var(--v2-heading); border-bottom-color: var(--border-color); }
+        .v2-top .workspace-tab.active { background: transparent; color: var(--v2-heading); border: 0; border-bottom: 2px solid var(--mri-blue); padding: 0 12px; margin: 0; }
+        .v2-top .tab-close-btn { font-size: 12px; color: var(--text-secondary); padding: 3px 5px; }
+        .v2-top .tab-close-btn:hover { background: var(--error-red-required); color: var(--error-red-text); }
+        .v2-top .workspace-tab-add {
+            border: 0; margin: 0; padding: 0 12px; border-radius: 0;
+            color: var(--text-secondary); font-weight: 400; font-size: 18px;
+        }
+        .v2-top .workspace-tab-add:hover { background: transparent; color: var(--mri-blue); }
+
+        /* Search */
+        .v2-search {
+            position: relative; display: flex; align-items: center; gap: 8px;
+            width: 100%; height: 36px; padding: 0 10px; flex: none;
+            border: 1px solid var(--border-color); border-radius: var(--v2-r-s);
+            background: var(--input-bg); color: var(--text-secondary);
+            margin: 0;
+        }
+        .v2-search:focus-within { border-color: var(--mri-blue); box-shadow: 0 0 0 3px var(--v2-tint); }
+        .v2-search #matrixSearchInput {
+            flex: 1; min-width: 0; height: 34px; border: 0 !important; padding: 0 !important;
+            background: transparent !important; box-shadow: none !important; font-size: 13px; border-radius: 0 !important;
+        }
+        .v2-kbd { font: 500 11px 'Roboto', Arial, sans-serif; color: var(--text-secondary); border: 1px solid var(--border-color); border-radius: 4px; padding: 0 5px; }
+
+        /* --- Buttons ------------------------------------------------------- */
+        .v2-btn, .v2-app .history-btn.v2-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            height: 36px; padding: 0 14px; border-radius: var(--v2-r-s);
+            border: 1px solid var(--border-color); background: var(--panel-bg);
+            color: var(--v2-heading); font: 500 13px/1 'Roboto', Arial, sans-serif;
+            white-space: nowrap; cursor: pointer; text-decoration: none;
+            transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+        }
+        .v2-btn:hover:not(:disabled) { border-color: var(--mri-blue); color: var(--mri-blue); background: var(--panel-bg); }
+        [data-theme="dark"] .v2-btn:hover:not(:disabled) { color: #fff; border-color: var(--accent-hover); }
+        .v2-btn--primary { background: var(--mri-blue); border-color: var(--mri-blue); color: #fff; }
+        .v2-btn--primary:hover:not(:disabled) { background: var(--mri-blue-dk); border-color: var(--mri-blue-dk); color: #fff; }
+        .v2-btn--ghost { border-color: transparent; background: transparent; }
+        .v2-btn--ghost:hover:not(:disabled) { background: var(--v2-tint); border-color: transparent; }
+        .v2-btn--icon { width: 36px; padding: 0; }
+        .v2-btn:disabled { opacity: .4; cursor: not-allowed; }
+        .v2-btn[aria-pressed="true"], .v2-btn.is-on { background: var(--v2-tint); color: var(--v2-heading); }
+
+        /* --- Menus (details/summary) --------------------------------------- */
+        .v2-menu { position: relative; flex: none; }
+        .v2-menu > summary { list-style: none; }
+        .v2-menu > summary::-webkit-details-marker { display: none; }
+        .v2-menu[open] > summary { border-color: var(--mri-blue); }
+        .v2-menu[open] > summary.v2-btn--primary { background: var(--mri-blue-dk); }
+        .v2-menu__list {
+            position: absolute; top: calc(100% + 6px); left: 0; z-index: 70;
+            min-width: 270px; padding: 6px; border-radius: var(--v2-r-m);
+            background: var(--panel-bg); border: 1px solid var(--border-color);
+            box-shadow: var(--v2-shadow-pop);
+        }
+        .v2-menu--end .v2-menu__list, .v2-top .v2-menu:nth-last-of-type(-n+2) .v2-menu__list { left: auto; right: 0; }
+        .v2-menu__item {
+            display: flex; align-items: flex-start; gap: 12px; width: 100%;
+            padding: 9px 10px; border: 0; border-radius: var(--v2-r-s);
+            background: transparent; color: var(--v2-heading); text-align: left; cursor: pointer;
+            font: 500 13.5px/1.3 'Roboto', Arial, sans-serif;
+        }
+        .v2-menu__item .v2-i { margin-top: 1px; color: var(--mri-blue); }
+        .v2-menu__item small { display: block; font-weight: 400; font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+        .v2-menu__item:hover:not(:disabled), .v2-menu__item:focus-visible { background: var(--v2-tint); outline: none; }
+        .v2-menu__item:disabled { opacity: .45; cursor: not-allowed; }
+        .v2-menu__item--danger .v2-i { color: var(--mri-err); }
+        .v2-menu__sep { border: 0; border-top: 1px solid var(--border-color); margin: 6px 4px; }
+        .v2-menu__note { margin: 6px 10px 4px; font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
+
+        /* --- New hire header ----------------------------------------------- */
+        .v2-hire {
+            display: flex; align-items: flex-end; gap: 24px;
+            padding: 22px 28px 18px; background: var(--panel-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .v2-hire__who { min-width: 0; }
+        .v2-hire__name { font-size: 30px; line-height: 1.1; font-weight: 700; letter-spacing: -.4px; color: var(--v2-heading); margin: 0; }
+        .v2-hire__name.is-empty { color: var(--text-secondary); font-weight: 500; }
+        .v2-hire__meta { margin: 6px 0 0; font-size: 14px; color: var(--text-secondary); }
+        .v2-hire__meta b { color: var(--v2-heading); font-weight: 500; }
+        .v2-hire__toggle { flex: none; }
+        .v2-hire__toggle .v2-i { transition: transform .2s ease; }
+        .v2-hire__toggle[aria-expanded="true"] .v2-i { transform: rotate(180deg); }
+        .v2-hire__facts { display: flex; gap: 32px; margin: 0 0 0 auto; }
+        .v2-hire__facts div { display: flex; flex-direction: column; gap: 2px; }
+        .v2-hire__facts dt { font-size: 12px; color: var(--text-secondary); }
+        .v2-hire__facts dd { margin: 0; font-size: 18px; font-weight: 500; color: var(--v2-heading); font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .v2-hire__facts dd.is-empty { color: var(--text-secondary); font-weight: 400; }
+
+        /* Profile drawer (expands under the header) */
+        .v2-profile {
+            display: grid; grid-template-rows: 0fr;
+            transition: grid-template-rows .28s cubic-bezier(.4, 0, .2, 1);
+            background: var(--bg-main); border-bottom: 1px solid transparent;
+        }
+        .v2-profile.is-open { grid-template-rows: 1fr; border-bottom-color: var(--border-color); }
+        .v2-profile__inner { overflow: hidden; padding: 0 28px; }
+        .v2-profile.is-open .v2-profile__inner { padding: 18px 28px 20px; }
+        .v2-profile:not(.is-open) .v2-profile__inner { visibility: hidden; transition: visibility 0s .28s; }
+        .v2-profile__head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .v2-app .config-grid {
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 14px 16px; padding: 0; margin: 0;
+            background: transparent; border: 0; box-shadow: none; border-radius: 0;
+        }
+        .v2-app .config-field label {
+            font-size: 12px; font-weight: 500; color: var(--text-secondary);
+            text-transform: none; letter-spacing: 0;
+        }
+        .v2-app .config-field input, .v2-app .config-field select {
+            height: 36px; border-radius: var(--v2-r-s); border: 1px solid var(--border-color);
+            background: var(--input-bg); color: var(--text-primary); font-size: 14px; padding: 0 11px;
+        }
+        .v2-app .config-field input:focus, .v2-app .config-field select:focus {
+            border-color: var(--mri-blue); box-shadow: 0 0 0 3px var(--v2-tint); outline: none;
+        }
+        .v2-app .profile-reset-btn { margin-left: 0; }
+
+        /* --- Body: workspace + inspector ----------------------------------- */
+        .v2-body { display: grid; grid-template-columns: minmax(0, 1fr) var(--v2-insp-w); flex: 1; min-height: 0; align-items: start; }
+        .v2-body.is-insp-hidden { grid-template-columns: minmax(0, 1fr) 0; }
+        .v2-work { min-width: 0; padding: 14px 20px 32px; }
+
+        .v2-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+        .v2-toolbar__div { width: 1px; height: 22px; background: var(--border-color); margin: 0 4px; }
+        .v2-toolbar__spacer { flex: 1; }
+        .v2-app .control-panel-toggle {
+            margin: 0; padding: 0 14px; border-radius: var(--v2-r-s); background: transparent;
+            text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 13px; color: var(--v2-heading);
+            justify-content: center;
+        }
+        .v2-app .control-panel-toggle:hover { background: var(--v2-tint); }
+        .v2-app .control-panel-toggle:not(.collapsed-header) { background: var(--v2-tint); }
+        .v2-app .control-panel-toggle .icon-collapsed { transform: none; }
+
+        .v2-hint { margin: 0; font-size: 12.5px; color: var(--text-secondary); }
+
+        /* Table strip: hint, bulk bar and horizontal scrollbar stay in view above the table */
+        .v2-tablebar {
+            position: sticky; top: var(--v2-top-h); z-index: 40;
+            margin: 0 -20px; padding: 4px 20px 0; background: var(--bg-main);
+        }
+        .v2-tablebar__row { position: relative; min-height: 46px; display: flex; align-items: center; margin-bottom: 4px; }
+        .v2-hint code { font-size: 12px; background: var(--v2-tint); color: var(--v2-heading); padding: 1px 5px; border-radius: 4px; }
+
+        /* Bulk action bar: covers the hint, right above the table, so nothing moves when rows are ticked */
+        .v2-bulk { position: static; }
+        .v2-app .bulk-action-bar {
+            position: absolute; top: 0; left: 0; right: 0; bottom: auto; width: auto; z-index: 2; height: auto; min-height: 46px;
+            margin: 0; padding: 6px 6px 6px 16px; gap: 10px;
+            background: var(--mri-navy); border-radius: var(--v2-r-s); box-shadow: var(--v2-shadow);
+            justify-content: space-between;
+        }
+        [data-theme="dark"] .v2-app .bulk-action-bar { background: #0E4760; }
+        .v2-app .bulk-action-text { font-size: 13px; font-weight: 400; }
+        .v2-app .bulk-action-text span { font-weight: 700; }
+        .v2-app .bulk-action-btn {
+            height: 32px; padding: 0 12px; border-radius: var(--v2-r-s);
+            background: transparent !important; border: 1px solid rgba(255, 255, 255, .28);
+            color: #fff; font-weight: 500; font-size: 13px;
+        }
+        .v2-app .bulk-action-btn:hover { background: rgba(255, 255, 255, .1) !important; }
+        .v2-app .btn-bulk-delete { width: auto; height: 32px; padding: 0 14px; background: var(--mri-err); border-radius: var(--v2-r-s); box-shadow: none; gap: 8px; }
+        .v2-app .btn-bulk-delete span.text { transform: none; color: #fff; font: 700 13px 'Roboto', Arial, sans-serif; }
+        .v2-app .btn-bulk-delete .icon { position: static; width: auto; height: auto; border: 0; transform: none; order: -1; padding: 0; }
+        .v2-app .btn-bulk-delete svg { width: 14px; height: 14px; fill: #fff; }
+        .v2-app .btn-bulk-delete:hover:not(:disabled) { background: #E85A27; }
+        .v2-app .btn-bulk-delete:hover:not(:disabled) .text { color: #fff; }
+        .v2-app .btn-bulk-delete:hover:not(:disabled) .icon { width: auto; border: 0; transform: none; }
+
+        /* --- Schedule table ------------------------------------------------ */
+        .v2-app .top-scrollbar-container { margin: 0; border: 0; background: transparent; }
+        .v2-app .matrix-viewport {
+            border-radius: var(--v2-r-m); border: 1px solid var(--border-color);
+            box-shadow: none; max-height: none; padding-bottom: 0;
+            /* The page scrolls the rows; the strip above holds the horizontal scrollbar */
+            scrollbar-width: none;
+        }
+        .v2-app .matrix-viewport::-webkit-scrollbar { height: 0; width: 0; }
+        .v2-app .top-scrollbar-container.v2-hscroll {
+            position: sticky; bottom: 0; z-index: 38; height: 16px; margin: 0 0 0; padding: 2px 0;
+            overflow-x: auto; overflow-y: hidden; background: var(--bg-main); border-radius: 0;
+            scrollbar-width: auto; scrollbar-color: #8FA3AD var(--v2-line-soft);
+        }
+        [data-theme="dark"] .v2-app .top-scrollbar-container.v2-hscroll { scrollbar-color: #5B7D8C #0D3A4B; }
+        .v2-app .top-scrollbar-container.v2-hscroll.is-idle { display: none; }
+        .v2-app .matrix-viewport::-webkit-scrollbar-track { background: var(--bg-main); }
+        .v2-app .matrix-viewport::-webkit-scrollbar-thumb { background: var(--border-color); border-color: var(--bg-main); }
+        .v2-app table.matrix-table { font-size: 13px; }
+        .v2-app table.matrix-table th {
+            background: var(--th-bg); font-weight: 500; font-size: 12px; color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color); padding: 10px 10px;
+        }
+        .v2-app table.matrix-table th:hover { color: var(--v2-heading); }
+        .v2-app .th-content { justify-content: flex-start; text-align: left; }
+        .v2-app .sort-indicator { color: var(--border-color); }
+        .v2-app th:hover .sort-indicator, .v2-app .sort-indicator.active, .v2-app .sort-indicator:not(:empty):not([data-x]) { color: var(--mri-blue); }
+        .v2-app table.matrix-table td { border-bottom: 1px solid var(--v2-line-soft); padding: 7px 10px; }
+        .v2-app tr:nth-child(even) { background: transparent; }
+        .v2-app .col-num { background: transparent; border-right: 0; color: var(--text-secondary); font-weight: 400; font-variant-numeric: tabular-nums; }
+        .v2-app tr.matrix-row:hover td { background: var(--hover-bg-subtle); }
+        .v2-app tr.matrix-row:hover td:first-child { box-shadow: inset 3px 0 0 var(--mri-blue); }
+        .v2-app tr.matrix-row.row-selected td { background: var(--v2-tint); }
+        .v2-app .drag-handle { color: var(--border-color); letter-spacing: -2px; }
+        .v2-app tr.matrix-row:hover .drag-handle { color: var(--text-secondary); }
+        .v2-app .col-title .table-input { font-weight: 500; }
+        .v2-app .table-input { border-radius: var(--v2-r-s); }
+        .v2-app .table-input:focus { box-shadow: 0 0 0 3px var(--v2-tint); }
+        .v2-app select.pill-dropdown { border-radius: var(--v2-r-s); font-weight: 500; }
+        .v2-app div.table-input.content-editable-cell { border-color: var(--v2-line-soft); }
+        .v2-app .table-checkbox-label .checkmark { border-radius: 4px; border-color: #A5A6A7; }
+        .v2-app .table-checkbox-label input:checked ~ .checkmark { background: var(--mri-blue); border-color: var(--mri-blue); }
+        .v2-app .row-action-btn { border-radius: var(--v2-r-s); }
+        .v2-app .empty-placeholder { background: var(--panel-bg); border-radius: 0 0 var(--v2-r-m) var(--v2-r-m); }
+        .v2-app .empty-placeholder::after {
+            content: 'No sessions yet. Add a row, apply an LP template, or import a file.';
+            font-size: 14px; color: var(--text-secondary);
+        }
+        .v2-app .empty-icon { width: 44px; height: 44px; color: var(--border-color); }
+        .v2-app .row-pulse-highlight td { background: var(--v2-tint-strong) !important; }
+
+        /* --- Timeline ------------------------------------------------------ */
+        .v2-timeline {
+            border: 1px solid var(--border-color); border-radius: var(--v2-r-m);
+            background: var(--panel-bg); margin: 0 0 12px; overflow-x: auto;
+        }
+        .v2-timeline[hidden] { display: none; }
+        .v2-tl { position: relative; padding: 12px 16px 10px; min-width: var(--v2-tl-min, 0); }
+        .v2-tl__head { display: grid; grid-template-columns: 132px 1fr; align-items: end; margin-bottom: 2px; }
+        .v2-tl__title { font-size: 13px; font-weight: 700; color: var(--v2-heading); }
+        .v2-tl__title span { display: block; font-size: 12px; font-weight: 400; color: var(--text-secondary); }
+        .v2-tl__weeks { display: grid; grid-template-columns: repeat(var(--v2-weeks), 1fr); font-size: 12px; color: var(--text-secondary); }
+        .v2-tl__weeks div { border-left: 1px solid var(--border-color); padding: 0 0 6px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .v2-tl__weeks b { color: var(--v2-heading); font-weight: 500; margin-right: 6px; }
+        .v2-tl__lane { display: grid; grid-template-columns: 132px 1fr; align-items: center; height: 32px; }
+        .v2-tl__lname { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--v2-heading); white-space: nowrap; overflow: hidden; }
+        .v2-tl__sw { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+        .v2-tl__track {
+            position: relative; height: 100%;
+            background-image:
+                linear-gradient(90deg, var(--border-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--v2-line-soft) 1px, transparent 1px);
+            background-size: calc(100% / var(--v2-weeks)) 100%, calc(100% / var(--v2-days)) 100%;
+        }
+        .v2-tl__chip {
+            position: absolute; top: 5px; height: 22px; min-width: 14px;
+            border-radius: 5px; border: 2px solid var(--panel-bg);
+            padding: 0 4px; font: 700 11px/18px 'Roboto', Arial, sans-serif;
+            text-align: center; cursor: pointer; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+            transition: transform .12s ease;
+        }
+        .v2-tl__chip:hover, .v2-tl__chip:focus-visible { transform: translateY(-1px); box-shadow: var(--v2-shadow); z-index: 2; }
+        .v2-tl__chip.is-locked { outline: 2px solid var(--mri-warn); outline-offset: 0; }
+        .v2-tl__chip.is-early { outline: 2px solid var(--mri-err); outline-offset: 0; }
+        .v2-tl__marker { position: absolute; top: 34px; bottom: 8px; width: 2px; pointer-events: none; }
+        .v2-tl__marker--start { background: var(--mri-green); }
+        .v2-tl__marker--start::before {
+            content: attr(data-label); position: absolute; top: -2px; left: 4px; white-space: nowrap;
+            font: 700 11px/16px 'Roboto', Arial, sans-serif; color: var(--mri-navy);
+            background: var(--mri-green); padding: 0 6px; border-radius: 3px;
+        }
+        .v2-tl__marker--today { width: 0; border-left: 2px dashed var(--mri-err); }
+        .v2-tl__marker--today::before {
+            content: 'Today'; position: absolute; bottom: -2px; left: 4px;
+            font: 500 11px/16px 'Roboto', Arial, sans-serif; color: var(--text-secondary);
+        }
+        .v2-tl__empty { padding: 18px 16px; font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 10px; }
+        .v2-tl__empty .v2-i { color: var(--mri-blue); }
+        .v2-tl__legend { display: flex; gap: 16px; padding: 4px 0 0 132px; font-size: 12px; color: var(--text-secondary); }
+        .v2-tl__legend span { display: inline-flex; align-items: center; gap: 6px; }
+        .v2-tl__legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+        /* --- Inspector ----------------------------------------------------- */
+        .v2-app .middle-section-wrapper.v2-insp {
+            display: block; position: sticky; top: var(--v2-top-h); height: calc(100vh - var(--v2-top-h));
+            margin: 0; border: 0; border-left: 1px solid var(--border-color); border-radius: 0;
+            background: var(--bg-main); box-shadow: none; overflow: hidden; transition: none;
+        }
+        .v2-app .middle-section-wrapper.v2-insp.collapsed { display: none; }
+        .v2-app .v2-insp .middle-section-container {
+            display: block; height: 100%; overflow-y: auto; padding: 4px 18px 24px; margin: 0;
+            overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: transparent transparent;
+        }
+        .v2-app .v2-insp .middle-section-container:hover, .v2-app .v2-insp .middle-section-container:focus-within { scrollbar-color: var(--border-color) transparent; }
+        .v2-sec { padding: 16px 0; border-bottom: 1px solid var(--border-color); }
+
+        /* --- Before you export checklist ----------------------------------- */
+        .v2-app [hidden] { display: none !important; }
+        .v2-badge {
+            display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px;
+            border-radius: 10px; background: var(--mri-warn); color: var(--mri-navy);
+            font: 700 11.5px/1 'Roboto', Arial, sans-serif;
+        }
+        .v2-badge.is-fix { background: var(--mri-err); color: #fff; }
+        .v2-rail__badge {
+            position: absolute; top: 5px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px;
+            border-radius: 8px; background: var(--mri-warn); color: var(--mri-navy);
+            border: 2px solid var(--v2-rail); box-sizing: content-box;
+            font: 700 10px/16px 'Roboto', Arial, sans-serif; text-align: center;
+        }
+        .v2-rail__badge.is-fix { background: var(--mri-err); color: #fff; }
+        .v2-menu__item--warn { background: rgba(250, 164, 26, .14); margin-bottom: 4px; }
+        .v2-menu__item--warn .v2-i { color: #B86E00; }
+        [data-theme="dark"] .v2-menu__item--warn .v2-i { color: var(--mri-warn); }
+        .v2-checks { display: flex; flex-direction: column; gap: 10px; }
+        .v2-chk { display: grid; grid-template-columns: 18px 1fr; gap: 4px 10px; align-items: start; }
+        .v2-chk > .v2-i { width: 18px; height: 18px; margin-top: 1px; }
+        .v2-chk--fix > .v2-i { color: var(--mri-err); }
+        .v2-chk--warn > .v2-i { color: var(--mri-warn); }
+        .v2-chk__text { font-size: 13px; line-height: 1.35; color: var(--v2-heading); }
+        .v2-chk__text small { display: block; color: var(--text-secondary); font-size: 12px; margin-top: 1px; }
+        .v2-chk__rows { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px; }
+        .v2-chk__row {
+            min-width: 28px; height: 24px; padding: 0 7px; border-radius: 6px;
+            border: 1px solid var(--border-color); background: var(--panel-bg); color: var(--v2-heading);
+            font: 500 12px/1 'Roboto', Arial, sans-serif; cursor: pointer;
+        }
+        .v2-chk__row:hover { border-color: var(--mri-blue); color: var(--mri-blue); }
+        [data-theme="dark"] .v2-chk__row:hover { color: #fff; }
+        .v2-chk__more { font-size: 12px; color: var(--text-secondary); align-self: center; }
+        .v2-check-ok { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--v2-heading); }
+        .v2-check-ok .v2-i { color: var(--mri-ok); width: 20px; height: 20px; flex: none; }
+        [data-theme="dark"] .v2-check-ok .v2-i { color: var(--mri-green); }
+        .v2-check-ok small { display: block; color: var(--text-secondary); font-size: 12px; margin-top: 2px; }
+        .v2-checks__head { font-size: 12px; color: var(--text-secondary); margin: 2px 0 -2px; }
+
+        /* --- Other-tab check notice ---------------------------------------- */
+        .v2-sync-note {
+            position: fixed; left: 50%; bottom: 28px; z-index: 2000; transform: translate(-50%, 8px);
+            background: #044D66; color: #fff; font-size: .8125rem; padding: 9px 14px; border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(4, 77, 102, .3); opacity: 0; pointer-events: none;
+            transition: opacity .25s ease, transform .25s ease;
+        }
+        .v2-sync-note.is-on { opacity: 1; transform: translate(-50%, 0); }
+        [data-theme="dark"] .v2-sync-note { background: #0E4760; box-shadow: 0 8px 24px rgba(0, 0, 0, .45); }
+        @media (prefers-reduced-motion: reduce) { .v2-sync-note { transition: none; } }
+
+        /* --- Motion: only where it shows what changed --------------------- */
+        .v2-app tr.v2-row-new > td { animation: v2-row-new 1.5s ease-out; }
+        @keyframes v2-row-new { 0%, 35% { background-color: rgba(0, 122, 198, .16); } 100% { background-color: transparent; } }
+        .v2-app table.matrix-table tr.v2-row-new > td.col-num, .v2-app table.matrix-table tr.v2-row-new > td.col-select,
+        .v2-app table.matrix-table tr.v2-row-new > td.col-drag, .v2-app table.matrix-table tr.v2-row-new > td.col-title { animation-name: v2-row-new-solid; }
+        @keyframes v2-row-new-solid { 0%, 35% { background: linear-gradient(rgba(0, 122, 198, .16), rgba(0, 122, 198, .16)), var(--panel-bg); } 100% { background: var(--panel-bg); } }
+        .v2-swap-in { animation: v2-swap-in .32s cubic-bezier(.2, .8, .2, 1); }
+        @keyframes v2-swap-in { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+        .v2-pop { animation: v2-pop .45s cubic-bezier(.2, .8, .2, 1.4); }
+        @keyframes v2-pop { 0% { transform: scale(1); } 40% { transform: scale(1.28); } 100% { transform: scale(1); } }
+        .v2-chk.is-leaving { overflow: hidden; opacity: 0; margin-top: -10px; pointer-events: none; transition: height .45s cubic-bezier(.2, .8, .2, 1), opacity .3s ease, margin-top .45s ease; }
+        .v2-check__row.is-leaving { pointer-events: none; animation: v2-chip-out .4s ease forwards; border-color: var(--mri-ok); color: var(--mri-ok); }
+        @keyframes v2-chip-out { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.6); } }
+        .v2-check-ok.is-new .v2-i { animation: v2-pop .6s cubic-bezier(.2, .8, .2, 1.4); }
+        @media (prefers-reduced-motion: reduce) {
+            .v2-app tr.v2-row-new > td, .v2-swap-in, .v2-pop, .v2-check__row.is-leaving, .v2-check-ok.is-new .v2-i { animation: none !important; }
+            .v2-chk.is-leaving { transition: none; }
+        }
+
+        /* --- Hours per week chart ------------------------------------------ */
+        .v2-load__chart { position: relative; padding-top: 18px; }
+        .v2-load__grid { position: absolute; left: 0; right: 0; top: 18px; border-top: 1px dashed var(--border-color); pointer-events: none; }
+        .v2-load__grid span { position: absolute; top: -16px; left: 0; font-size: 11px; color: var(--text-secondary); }
+        .v2-load__plot {
+            display: grid; grid-template-columns: repeat(var(--v2-load-n), minmax(0, 1fr)); gap: 2px;
+            height: 120px; border-bottom: 1px solid var(--text-secondary);
+        }
+        .v2-load__col {
+            display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+            height: 100%; padding: 0; margin: 0; border: 0; border-radius: 4px 4px 0 0;
+            background: transparent; cursor: pointer; min-width: 0;
+        }
+        .v2-load__col:disabled { cursor: default; }
+        .v2-load__col:hover:not(:disabled), .v2-load__col:focus-visible { background: var(--v2-tint); outline: none; }
+        .v2-load__col:focus-visible { box-shadow: inset 0 0 0 2px var(--mri-blue); }
+        .v2-load__bar { display: block; width: 100%; max-width: 26px; border-radius: 4px 4px 0 0; background: var(--accent-color); }
+        .v2-load__val { font-size: 11px; font-weight: 500; color: var(--v2-heading); margin-bottom: 3px; white-space: nowrap; }
+        .v2-load__ticks { display: grid; grid-template-columns: repeat(var(--v2-load-n), minmax(0, 1fr)); gap: 2px; margin-top: 4px; }
+        .v2-load__ticks span { font-size: 11px; color: var(--text-secondary); text-align: center; font-variant-numeric: tabular-nums; }
+        .v2-load__tip {
+            position: absolute; top: 0; transform: translateX(-50%); z-index: 3; pointer-events: none;
+            padding: 6px 9px; border-radius: var(--v2-r-s); background: var(--mri-navy); color: #fff;
+            font-size: 12px; line-height: 1.35; white-space: nowrap; box-shadow: var(--v2-shadow-pop);
+        }
+        .v2-load__tip b { display: block; font-weight: 500; }
+        [data-theme=dark] .v2-load__tip { background: #0E4760; }
+        .v2-load__note, .v2-load__empty { margin: 10px 0 0; font-size: 12px; line-height: 1.45; color: var(--text-secondary); }
+        .v2-load__empty { margin: 0; }
+
+        /* --- Frozen columns: #, select, drag handle, title ---------------- */
+        .v2-app table.matrix-table { border-collapse: separate; border-spacing: 0; }
+        .v2-app table.matrix-table td.col-num, .v2-app table.matrix-table th.col-num,
+        .v2-app table.matrix-table td.col-select, .v2-app table.matrix-table th.col-select,
+        .v2-app table.matrix-table td.col-drag, .v2-app table.matrix-table th.col-drag,
+        .v2-app table.matrix-table td.col-title, .v2-app table.matrix-table th.col-title {
+            position: sticky; background-clip: padding-box;
+        }
+        .v2-app table.matrix-table td.col-num, .v2-app table.matrix-table td.col-select,
+        .v2-app table.matrix-table td.col-drag, .v2-app table.matrix-table td.col-title { z-index: 5; }
+        .v2-app table.matrix-table th.col-num, .v2-app table.matrix-table th.col-select,
+        .v2-app table.matrix-table th.col-drag, .v2-app table.matrix-table th.col-title { z-index: 35; }
+        /* Frozen cells must be opaque; tints are layered over the panel colour */
+        .v2-app table.matrix-table tr.matrix-row > td.col-num, .v2-app table.matrix-table tr.matrix-row > td.col-select,
+        .v2-app table.matrix-table tr.matrix-row > td.col-drag, .v2-app table.matrix-table tr.matrix-row > td.col-title { background: var(--panel-bg); }
+        .v2-app table.matrix-table tr.matrix-row:hover > td.col-num, .v2-app table.matrix-table tr.matrix-row:hover > td.col-select,
+        .v2-app table.matrix-table tr.matrix-row:hover > td.col-drag, .v2-app table.matrix-table tr.matrix-row:hover > td.col-title {
+            background: linear-gradient(var(--hover-bg-subtle), var(--hover-bg-subtle)), var(--panel-bg);
+        }
+        .v2-app table.matrix-table tr.matrix-row.row-selected > td.col-num, .v2-app table.matrix-table tr.matrix-row.row-selected > td.col-select,
+        .v2-app table.matrix-table tr.matrix-row.row-selected > td.col-drag, .v2-app table.matrix-table tr.matrix-row.row-selected > td.col-title {
+            background: linear-gradient(var(--v2-tint), var(--v2-tint)), var(--panel-bg);
+        }
+        .v2-app table.matrix-table.v2-fz-compact td.col-drag, .v2-app table.matrix-table.v2-fz-compact th.col-drag { position: relative; z-index: auto; }
+        .v2-app table.matrix-table.v2-fz-compact th.col-drag { position: sticky; left: auto !important; }
+        .v2-app table.matrix-table.v2-fz-compact .col-title { width: 230px; }
+        .v2-app table.matrix-table .col-num { left: var(--v2-fz-num, 0px); }
+        .v2-app table.matrix-table .col-select { left: var(--v2-fz-select, 40px); }
+        .v2-app table.matrix-table .col-drag { left: var(--v2-fz-drag, 80px); }
+        .v2-app table.matrix-table .col-title { left: var(--v2-fz-title, 170px); }
+        .v2-app table.matrix-table.v2-head-stuck th { border-bottom-color: var(--border-color); box-shadow: 0 6px 8px -6px rgba(4, 77, 102, .3); }
+        .v2-app table.matrix-table.v2-is-scrolled td.col-title,
+        .v2-app table.matrix-table.v2-is-scrolled th.col-title { box-shadow: 6px 0 8px -6px rgba(4, 77, 102, .35); }
+        [data-theme="dark"] .v2-app table.matrix-table.v2-is-scrolled td.col-title,
+        [data-theme="dark"] .v2-app table.matrix-table.v2-is-scrolled th.col-title { box-shadow: 6px 0 8px -6px rgba(0, 0, 0, .7); }
+        @media (max-width: 760px) {
+            .v2-app table.matrix-table td.col-drag, .v2-app table.matrix-table th.col-drag,
+            .v2-app table.matrix-table td.col-title, .v2-app table.matrix-table th.col-title { position: static; box-shadow: none; }
+        }
+        .v2-sec:last-child { border-bottom: 0; }
+        .v2-sec.is-flash { animation: v2-flash 1.2s ease; }
+        @keyframes v2-flash { 0%, 40% { background: var(--v2-tint); } 100% { background: transparent; } }
+        .v2-sec__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; min-height: 28px; }
+        .v2-sec__tools { display: flex; align-items: center; gap: 10px; }
+        .v2-seg { display: flex; gap: 2px; }
+        .v2-app .refresh-btn {
+            width: 28px; height: 28px; padding: 0; margin: 0; display: grid; place-items: center;
+            border: 0; border-radius: var(--v2-r-s); background: transparent; color: var(--text-secondary); cursor: pointer;
+        }
+        .v2-app .refresh-btn .v2-i { width: 16px; height: 16px; }
+        .v2-app .refresh-btn:hover { background: var(--v2-tint); color: var(--mri-blue); }
+        .v2-check { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-secondary); cursor: pointer; user-select: none; }
+        .v2-check input { width: 14px; height: 14px; margin: 0; accent-color: var(--mri-blue); }
+
+        .v2-app .v2-insp .summary-panel {
+            background: transparent; border: 0; box-shadow: none; padding: 0 !important; border-radius: 0; height: auto !important;
+        }
+        .v2-app .summary-row { padding: 7px 0; border-bottom: 1px solid var(--v2-line-soft); font-size: 13px; color: var(--text-primary); }
+        .v2-app .summary-val { color: var(--v2-heading); font-weight: 500; font-variant-numeric: tabular-nums; }
+        .v2-app .summary-val.total-time { color: var(--mri-ok); }
+        [data-theme="dark"] .v2-app .summary-val.total-time { color: #6FCBA5; }
+        .v2-app #summaryChartPanel { min-height: 240px; }
+
+        .v2-radios { border: 0; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+        .v2-radios legend { padding: 0; margin-bottom: 6px; }
+        .v2-radios label { cursor: pointer; }
+        .v2-radios input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+        .v2-radios span {
+            display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px;
+            border: 1px solid var(--border-color); background: var(--panel-bg); font-size: 12.5px; color: var(--v2-heading);
+        }
+        .v2-radios input:checked + span { background: var(--mri-navy); border-color: var(--mri-navy); color: #fff; font-weight: 500; }
+        [data-theme="dark"] .v2-radios input:checked + span { background: var(--mri-blue); border-color: var(--mri-blue); }
+        .v2-radios input:focus-visible + span { outline: 2px solid var(--mri-blue); outline-offset: 2px; }
+        .v2-insp .config-field { margin-bottom: 12px; display: flex; flex-direction: column; gap: 5px; }
+        .v2-row { display: flex; gap: 8px; }
+        .v2-row .v2-btn { flex: 1; }
+
+        .v2-app #calendarBlock { flex: none !important; max-width: none !important; }
+        .v2-app #dockedCalendarBody { padding: 0 !important; display: block; }
+        .v2-app #dockedCalendarBody .calendar-months-container { flex-direction: column; gap: 16px; }
+        .v2-app #dockedCalendarBody .calendar-months-divider { display: none; }
+        .v2-app .calendar-day { border-radius: var(--v2-r-s); font-variant-numeric: tabular-nums; }
+        .v2-app .calendar-day.start-date { background: var(--mri-navy); color: #fff; box-shadow: inset 0 -3px 0 var(--mri-green); }
+        .v2-app .calendar-day-name { text-transform: none; letter-spacing: 0; font-weight: 500; }
+
+        .v2-app #v2SecLinks .summary-panel { gap: 0 !important; }
+        .v2-app #v2SecLinks .summary-row { padding: 6px 0; }
+        .v2-app #v2SecLinks a { color: var(--v2-link) !important; font-weight: 500 !important; font-size: 13px; }
+        .v2-app #v2SecLinks .row-action-btn { width: 28px; height: 28px; display: grid; place-items: center; color: var(--text-secondary); background: transparent; border: 0; }
+        .v2-app #v2SecLinks .row-action-btn:hover { color: var(--mri-blue); background: var(--v2-tint); }
+
+        /* --- Floating pieces, dialogs -------------------------------------- */
+        .v2-app ~ .floating-mini-summary, .floating-mini-summary { border-radius: var(--v2-r-m); box-shadow: var(--v2-shadow-pop); }
+        .floating-calendar { border-radius: var(--v2-r-m); box-shadow: var(--v2-shadow-pop); }
+        .custom-confirm-dialog, .email-modal-dialog, .ems-modal-dialog { border-radius: 12px; box-shadow: var(--v2-shadow-pop); }
+        .btn { font-family: 'Roboto', Arial, sans-serif; border-radius: var(--v2-r-s); font-weight: 500; }
+        .btn-primary { background: var(--mri-blue); }
+        .btn-primary:hover:not(:disabled) { background: var(--mri-blue-dk); }
+        .btn-danger { background: var(--mri-err); color: #fff; }
+        .release-latest-tag { background: var(--mri-green); color: var(--mri-navy); }
+        .driver-popover { font-family: 'Roboto', Arial, sans-serif; border-radius: 10px; }
+        .driver-popover-title { color: var(--mri-navy); }
+        .driver-popover-next-btn { background: var(--mri-blue) !important; color: #fff !important; text-shadow: none !important; border: 0 !important; }
+
+        /* --- Responsive ---------------------------------------------------- */
+        @media (max-width: 1280px) {
+            .v2-hire { flex-wrap: wrap; }
+            .v2-hire__facts { margin-left: 0; width: 100%; }
+        }
+        /* Tabs move to their own row so they keep room; search stays centred between logo and actions.
+           Applies on laptop widths, and on wider screens whenever the tabs don't fit (v2-tabs-row, set by script). */
+        @media (max-width: 1440px) {
+            :root { --v2-top-h: 106px; }
+            .v2-top {
+                height: var(--v2-top-h); padding-top: 8px; row-gap: 4px; column-gap: 16px;
+                grid-template-columns: minmax(max-content, 1fr) minmax(200px, 420px) minmax(max-content, 1fr);
+                grid-template-rows: 48px 46px;
+                grid-template-areas: "logo search actions" "tabs tabs tabs";
+            }
+            .v2-top__left { display: contents; }
+            .v2-logo { grid-area: logo; }
+            .v2-top .workspace-tabs-container { grid-area: tabs; margin: 0; }
+            .v2-search { grid-area: search; }
+            .v2-top__right { grid-area: actions; }
+        }
+        .v2-app.v2-tabs-row { --v2-top-h: 106px; }
+        .v2-app.v2-tabs-row .v2-top {
+            height: var(--v2-top-h); padding-top: 8px; row-gap: 4px; column-gap: 16px;
+            grid-template-columns: minmax(max-content, 1fr) minmax(200px, 420px) minmax(max-content, 1fr);
+            grid-template-rows: 48px 46px;
+            grid-template-areas: "logo search actions" "tabs tabs tabs";
+        }
+        .v2-app.v2-tabs-row .v2-top__left { display: contents; }
+        .v2-app.v2-tabs-row .v2-logo { grid-area: logo; }
+        .v2-app.v2-tabs-row .v2-top .workspace-tabs-container { grid-area: tabs; margin: 0; }
+        .v2-app.v2-tabs-row .v2-search { grid-area: search; }
+        .v2-app.v2-tabs-row .v2-top__right { grid-area: actions; }
+        @media (max-width: 1100px) {
+            .v2-body { grid-template-columns: minmax(0, 1fr); }
+            .v2-app .middle-section-wrapper.v2-insp { position: static; height: auto; border-left: 0; border-top: 1px solid var(--border-color); }
+            .v2-logo { width: 96px; }
+        }
+        @media (max-width: 760px) {
+            .container.v2-app { grid-template-columns: minmax(0, 1fr); }
+            .v2-rail { position: static; height: auto; flex-direction: row; overflow-x: auto; padding: 6px 10px; }
+            .v2-rail__mark { margin: 0 8px 0 0; }
+            .v2-rail__spacer { display: none; }
+            :root { --v2-top-h: 0px; }
+            .v2-top {
+                position: static; height: auto; padding: 10px 14px; row-gap: 10px;
+                grid-template-columns: minmax(0, 1fr); grid-template-rows: auto;
+                grid-template-areas: "logo" "tabs" "search" "actions";
+            }
+            .v2-top .workspace-tabs-container { height: 44px; }
+            .v2-search { max-width: none; justify-self: stretch; }
+            .v2-top__right { justify-content: flex-start; flex-wrap: wrap; }
+            .v2-hire, .v2-work { padding-left: 14px; padding-right: 14px; }
+            .v2-tablebar { margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .v2-profile, .v2-hire__toggle .v2-i, .v2-tl__chip { transition: none; }
+            .v2-sec.is-flash { animation: none; }
+        }
+        @media print {
+            .v2-rail, .v2-top, .v2-hire, .v2-profile, .v2-toolbar, .v2-insp, .v2-timeline, .v2-hint { display: none !important; }
+            .v2-tablebar { position: static; }
+            .v2-app table.matrix-table th { transform: none !important; }
+        }
+        .v2-app .summary-row > span:first-child { color: var(--text-secondary); }
+        .v2-app #v2SecLinks .summary-row > a:first-child { color: var(--v2-link) !important; }
+        .v2-app .empty-placeholder .empty-icon { display: block; margin: 0 auto 12px; }
+        .v2-app .empty-placeholder::after { display: block; }
+        /* Timeline markers: labels sit under the lanes so they never cover the week headers */
+        .v2-tl { padding-bottom: 28px; }
+        .v2-tl__marker { top: 34px; bottom: 26px; }
+        .v2-tl__marker--start::before { top: auto; bottom: -20px; left: -1px; }
+        .v2-tl__marker--today::before { bottom: -20px; left: -1px; background: var(--panel-bg); padding: 0 4px; border: 1px dashed var(--mri-err); border-radius: 3px; }
+        .v2-tl__legend { position: absolute; right: 16px; bottom: 6px; padding: 0; }
+        /* Delete: red-orange as an outline/icon only (white text on #FF6C36 fails contrast) */
+        .v2-app .btn-bulk-delete { background: transparent; border: 1px solid var(--mri-err); }
+        .v2-app .btn-bulk-delete svg { fill: var(--mri-err); }
+        .v2-app .btn-bulk-delete:hover:not(:disabled) { background: rgba(255, 108, 54, .18); }
+        @media (max-width: 760px) {
+            .v2-hire__facts { flex-wrap: wrap; gap: 12px 24px; }
+            .v2-hire__name { font-size: 26px; }
+            .v2-app .config-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 
@@ -3031,14 +3786,14 @@
     <div id="portal-transition" class="portal-transition-container"></div>
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('theme') || 'light';
+            const savedTheme = localStorage.getItem('appTheme') || 'light';
             document.documentElement.setAttribute('data-theme', savedTheme);
             
             const portal = document.getElementById('portal-transition');
             if (savedTheme === 'dark') {
-                portal.style.backgroundColor = '#0f172a';
+                portal.style.backgroundColor = '#04202B';
             } else {
-                portal.style.backgroundColor = '#f8fafc';
+                portal.style.backgroundColor = '#F5F8F9';
             }
 
             window.addEventListener('DOMContentLoaded', () => {
@@ -3103,67 +3858,145 @@
         })();
     </script>
 
-    <div class="container">
-        <header class="sequential-animate delay-1">
-            <img src="assets/mri_lp_logo.png" alt="MRI Learning Plan Logo"
-                style="height: 91px; margin-bottom: 4px; display: block;">
+    <!-- ===================== LP Designer Pro v2 layout =====================
+         Rail + top bar + new hire header + schedule workspace + inspector.
+         All v1 element IDs and handlers are preserved; v2-* classes are new. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="v2i-plan" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+        <symbol id="v2i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+        <symbol id="v2i-tpl" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+        <symbol id="v2i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+        <symbol id="v2i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+        <symbol id="v2i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol>
+        <symbol id="v2i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+        <symbol id="v2i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 2-2.5 2-2.5 4M12 17h.01"/></symbol>
+        <symbol id="v2i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 9 4a8 8 0 1 0 11 10z"/></symbol>
+        <symbol id="v2i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+        <symbol id="v2i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+        <symbol id="v2i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+        <symbol id="v2i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H9a5 5 0 0 0 0 10h3"/></symbol>
+        <symbol id="v2i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="v2i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="v2i-sort" viewBox="0 0 24 24"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></symbol>
+        <symbol id="v2i-up" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></symbol>
+        <symbol id="v2i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+        <symbol id="v2i-clip" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></symbol>
+        <symbol id="v2i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+        <symbol id="v2i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4"/></symbol>
+        <symbol id="v2i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5zM8 3v5h7M8 21v-7h8v7"/></symbol>
+        <symbol id="v2i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+        <symbol id="v2i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+        <symbol id="v2i-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></symbol>
+        <symbol id="v2i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></symbol>
+        <symbol id="v2i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></symbol>
+        <symbol id="v2i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+        <symbol id="v2i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></symbol>
+        <symbol id="v2i-timeline" viewBox="0 0 24 24"><path d="M3 6h8M7 12h10M5 18h6M21 3v18"/></symbol>
+        <symbol id="v2i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.7-6L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.7 6L3 16M3 21v-5h5"/></symbol>
+        <symbol id="v2i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+        <symbol id="v2i-pie" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
+        <symbol id="v2i-popout" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M10 3h11v11M21 3l-8 8"/></symbol>
+        <symbol id="v2i-checklist" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></symbol>
+        <symbol id="v2i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></symbol>
+        <symbol id="v2i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+        <symbol id="v2i-flag" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></symbol>
+    </svg>
 
-            <!-- Watermark Background Image -->
-            <img class="title-watermark" src="assets/trend_watermark.png" alt="Branding Watermark" aria-hidden="true">
+    <div class="container v2-app">
 
-            <div class="app-title-group">
-                <h1 class="app-main-title">LP Designer Pro</h1>
-                <p class="app-sub-tagline">Precision scheduling for complex learning paths.</p>
+        <nav class="v2-rail" aria-label="App sections">
+            <div class="v2-rail__mark">
+                <img class="title-watermark v2-rail__icon" src="assets/trend_watermark.png" alt="LP Designer Pro">
             </div>
-
-            <div style="position: absolute; top: 0; right: 108px; display: flex; gap: 8px;">
-                <button id="undoBtn" class="history-btn" onclick="executeUndo()" title="Undo (Ctrl+Z)" disabled>↩
-                    Undo</button>
-                <button id="redoBtn" class="history-btn" onclick="executeRedo()" title="Redo (Ctrl+Y)" disabled>↪
-                    Redo</button>
-                <button id="startTourBtn" class="history-btn" onclick="promptAppTour()">🧭 App Tour</button>
-                <button id="whatsNewBtn" class="history-btn whats-new-btn" onclick="openReleaseNotes()">✨ What's New<span id="whatsNewDot" class="whats-new-dot"></span></button>
-            </div>
-
-            <label class="theme-switch" id="themeToggle" title="Toggle Light/Dark Theme">
-                <input id="themeCheckbox" type="checkbox" name="checkbox" class="theme-switch__checkbox" role="switch" value="dark">
-                <div class="theme-switch__container">
-                    <div class="theme-switch__clouds"></div>
-                    <div class="theme-switch__stars-container">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none">
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688ZM31 23.3545C32.1114 23.2995 33.0551 22.8503 33.8313 22.0069C34.6075 21.1635 34.9956 20.1642 34.9956 19C34.9956 20.1642 35.3837 21.1635 36.1599 22.0069C36.9361 22.8503 37.8798 23.2903 39 23.3545C38.2679 23.3911 37.5976 23.602 36.9802 24.0053C36.3716 24.3995 35.8864 24.9312 35.5248 25.5913C35.172 26.2513 34.9956 26.9572 34.9956 27.7273C34.9956 26.563 34.6075 25.5546 33.8313 24.7112C33.0551 23.8587 32.1114 23.4095 31 23.3545ZM0 36.3545C1.11136 36.2995 2.05513 35.8503 2.83131 35.0069C3.6075 34.1635 3.99559 33.1642 3.99559 32C3.99559 33.1642 4.38368 34.1635 5.15987 35.0069C5.93605 35.8503 6.87982 36.2903 8 36.3545C7.26792 36.3911 6.59757 36.602 5.98015 37.0053C5.37155 37.3995 4.88644 37.9312 4.52481 38.5913C4.172 39.2513 3.99559 39.9572 3.99559 40.7273C3.99559 39.563 3.6075 38.5546 2.83131 37.7112C2.05513 36.8587 1.11136 36.4095 0 36.3545ZM56.8313 24.0069C56.0551 24.8503 55.1114 25.2995 54 25.3545C55.1114 25.4095 56.0551 25.8587 56.8313 26.7112C57.6075 27.5546 57.9956 28.563 57.9956 29.7273C57.9956 28.9572 58.172 28.2513 58.5248 27.5913C58.8864 26.9312 59.3716 26.3995 59.9802 26.0053C60.5976 25.602 61.2679 25.3911 62 25.3545C60.8798 25.2903 59.9361 24.8503 59.1599 24.0069C58.3837 23.1635 57.9956 22.1642 57.9956 21C57.9956 22.1642 57.6075 23.1635 56.8313 24.0069ZM81 25.3545C82.1114 25.2995 83.0551 24.8503 83.8313 24.0069C84.6075 23.1635 84.9956 22.1642 84.9956 21C84.9956 22.1642 85.3837 23.1635 86.1599 24.0069C86.9361 24.8503 87.8798 25.2903 89 25.3545C88.2679 25.3911 87.5976 25.602 86.9802 26.0053C86.3716 26.3995 85.8864 26.9312 85.5248 27.5913C85.172 28.2513 84.9956 28.9572 84.9956 29.7273C84.9956 28.563 84.6075 27.5546 83.8313 26.7112C83.0551 25.8587 82.1114 25.4095 81 25.3545ZM136 36.3545C137.111 36.2995 138.055 35.8503 138.831 35.0069C139.607 34.1635 139.996 33.1642 139.996 32C139.996 33.1642 140.384 34.1635 141.16 35.0069C141.936 35.8503 142.88 36.2903 144 36.3545C143.268 36.3911 142.598 36.602 141.98 37.0053C141.372 37.3995 140.886 37.9312 140.525 38.5913C140.172 39.2513 139.996 39.9572 139.996 40.7273C139.996 39.563 139.607 38.5546 138.831 37.7112C138.055 36.8587 137.111 36.4095 136 36.3545ZM101.831 49.0069C101.055 49.8503 100.111 50.2995 99 50.3545C100.111 50.4095 101.055 50.8587 101.831 51.7112C102.607 52.5546 102.996 53.563 102.996 54.7273C102.996 53.9572 103.172 53.2513 103.525 52.5913C103.886 51.9312 104.372 51.3995 104.98 51.0053C105.598 50.602 106.268 50.3911 107 50.3545C105.88 50.2903 104.936 49.8503 104.16 49.0069C103.384 48.1635 102.996 47.1642 102.996 46C102.996 47.1642 102.607 48.1635 101.831 49.0069Z" fill="currentColor"></path>
-                        </svg>
-                    </div>
-                    <div class="theme-switch__circle-container">
-                        <div class="theme-switch__sun-moon-container">
-                            <div class="theme-switch__moon">
-                                <div class="theme-switch__spot"></div>
-                                <div class="theme-switch__spot"></div>
-                                <div class="theme-switch__spot"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <button type="button" class="v2-rail__btn" data-v2-go="schedule" title="Schedule" aria-label="Go to schedule"><svg class="v2-i"><use href="#v2i-plan"/></svg></button>
+            <button type="button" class="v2-rail__btn" data-v2-go="profile" title="New hire profile" aria-label="Edit new hire profile"><svg class="v2-i"><use href="#v2i-user"/></svg></button>
+            <button type="button" class="v2-rail__btn" data-v2-go="checklist" title="Before you export" aria-label="Go to the before you export checklist"><svg class="v2-i"><use href="#v2i-checklist"/></svg><span class="v2-rail__badge" id="v2RailCheckBadge" hidden></span></button>
+            <button type="button" class="v2-rail__btn" data-v2-go="templates" title="LP templates" aria-label="Go to LP templates"><svg class="v2-i"><use href="#v2i-tpl"/></svg></button>
+            <button type="button" class="v2-rail__btn" data-v2-go="metrics" title="Summary metrics" aria-label="Go to summary metrics"><svg class="v2-i"><use href="#v2i-chart"/></svg></button>
+            <button type="button" class="v2-rail__btn" data-v2-go="calendar" title="Calendar" aria-label="Go to calendar"><svg class="v2-i"><use href="#v2i-cal"/></svg></button>
+            <button type="button" class="v2-rail__btn" data-v2-go="links" title="Quick links" aria-label="Go to quick links"><svg class="v2-i"><use href="#v2i-link"/></svg></button>
+            <span class="v2-rail__spacer"></span>
+            <button type="button" id="whatsNewBtn" class="v2-rail__btn whats-new-btn" onclick="openReleaseNotes()" title="What's new" aria-label="What's new"><svg class="v2-i"><use href="#v2i-spark"/></svg><span id="whatsNewDot" class="whats-new-dot"></span></button>
+            <button type="button" id="startTourBtn" class="v2-rail__btn" onclick="promptAppTour()" title="App tour" aria-label="Start app tour"><svg class="v2-i"><use href="#v2i-help"/></svg></button>
+            <label class="v2-rail__btn v2-theme" id="themeToggle" title="Switch light or dark theme">
+                <input id="themeCheckbox" type="checkbox" name="checkbox" class="theme-switch__checkbox v2-sr" role="switch" value="dark" aria-label="Dark theme">
+                <svg class="v2-i v2-theme__moon" aria-hidden="true"><use href="#v2i-moon"/></svg>
+                <svg class="v2-i v2-theme__sun" aria-hidden="true"><use href="#v2i-sun"/></svg>
             </label>
-        </header>
+        </nav>
 
-        <div class="workspace-tabs-container sequential-animate delay-2" id="workspaceTabsContainer"></div>
+        <div class="v2-main">
+            <header class="v2-top">
+                <div class="v2-top__left">
+                    <img class="v2-logo v2-logo--light" src="assets/MRI_Logo_RGB_NoTag.png" alt="MRI Software">
+                    <img class="v2-logo v2-logo--dark" src="assets/MRI_Logo_RGB_reversedSM.png" alt="MRI Software">
+                    <div class="workspace-tabs-container" id="workspaceTabsContainer" role="tablist" aria-label="Learning plans"></div>
+                </div>
 
-        <div class="section-panel-label sequential-animate delay-3">
-            👤 New Hire Profile Details
-            <button class="profile-reset-btn" onclick="resetProfileDetails()" title="Reset Profile Details">
-                <span class="profile-reset-btn__text">Reset</span>
-                <span class="profile-reset-btn__icon">
-                    <svg class="svg-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
-                        <path d="M16 3h5v5"/>
-                        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
-                        <path d="M8 21H3v-5"/>
-                    </svg>
-                </span>
-            </button>
-        </div>
-        <div class="config-grid sequential-animate delay-3" id="globalConfigGrid">
+                <div class="v2-search search-wrapper">
+                    <svg class="v2-i" aria-hidden="true"><use href="#v2i-search"/></svg>
+                    <input type="text" id="matrixSearchInput" class="table-input" placeholder="Search sessions" aria-label="Search all rows" onkeyup="executeLiveSearch()">
+                    <kbd class="v2-kbd" aria-hidden="true">/</kbd>
+                </div>
+
+                <div class="v2-top__right">
+                <div class="v2-top__group">
+                    <button id="undoBtn" class="history-btn v2-btn v2-btn--icon v2-btn--ghost" onclick="executeUndo()" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg class="v2-i"><use href="#v2i-undo"/></svg></button>
+                    <button id="redoBtn" class="history-btn v2-btn v2-btn--icon v2-btn--ghost" onclick="executeRedo()" title="Redo (Ctrl+Y)" aria-label="Redo" disabled><svg class="v2-i"><use href="#v2i-redo"/></svg></button>
+                </div>
+
+                <details class="v2-menu">
+                    <summary class="v2-btn" id="v2SessionMenu"><svg class="v2-i"><use href="#v2i-file"/></svg>Session<svg class="v2-i v2-i--sm"><use href="#v2i-chev"/></svg></summary>
+                    <div class="v2-menu__list" role="menu">
+                        <button type="button" role="menuitem" class="v2-menu__item" onclick="exportWorkspaceStateToJSON()"><svg class="v2-i"><use href="#v2i-save"/></svg><span>Save session<small>Download this plan as a .json file</small></span></button>
+                        <button type="button" role="menuitem" class="v2-menu__item" onclick="document.getElementById('importSessionInput').click()"><svg class="v2-i"><use href="#v2i-folder"/></svg><span>Load session<small>Open a saved .json plan in a new tab</small></span></button>
+                        <hr class="v2-menu__sep">
+                        <button type="button" role="menuitem" class="v2-menu__item v2-menu__item--danger" onclick="clearWorkspace()"><svg class="v2-i"><use href="#v2i-trash"/></svg><span>Clear table<small>Remove every row from this plan</small></span></button>
+                    </div>
+                </details>
+
+                <details class="v2-menu">
+                    <summary class="v2-btn" id="v2EmailMenu"><svg class="v2-i"><use href="#v2i-mail"/></svg>Email<svg class="v2-i v2-i--sm"><use href="#v2i-chev"/></svg></summary>
+                    <div class="v2-menu__list" role="menu">
+                        <button type="button" role="menuitem" class="v2-menu__item" onclick="previewNewHireEmail()"><svg class="v2-i"><use href="#v2i-user"/></svg><span>New hire email<small>Preview and edit before sending</small></span></button>
+                        <button type="button" role="menuitem" class="v2-menu__item" onclick="previewManagerEmail()"><svg class="v2-i"><use href="#v2i-mail"/></svg><span>Manager email<small>Preview and edit before sending</small></span></button>
+                        <p class="v2-menu__note">Emails don't include the PDF. Export it and attach it yourself.</p>
+                    </div>
+                </details>
+
+                <details class="v2-menu v2-menu--end">
+                    <summary class="v2-btn v2-btn--primary" id="v2ExportMenu"><svg class="v2-i"><use href="#v2i-down"/></svg>Export<span class="v2-badge" id="v2ExportBadge" hidden></span><svg class="v2-i v2-i--sm"><use href="#v2i-chev"/></svg></summary>
+                    <div class="v2-menu__list" role="menu">
+                        <button type="button" role="menuitem" class="v2-menu__item v2-menu__item--warn" id="v2ExportCheck" data-v2-go="checklist" hidden><svg class="v2-i"><use href="#v2i-alert"/></svg><span><span id="v2ExportCheckText">Check the plan first</span><small id="v2ExportCheckSub">See what's missing before you export</small></span></button>
+                        <button type="button" role="menuitem" class="v2-menu__item" onclick="generateAndDownloadBinaryXLSX()"><svg class="v2-i"><use href="#v2i-sheet"/></svg><span>Excel workbook<small>Download as .xlsx</small></span></button>
+                        <button type="button" role="menuitem" class="v2-menu__item" onclick="generateAndTriggerPrintJob()"><svg class="v2-i"><use href="#v2i-print"/></svg><span>Print or save as PDF<small>Opens your browser's print dialog</small></span></button>
+                    </div>
+                </details>
+                </div>
+            </header>
+
+            <section class="v2-hire" aria-label="New hire summary">
+                <div class="v2-hire__who">
+                    <h1 class="v2-hire__name" id="v2HireName">New learning plan</h1>
+                    <p class="v2-hire__meta" id="v2HireMeta">Add the new hire's details to get started.</p>
+                </div>
+                <button type="button" class="v2-btn v2-btn--ghost v2-hire__toggle" id="v2ProfileToggle" aria-expanded="false" aria-controls="v2Profile">
+                    <span class="v2-hire__toggle-text">Edit profile</span><svg class="v2-i v2-i--sm"><use href="#v2i-chev"/></svg>
+                </button>
+                <dl class="v2-hire__facts">
+                    <div><dt>Start date</dt><dd id="v2FactStart">Not set</dd></div>
+                    <div><dt>Learning period</dt><dd id="v2FactPeriod">N/A</dd></div>
+                    <div><dt>Total time</dt><dd id="v2FactTime">0m</dd></div>
+                </dl>
+            </section>
+
+            <section class="v2-profile" id="v2Profile" aria-label="New hire profile details">
+                <div class="v2-profile__inner">
+                    <div class="v2-profile__head">
+                        <h2 class="v2-h2">New hire profile</h2>
+                        <button type="button" class="v2-btn v2-btn--ghost" onclick="resetProfileDetails()" title="Reset profile details"><svg class="v2-i"><use href="#v2i-refresh"/></svg>Reset details</button>
+                    </div>
+                    <div class="config-grid" id="globalConfigGrid">
             <div class="config-field"><label>Pride Member Name</label><input type="text" id="metaPrideName"
                     placeholder="Enter Candidate Name..."></div>
             <div class="config-field"><label>Pride Member Email</label><input type="email" id="metaPrideEmail"
@@ -3193,278 +4026,66 @@
             <div class="config-field"><label>Your Email Address</label><input type="email" id="metaLPEmail"
                     placeholder="Enter your email..."></div>
         </div>
+                </div>
+            </section>
 
-        <div id="controlPanelHeader" class="control-panel-toggle sequential-animate delay-4" onclick="toggleControlPanel()"
-            title="Click to collapse/expand control panels">
-            <div style="display: flex; align-items: center; gap: 6px;">🎛️ Workspace Control Panels</div>
-            <span id="controlPanelIcon" style="transition: transform 0.3s ease;">▼</span>
-        </div>
-
-        <div id="controlPanelWrapper" class="middle-section-wrapper sequential-animate delay-4">
-            <div class="middle-section-container">
-
-                <div class="middle-section-block">
-                    <div class="section-panel-label">⚡Quick Actions</div>
-                    <div class="actions-grid" id="actionsPanel">
-                        <button class="btn-quick-action btn-quick-add" onclick="insertAdHocAtTop()">
-                            <span class="btn-text">Add Row</span>
-                            <span class="btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
-                        </button>
-                        <button class="btn-quick-action btn-quick-sort" onclick="executeChronologicalSort()">
-                            <span class="btn-text">Sort Schedule</span>
-                            <span class="btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4"></path><path d="M7 20V4"></path><path d="m21 8-4-4-4 4"></path><path d="M17 4v16"></path></svg></span>
-                        </button>
-                        <button class="btn-quick-action btn-quick-export" onclick="generateAndDownloadBinaryXLSX()">
-                            <span class="btn-text">Export .xlsx</span>
-                            <span class="btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span>
-                        </button>
-                        <button class="btn-quick-action btn-quick-import" onclick="document.getElementById('importFileInput').click()">
-                            <span class="btn-text">Import File</span>
-                            <span class="btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><path d="M2 10h20"></path></svg></span>
-                        </button>
-                        <button class="btn-quick-action btn-quick-print" onclick="generateAndTriggerPrintJob()">
-                            <span class="btn-text">Print PDF</span>
-                            <span class="btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg></span>
-                        </button>
-                        <button class="btn-quick-action btn-quick-ems" onclick="openEmsImportModal()">
-                            <span class="btn-text">EMS Import</span>
-                            <span class="btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><line x1="9" y1="12" x2="15" y2="12"></line><line x1="9" y1="16" x2="15" y2="16"></line><line x1="9" y1="8" x2="10" y2="8"></line></svg></span>
-                        </button>
-
-                        <div style="grid-column: span 2; height: 1px; background: var(--border-color); margin: 4px 0;">
-                        </div>
-
-                        <button class="btn-quick-action btn-quick-save" onclick="exportWorkspaceStateToJSON()">
-                            <span class="btn-text">Save Session</span>
-                            <span class="btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span>
-                        </button>
-                        <button class="btn-quick-action btn-quick-load" onclick="document.getElementById('importSessionInput').click()">
-                            <span class="btn-text">Load Session</span>
-                            <span class="btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg></span>
-                        </button>
-
-                        <button class="btn-quick-action btn-quick-clear" style="grid-column: span 2;" onclick="clearWorkspace()">
-                            <span class="btn-text">Clear Table</span>
-                            <span class="btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg></span>
-                        </button>
-
-                        <div style="grid-column: span 2; height: 1px; background: var(--border-color); margin: 4px 0;"></div>
-
-                        <button class="btn-quick-action btn-quick-email" onclick="previewNewHireEmail()">
-                            <span class="btn-text">New Hire Email</span>
-                            <span class="btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span>
-                        </button>
-                        <button class="btn-quick-action btn-quick-email" onclick="previewManagerEmail()">
-                            <span class="btn-text">Manager Email</span>
-                            <span class="btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span>
-                        </button>
-
-                        <div style="grid-column: span 2; text-align: center; font-size: 11px; color: var(--text-secondary); margin-top: 4px; line-height: 1.4;">
-                            Generate and modify pre-filled emails. <strong>Attach PDF manually!</strong>
-                        </div>
-
+            <div class="v2-body">
+                <main class="v2-work" id="v2Work">
+                    <div class="v2-toolbar" id="actionsPanel">
+                        <button type="button" class="v2-btn v2-btn--primary" onclick="insertAdHocAtTop()"><svg class="v2-i"><use href="#v2i-plus"/></svg>Add row</button>
+                        <button type="button" class="v2-btn" data-v2-go="templates"><svg class="v2-i"><use href="#v2i-tpl"/></svg>Apply template</button>
+                        <button type="button" class="v2-btn" onclick="executeChronologicalSort()"><svg class="v2-i"><use href="#v2i-sort"/></svg>Sort by date</button>
+                        <span class="v2-toolbar__div" aria-hidden="true"></span>
+                        <button type="button" class="v2-btn v2-btn--ghost" onclick="document.getElementById('importFileInput').click()"><svg class="v2-i"><use href="#v2i-up"/></svg>Import file</button>
+                        <button type="button" class="v2-btn v2-btn--ghost" onclick="openEmsImportModal()"><svg class="v2-i"><use href="#v2i-clip"/></svg>EMS import</button>
+                        <span class="v2-toolbar__spacer"></span>
+                        <button type="button" class="v2-btn v2-btn--ghost" id="v2TimelineToggle" aria-pressed="true" aria-controls="v2Timeline"><svg class="v2-i"><use href="#v2i-timeline"/></svg>Timeline</button>
+                        <button type="button" class="v2-btn v2-btn--ghost control-panel-toggle" id="controlPanelHeader" onclick="toggleControlPanel()" title="Show or hide the side panel" aria-controls="controlPanelWrapper"><svg class="v2-i" id="controlPanelIcon"><use href="#v2i-panel"/></svg>Side panel</button>
                         <input type="file" id="importFileInput" style="display:none;" accept=".xlsx, .xls, .csv"
                             onchange="handleFileImport(event)">
                         <input type="file" id="importSessionInput" style="display:none;" accept=".json"
                             onchange="importWorkspaceStateFromJSON(event)">
                     </div>
-                </div>
 
-                <!-- LP Templates Block -->
-                <div class="middle-section-block">
-                    <div class="section-panel-label">📂 LP Templates</div>
-                    <div class="summary-panel" style="gap: 14px; display: flex; flex-direction: column;">
-                        <!-- Region Radio Buttons -->
-                        <div>
-                            <div style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; letter-spacing: 0.5px;">Region</div>
-                            <div id="lpTemplateRegionGroup" style="display: flex; flex-wrap: wrap; gap: 8px;">
-                                <label style="display: flex; align-items: center; gap: 5px; font-size: 13px; cursor: pointer; user-select: none;">
-                                    <input type="radio" name="lpTemplateRegion" value="apac" onchange="onLpTemplateRegionChange()" style="cursor: pointer; margin: 0;"> APAC
-                                </label>
-                                <label style="display: flex; align-items: center; gap: 5px; font-size: 13px; cursor: pointer; user-select: none;">
-                                    <input type="radio" name="lpTemplateRegion" value="na" onchange="onLpTemplateRegionChange()" style="cursor: pointer; margin: 0;"> NA
-                                </label>
-                                <label style="display: flex; align-items: center; gap: 5px; font-size: 13px; cursor: pointer; user-select: none;">
-                                    <input type="radio" name="lpTemplateRegion" value="emea" onchange="onLpTemplateRegionChange()" style="cursor: pointer; margin: 0;"> EMEA
-                                </label>
-                                <label style="display: flex; align-items: center; gap: 5px; font-size: 13px; cursor: pointer; user-select: none;">
-                                    <input type="radio" name="lpTemplateRegion" value="sa" onchange="onLpTemplateRegionChange()" style="cursor: pointer; margin: 0;"> SA
-                                </label>
-                                <label style="display: flex; align-items: center; gap: 5px; font-size: 13px; cursor: pointer; user-select: none;">
-                                    <input type="radio" name="lpTemplateRegion" value="ind" onchange="onLpTemplateRegionChange()" style="cursor: pointer; margin: 0;"> INDIA
-                                </label>
+                    <section class="v2-timeline" id="v2Timeline" aria-label="Plan timeline"></section>
+
+                    <div class="v2-tablebar" id="v2TableBar">
+                        <div class="v2-tablebar__row">
+                        <p class="v2-hint">Select rows to copy or delete them. Type <code>[Link text](https://url.com)</code> in a notes cell to add a link.</p>
+                        <div class="v2-bulk">
+                            <div id="bulkActionBar" class="bulk-action-bar">
+                            <div class="bulk-action-text"><span id="bulkActionCount">0</span> row(s) selected</div>
+                            <div style="display: flex; gap: 8px;">
+                                <button id="copySelectedBtn" class="bulk-action-btn"
+                                    style="background: rgba(255,255,255,0.3);" onclick="executeBulkAction('copy')">Copy
+                                    Selected</button>
+                                <button class="bulk-action-btn" onclick="executeBulkAction('updateCalc')">Update Calc
+                                    Col.</button>
+                                <button type="button" class="bulk-action-btn" onclick="LPDateLock.bulkSetLock(true)"
+                                    aria-label="Lock Live and Due Dates on selected rows"
+                                    title="Freeze the dates on selected rows so Start Date changes won't move them">🔒 Lock
+                                    Dates</button>
+                                <button type="button" class="bulk-action-btn" onclick="LPDateLock.bulkSetLock(false)"
+                                    aria-label="Unlock Live and Due Dates on selected rows"
+                                    title="Let the dates on selected rows follow Calc again">🔓 Unlock
+                                    Dates</button>
+                                <button class="bulk-action-btn" onclick="executeBulkAction('keep')">Keep Only
+                                    Selected</button>
+                                <button class="btn-bulk-delete" onclick="executeBulkAction('delete')">
+                                    <span class="text">Delete</span>
+                                    <span class="icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                            <path d="M3 6v18h18v-18h-18zm5 14c0 .552-.448 1-1 1s-1-.448-1-1v-10c0-.552.448-1 1-1s1 .448 1 1v10zm5 0c0 .552-.448 1-1 1s-1-.448-1-1v-10c0-.552.448-1 1-1s1 .448 1 1v10zm5 0c0 .552-.448 1-1 1s-1-.448-1-1v-10c0-.552.448-1 1-1s1 .448 1 1v10zm4-18v2h-20v-2h5.711c.9 0 1.761-.561 2.089-1.412l.616-1.588h7.169l.616 1.588c.328.851 1.189 1.412 2.089 1.412h5.71z"></path>
+                                        </svg>
+                                    </span>
+                                </button>
                             </div>
                         </div>
-                        <!-- Product Dropdown -->
-                        <div class="config-field" style="margin: 0;">
-                            <label style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.5px;">Product</label>
-                            <select id="lpTemplateProductSelect" style="padding: 7px 10px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--input-bg); color: var(--text-primary); font-size: 13px;">
-                                <option value="">-- Select a region first --</option>
-                            </select>
                         </div>
-                        <!-- Action Buttons -->
-                        <div style="display: flex; gap: 8px;">
-                            <button class="btn btn-secondary" style="flex: 1; padding: 8px 12px; font-size: 13px;" onclick="lpTemplatePreview()">Preview</button>
-                            <button class="btn btn-primary" style="flex: 1; padding: 8px 12px; font-size: 13px;" onclick="lpTemplateApply()">Apply</button>
                         </div>
-                    </div>
-                </div>
-
-                <div class="middle-section-block">
-                    <div class="section-panel-label" style="justify-content: space-between; width: 100%;">
-                        <div style="display: flex; align-items: center; gap: 6px;">📊 Summary Metrics</div>
-                        <div style="display: flex; gap: 4px;">
-                            <button class="refresh-btn" onclick="setSummaryMode('text')" title="Text View">📄</button>
-                            <button class="refresh-btn" onclick="setSummaryMode('bar')" title="Bar Chart">📊</button>
-                            <button class="refresh-btn" onclick="setSummaryMode('pie')" title="Pie Chart">🥧</button>
-                            <button class="refresh-btn" onclick="runGlobalRecalculationEngine()"
-                                title="Recalculate Metrics">🔄</button>
-                        </div>
-                    </div>
-                    <div class="summary-panel" id="summaryPanel"
-                        style="position: relative; height: 100%; padding: 16px;">
-                        <div id="summaryTextPanel"
-                            style="display: flex; flex-direction: column; gap: 8px; width: 100%;"></div>
-                        <div id="summaryChartPanel"
-                            style="display: none; width: 100%; height: 100%; flex-direction: column; justify-content: space-between; align-items: center; position: relative;">
-                            <div style="flex: 1; width: 100%; position: relative; display: flex; justify-content: center; align-items: center;">
-                                <canvas id="metricsChart"></canvas>
-                            </div>
-                            <div id="customChartLegend" style="width: 100%; display: none; flex-direction: column; gap: 6px; align-self: flex-start; padding: 4px 8px; margin-top: auto;"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="middle-section-block" id="calendarBlock" style="transition: all 0.3s ease;">
-                    <div class="section-panel-label"
-                        style="justify-content: space-between; width: 100%; display: flex; align-items: center;">
-                        <div style="display: flex; align-items: center; gap: 6px;">📅 Calendar</div>
-                        <div style="display: flex; gap: 8px; align-items: center;">
-                            <label
-                                style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); display: flex; align-items: center; gap: 4px; cursor: pointer; user-select: none; margin: 0;">
-                                <input type="checkbox" id="calendarMonthToggle"
-                                    onchange="toggleTwoMonthsMode(this.checked)"
-                                    style="width: auto; cursor: pointer; margin: 0;"> 2 mth
-                            </label>
-                            <label
-                                style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); display: flex; align-items: center; gap: 4px; cursor: pointer; user-select: none; margin: 0;">
-                                <input type="checkbox" id="calendarStartMondayToggle"
-                                    onchange="toggleStartMondayMode(this.checked)"
-                                    style="width: auto; cursor: pointer; margin: 0;"> Sun/Mon
-                            </label>
-                            <button id="calendarUndockBtn" class="refresh-btn" onclick="undockCalendar()"
-                                title="Undock Calendar" style="margin: 0; padding: 4px;">↗</button>
-                        </div>
-                    </div>
-                    <div class="summary-panel" id="dockedCalendarBody" style="height: 100%; padding: 12px; gap: 8px;">
-                        <!-- Calendar content or floating placeholder will render here -->
-                    </div>
-                </div>
-                <div class="middle-section-block">
-                    <div class="section-panel-label">🔗 Quick Links</div>
-                    <div class="summary-panel" style="gap: 12px;">
-                        <div class="summary-row">
-                            <a href="https://app.smartsheet.com/b/form/04e2516e8e0c42f28f39c88f5abd9409"
-                                id="crtFormLink" target="_blank"
-                                style="color: var(--accent-color); text-decoration: none; font-weight: 600;">CRT
-                                Form</a>
-                            <button class="row-action-btn"
-                                onclick="copyQuickLink(this, 'https://app.smartsheet.com/b/form/04e2516e8e0c42f28f39c88f5abd9409')"
-                                title="Copy Link">📋</button>
-                        </div>
-                        <div class="summary-row">
-                            <a href="https://app.smartsheet.com/sheets/Rx2rV4cwcJxMwj4Cxc3r8HrqfPrmhfgmV2PmG9F1?view=grid"
-                                target="_blank"
-                                style="color: var(--accent-color); text-decoration: none; font-weight: 600;">CRT
-                                Tracker</a>
-                            <button class="row-action-btn"
-                                onclick="copyQuickLink(this, 'https://app.smartsheet.com/sheets/Rx2rV4cwcJxMwj4Cxc3r8HrqfPrmhfgmV2PmG9F1?view=grid')"
-                                title="Copy Link">📋</button>
-                        </div>
-                        <div class="summary-row">
-                            <a href="https://mrisoftware.csod.com/Default.aspx" target="_blank"
-                                style="color: var(--accent-color); text-decoration: none; font-weight: 600;">CSOD
-                                Admin</a>
-                            <button class="row-action-btn"
-                                onclick="copyQuickLink(this, 'https://mrisoftware.csod.com/Default.aspx')"
-                                title="Copy Link">📋</button>
-                        </div>
-                        <div class="summary-row">
-                            <a href="https://app.smartsheet.com/sheets/M4wmFf6VjfMv8XvGWjPvH4V7pgmFvHc7wf4gj7V1?view=grid"
-                                target="_blank"
-                                style="color: var(--accent-color); text-decoration: none; font-weight: 600;">New Hire
-                                Tracker</a>
-                            <button class="row-action-btn"
-                                onclick="copyQuickLink(this, 'https://app.smartsheet.com/sheets/M4wmFf6VjfMv8XvGWjPvH4V7pgmFvHc7wf4gj7V1?view=grid')"
-                                title="Copy Link">📋</button>
-                        </div>
-                        <div class="summary-row">
-                            <a href="https://mrisoftware.sharepoint.com/sites/educationservices-internal/Learning%20Plans/Forms/AllItems.aspx?id=%2Fsites%2Feducationservices%2Dinternal%2FLearning%20Plans%2FLearning%20Plans%20by%20Orientation%20Session&viewid=e31e3c5e%2D0292%2D4751%2D8690%2D70f242499f9a"
-                                target="_blank"
-                                style="color: var(--accent-color); text-decoration: none; font-weight: 600;"
-                                title="ES Learning Plans">ES Learning Plans</a>
-                            <button class="row-action-btn"
-                                onclick="copyQuickLink(this, 'https://mrisoftware.sharepoint.com/sites/educationservices-internal/Learning%20Plans/Forms/AllItems.aspx?id=%2Fsites%2Feducationservices%2Dinternal%2FLearning%20Plans%2FLearning%20Plans%20by%20Orientation%20Session&viewid=e31e3c5e%2D0292%2D4751%2D8690%2D70f242499f9a')"
-                                title="Copy Link">📋</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="sequential-animate delay-5"
-                style="display: flex; gap: 16px; margin-top: 16px; margin-bottom: 16px; align-items: center; position: relative;">
-                <div class="search-wrapper"
-                    style="position: relative; flex-shrink: 0; width: 300px; margin-left: 20px;">
-                    <svg style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--text-secondary);"
-                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                    </svg>
-                    <input type="text" id="matrixSearchInput" class="table-input"
-                        style="width: 100%; padding: 8px 16px 8px 38px; border-radius: 20px; border: 1px solid var(--border-color); background: var(--input-bg); font-size: 13px; transition: border-color 0.2s, box-shadow 0.2s; height: 36px;"
-                        placeholder="Search all rows..." onkeyup="executeLiveSearch()">
-                </div>
-
-                <div style="position: relative; flex-grow: 1;">
-                    <div class="paste-notice" style="margin-bottom: 10px;">
-                        💡 <strong>Interactive Table:</strong> Select rows to copy/delete. Duplicate rows, or type
-                        <code>[Link Text](https://url.com)</code> in notes to embed links.
                     </div>
 
-                    <div id="bulkActionBar" class="bulk-action-bar">
-                        <div class="bulk-action-text"><span id="bulkActionCount">0</span> row(s) selected</div>
-                        <div style="display: flex; gap: 8px;">
-                            <button id="copySelectedBtn" class="bulk-action-btn"
-                                style="background: rgba(255,255,255,0.3);" onclick="executeBulkAction('copy')">Copy
-                                Selected</button>
-                            <button class="bulk-action-btn" onclick="executeBulkAction('updateCalc')">Update Calc
-                                Col.</button>
-                            <button type="button" class="bulk-action-btn" onclick="LPDateLock.bulkSetLock(true)"
-                                aria-label="Lock Live and Due Dates on selected rows"
-                                title="Freeze the dates on selected rows so Start Date changes won't move them">🔒 Lock
-                                Dates</button>
-                            <button type="button" class="bulk-action-btn" onclick="LPDateLock.bulkSetLock(false)"
-                                aria-label="Unlock Live and Due Dates on selected rows"
-                                title="Let the dates on selected rows follow Calc again">🔓 Unlock
-                                Dates</button>
-                            <button class="bulk-action-btn" onclick="executeBulkAction('keep')">Keep Only
-                                Selected</button>
-                            <button class="btn-bulk-delete" onclick="executeBulkAction('delete')">
-                                <span class="text">Delete</span>
-                                <span class="icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                        <path d="M3 6v18h18v-18h-18zm5 14c0 .552-.448 1-1 1s-1-.448-1-1v-10c0-.552.448-1 1-1s1 .448 1 1v10zm5 0c0 .552-.448 1-1 1s-1-.448-1-1v-10c0-.552.448-1 1-1s1 .448 1 1v10zm5 0c0 .552-.448 1-1 1s-1-.448-1-1v-10c0-.552.448-1 1-1s1 .448 1 1v10zm4-18v2h-20v-2h5.711c.9 0 1.761-.561 2.089-1.412l.616-1.588h7.169l.616 1.588c.328.851 1.189 1.412 2.089 1.412h5.71z"></path>
-                                    </svg>
-                                </span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="top-scrollbar-container sequential-animate delay-5" id="topScrollContainer">
-                <div id="topScrollDummy" style="height: 1px;"></div>
-            </div>
-
-            <div class="matrix-viewport sequential-animate delay-5" id="matrixViewport">
+                    <div class="matrix-viewport" id="matrixViewport">
                 <table id="matrixTable" class="matrix-table">
                     <thead>
                         <tr>
@@ -3547,7 +4168,142 @@
                     </svg>
                 </div>
             </div>
+                    <!-- Horizontal scrollbar for the table: pinned to the bottom of the window while the table is in view -->
+                    <div class="top-scrollbar-container v2-hscroll" id="topScrollContainer" aria-hidden="true">
+                        <div id="topScrollDummy" style="height: 1px;"></div>
+                    </div>
+                </main>
+
+                <aside class="v2-insp middle-section-wrapper" id="controlPanelWrapper" aria-label="Plan tools">
+                    <div class="v2-insp__scroll middle-section-container">
+
+                        <section class="v2-sec" id="v2SecChecks" aria-labelledby="v2SecChecksTitle">
+                            <div class="v2-sec__head">
+                                <h2 class="v2-h2" id="v2SecChecksTitle">Before you export</h2>
+                                <span class="v2-badge" id="v2CheckCount" hidden></span>
+                            </div>
+                            <div class="v2-checks" id="v2Checklist" aria-live="polite"></div>
+                        </section>
+
+                        <section class="v2-sec" id="v2SecMetrics" aria-labelledby="v2SecMetricsTitle">
+                            <div class="v2-sec__head">
+                                <h2 class="v2-h2" id="v2SecMetricsTitle">Summary</h2>
+                                <div class="v2-seg" role="group" aria-label="Summary view">
+                                    <button type="button" class="refresh-btn" onclick="setSummaryMode('text')" title="List view" aria-label="List view"><svg class="v2-i"><use href="#v2i-text"/></svg></button>
+                                    <button type="button" class="refresh-btn" onclick="setSummaryMode('bar')" title="Bar chart" aria-label="Bar chart"><svg class="v2-i"><use href="#v2i-chart"/></svg></button>
+                                    <button type="button" class="refresh-btn" onclick="setSummaryMode('pie')" title="Pie chart" aria-label="Pie chart"><svg class="v2-i"><use href="#v2i-pie"/></svg></button>
+                                    <button type="button" class="refresh-btn" onclick="runGlobalRecalculationEngine()" title="Recalculate" aria-label="Recalculate"><svg class="v2-i"><use href="#v2i-refresh"/></svg></button>
+                                </div>
+                            </div>
+                            <div class="summary-panel" id="summaryPanel"
+                        style="position: relative; height: 100%; padding: 16px;">
+                        <div id="summaryTextPanel"
+                            style="display: flex; flex-direction: column; gap: 8px; width: 100%;"></div>
+                        <div id="summaryChartPanel"
+                            style="display: none; width: 100%; height: 100%; flex-direction: column; justify-content: space-between; align-items: center; position: relative;">
+                            <div style="flex: 1; width: 100%; position: relative; display: flex; justify-content: center; align-items: center;">
+                                <canvas id="metricsChart"></canvas>
+                            </div>
+                            <div id="customChartLegend" style="width: 100%; display: none; flex-direction: column; gap: 6px; align-self: flex-start; padding: 4px 8px; margin-top: auto;"></div>
+                        </div>
+                    </div>
+                        </section>
+
+                        <section class="v2-sec" id="v2SecLoad" aria-labelledby="v2SecLoadTitle">
+                            <div class="v2-sec__head">
+                                <h2 class="v2-h2" id="v2SecLoadTitle">Hours per week</h2>
+                            </div>
+                            <div class="v2-load" id="v2Load"></div>
+                        </section>
+
+                        <section class="v2-sec" id="v2SecTemplates" aria-labelledby="v2SecTemplatesTitle">
+                            <div class="v2-sec__head"><h2 class="v2-h2" id="v2SecTemplatesTitle">LP templates</h2></div>
+                            <fieldset class="v2-radios" id="lpTemplateRegionGroup">
+                                <legend class="v2-label">Region</legend>
+                                <label><input type="radio" name="lpTemplateRegion" value="apac" onchange="onLpTemplateRegionChange()"><span>APAC</span></label>
+                                <label><input type="radio" name="lpTemplateRegion" value="na" onchange="onLpTemplateRegionChange()"><span>NA</span></label>
+                                <label><input type="radio" name="lpTemplateRegion" value="emea" onchange="onLpTemplateRegionChange()"><span>EMEA</span></label>
+                                <label><input type="radio" name="lpTemplateRegion" value="sa" onchange="onLpTemplateRegionChange()"><span>SA</span></label>
+                                <label><input type="radio" name="lpTemplateRegion" value="ind" onchange="onLpTemplateRegionChange()"><span>India</span></label>
+                            </fieldset>
+                            <div class="config-field">
+                                <label for="lpTemplateProductSelect">Product</label>
+                                <select id="lpTemplateProductSelect">
+                                    <option value="">Choose a region first</option>
+                                </select>
+                            </div>
+                            <div class="v2-row">
+                                <button type="button" class="v2-btn" onclick="lpTemplatePreview()">Preview</button>
+                                <button type="button" class="v2-btn v2-btn--primary" onclick="lpTemplateApply()">Apply</button>
+                            </div>
+                        </section>
+
+                        <section class="v2-sec" id="calendarBlock" aria-labelledby="v2SecCalTitle">
+                            <div class="v2-sec__head">
+                                <h2 class="v2-h2" id="v2SecCalTitle">Calendar</h2>
+                                <div class="v2-sec__tools">
+                                    <label class="v2-check"><input type="checkbox" id="calendarMonthToggle" onchange="toggleTwoMonthsMode(this.checked)">2 months</label>
+                                    <label class="v2-check"><input type="checkbox" id="calendarStartMondayToggle" onchange="toggleStartMondayMode(this.checked)">Mon start</label>
+                                    <button id="calendarUndockBtn" class="refresh-btn" onclick="undockCalendar()" title="Pop out calendar" aria-label="Pop out calendar"><svg class="v2-i"><use href="#v2i-popout"/></svg></button>
+                                </div>
+                            </div>
+                            <div class="summary-panel" id="dockedCalendarBody"></div>
+                        </section>
+
+                        <section class="v2-sec" id="v2SecLinks" aria-labelledby="v2SecLinksTitle">
+                            <div class="v2-sec__head"><h2 class="v2-h2" id="v2SecLinksTitle">Quick links</h2></div>
+                            <div class="summary-panel" style="gap: 12px;">
+                        <div class="summary-row">
+                            <a href="https://app.smartsheet.com/b/form/04e2516e8e0c42f28f39c88f5abd9409"
+                                id="crtFormLink" target="_blank"
+                                style="color: var(--accent-color); text-decoration: none; font-weight: 600;">CRT
+                                Form</a>
+                            <button class="row-action-btn"
+                                onclick="copyQuickLink(this, 'https://app.smartsheet.com/b/form/04e2516e8e0c42f28f39c88f5abd9409')"
+                                title="Copy link" aria-label="Copy link"><svg class="v2-i v2-i--sm" aria-hidden="true"><use href="#v2i-copy"/></svg></button>
+                        </div>
+                        <div class="summary-row">
+                            <a href="https://app.smartsheet.com/sheets/Rx2rV4cwcJxMwj4Cxc3r8HrqfPrmhfgmV2PmG9F1?view=grid"
+                                target="_blank"
+                                style="color: var(--accent-color); text-decoration: none; font-weight: 600;">CRT
+                                Tracker</a>
+                            <button class="row-action-btn"
+                                onclick="copyQuickLink(this, 'https://app.smartsheet.com/sheets/Rx2rV4cwcJxMwj4Cxc3r8HrqfPrmhfgmV2PmG9F1?view=grid')"
+                                title="Copy link" aria-label="Copy link"><svg class="v2-i v2-i--sm" aria-hidden="true"><use href="#v2i-copy"/></svg></button>
+                        </div>
+                        <div class="summary-row">
+                            <a href="https://mrisoftware.csod.com/Default.aspx" target="_blank"
+                                style="color: var(--accent-color); text-decoration: none; font-weight: 600;">CSOD
+                                Admin</a>
+                            <button class="row-action-btn"
+                                onclick="copyQuickLink(this, 'https://mrisoftware.csod.com/Default.aspx')"
+                                title="Copy link" aria-label="Copy link"><svg class="v2-i v2-i--sm" aria-hidden="true"><use href="#v2i-copy"/></svg></button>
+                        </div>
+                        <div class="summary-row">
+                            <a href="https://app.smartsheet.com/sheets/M4wmFf6VjfMv8XvGWjPvH4V7pgmFvHc7wf4gj7V1?view=grid"
+                                target="_blank"
+                                style="color: var(--accent-color); text-decoration: none; font-weight: 600;">New Hire
+                                Tracker</a>
+                            <button class="row-action-btn"
+                                onclick="copyQuickLink(this, 'https://app.smartsheet.com/sheets/M4wmFf6VjfMv8XvGWjPvH4V7pgmFvHc7wf4gj7V1?view=grid')"
+                                title="Copy link" aria-label="Copy link"><svg class="v2-i v2-i--sm" aria-hidden="true"><use href="#v2i-copy"/></svg></button>
+                        </div>
+                        <div class="summary-row">
+                            <a href="https://mrisoftware.sharepoint.com/sites/educationservices-internal/Learning%20Plans/Forms/AllItems.aspx?id=%2Fsites%2Feducationservices%2Dinternal%2FLearning%20Plans%2FLearning%20Plans%20by%20Orientation%20Session&viewid=e31e3c5e%2D0292%2D4751%2D8690%2D70f242499f9a"
+                                target="_blank"
+                                style="color: var(--accent-color); text-decoration: none; font-weight: 600;"
+                                title="ES Learning Plans">ES Learning Plans</a>
+                            <button class="row-action-btn"
+                                onclick="copyQuickLink(this, 'https://mrisoftware.sharepoint.com/sites/educationservices-internal/Learning%20Plans/Forms/AllItems.aspx?id=%2Fsites%2Feducationservices%2Dinternal%2FLearning%20Plans%2FLearning%20Plans%20by%20Orientation%20Session&viewid=e31e3c5e%2D0292%2D4751%2D8690%2D70f242499f9a')"
+                                title="Copy link" aria-label="Copy link"><svg class="v2-i v2-i--sm" aria-hidden="true"><use href="#v2i-copy"/></svg></button>
+                        </div>
+                    </div>
+                        </section>
+                    </div>
+                </aside>
+            </div>
         </div>
+    </div>
 
         <div class="floating-mini-summary" id="floatingMiniSummary">
             <div class="mini-stat"><span class="mini-stat-label">Total Duration</span><span
@@ -3779,6 +4535,22 @@
             let sessions = [];
             let activeSessionId = null;
             let templateCounter = 1;
+            // v2: new unnamed tabs take the lowest number no other unnamed tab is using,
+            // so closing tabs frees their numbers (Template #1 again, not Template #198).
+            function nextTemplateNum() {
+                try {
+                    const list = Array.isArray(sessions) ? sessions : [];
+                    const used = new Set(list
+                        .filter((s) => s && !(s.config && String(s.config.prideName || '').trim()))
+                        .map((s) => s.templateNum));
+                    let n = 1;
+                    while (used.has(n)) n++;
+                    templateCounter = Math.max(templateCounter, n + 1);
+                    return n;
+                } catch (e) {
+                    return templateCounter++;
+                }
+            }
             let draggedTabSessionId = null;
 
             // Working pointers mapped to the active session to minimize legacy code disruption
@@ -4156,7 +4928,7 @@
 
             function createNewSessionObject(initialDataset = []) {
                 const id = generateId();
-                const num = templateCounter++;
+                const num = nextTemplateNum();
                 return {
                     sessionId: id,
                     templateNum: num,
@@ -7189,7 +7961,7 @@
                                             if (!targetSessionIdToLoad) targetSessionIdToLoad = newId;
                                             sessions.push({
                                                 sessionId: newId,
-                                                templateNum: templateCounter++,
+                                                templateNum: nextTemplateNum(),
                                                 config: configToUse,
                                                 dataset: importedSession.dataset || [],
                                                 selectedIds: new Set(importedSession.selectedIdsArray || [])
@@ -7274,16 +8046,18 @@
                         showProgress: true,
                         animate: true,
                         steps: [
-                            { element: '#workspaceTabsContainer', popover: { title: 'Workspace Tabs', description: 'Manage multiple learning plans at once. You can drag and drop tabs to reorder them, or click the ＋ to add a new workspace.', side: "bottom", align: 'start' } },
-                            { element: '#globalConfigGrid', popover: { title: 'New Hire Profile Details', description: 'Enter your candidate metadata here. Your email address will be securely remembered for future sessions to save you time.', side: "bottom", align: 'start' } },
-                            { element: '#actionsPanel', popover: { title: 'Action Center & Templates', description: 'Power your workflow here: Use the Calendar to plan live sessions, insert custom rows, import existing spreadsheets, or trigger a clean print-out of the current plan.', side: "left", align: 'start' } },
-                            { element: 'button[onclick*="exportWorkspaceStateToJSON"]', popover: { title: 'Save & Load Templates', description: 'Click "Save Session" to download your plan as a .json file. This preserves all your data, notes, and settings. Use "Load Session" to import these files to quickly spin up new plans!', side: "right", align: 'start' } },
-                            { element: '#summaryPanel', popover: { title: 'Summary Metrics', description: 'As you build the learning plan, this panel updates in real-time to show the total duration of all modules and the overall learning period.', side: "left", align: 'start' } },
-                            { element: '#crtFormLink', popover: { title: 'Smart CRT Submission', description: 'Clicking this link will magically generate a custom Smartsheet URL that pre-fills the CRT form with all the candidate data you entered above!', side: "left", align: 'start' } },
-                            { element: '#matrixSearchInput', popover: { title: 'Live Search', description: 'Quickly find specific modules or keywords. The matrix below will filter instantly as you type.', side: "bottom", align: 'start' } },
-                            { element: '#matrixTable', popover: { title: 'Interactive Matrix', description: 'This is the core schedule! Edit text directly, use the checkboxes for bulk actions, drag the ⋮⋮ handle to reorder, or hover over a row for duplicate/delete buttons.', side: "top", align: 'center' } },
-                            { element: '#undoBtn', popover: { title: 'Undo / Redo', description: 'Made a mistake, deleted a row, or ran a macro you didn\'t mean to? You can easily undo and redo your actions without losing your work.', side: "bottom", align: 'end' } },
-                            { element: '#themeToggle', popover: { title: 'Light/Dark Theme', description: 'Finally, toggle between Light and Dark mode to suit your preference. You are all set to start building!', side: "left", align: 'start' } }
+                            { element: "#workspaceTabsContainer", popover: { title: "Plans", description: "Each tab is a learning plan. Drag tabs to reorder them, or select + to start a new one.", side: "bottom", align: "start" } },
+                            { element: "#v2Profile", popover: { title: "New hire profile", description: "Enter the new hire's details here. Use Edit profile in the header to show or hide them. Your email address is remembered for next time.", side: "bottom", align: "start" } },
+                            { element: "#actionsPanel", popover: { title: "Build the schedule", description: "Add rows, sort by date, or import from a file or EMS. Apply template takes you to the regional LP templates.", side: "bottom", align: "start" } },
+                            { element: "#v2Timeline", popover: { title: "Timeline", description: "See the plan week by week. Each block is a day with sessions; select one to jump to its row. The green line marks the start date and amber outlines mark locked dates.", side: "bottom", align: "start" } },
+                            { element: "#matrixTable", popover: { title: "Schedule table", description: "This is the plan itself. Edit cells directly, tick rows for bulk actions, drag the ⋮⋮ handle to reorder, or hover a row to duplicate or delete it.", side: "top", align: "center" } },
+                            { element: "#matrixSearchInput", popover: { title: "Search", description: "Filter the table as you type. Press / to jump here from anywhere.", side: "bottom", align: "start" } },
+                            { element: "#v2SessionMenu", popover: { title: "Save and load", description: "Save session downloads the plan as a .json file with all its notes and settings. Load session opens one in a new tab.", side: "bottom", align: "start" } },
+                            { element: "#v2ExportMenu", popover: { title: "Export", description: "Download the plan as an Excel workbook, or print it and save it as a PDF.", side: "bottom", align: "end" } },
+                            { element: "#summaryPanel", popover: { title: "Summary", description: "Totals update as you build: session counts by type, the learning period and total time.", side: "left", align: "start" } },
+                            { element: "#crtFormLink", popover: { title: "CRT form", description: "This link opens the Smartsheet CRT form with the new hire's details already filled in.", side: "left", align: "start" } },
+                            { element: "#undoBtn", popover: { title: "Undo and redo", description: "Undo a change, a deleted row or a bulk action, then redo it if you change your mind.", side: "bottom", align: "end" } },
+                            { element: "#themeToggle", popover: { title: "Light or dark", description: "Switch between light and dark themes. You're ready to start building.", side: "right", align: "start" } }
                         ]
                     });
 
@@ -7453,7 +8227,7 @@
                             if (!targetSessionIdToLoad) targetSessionIdToLoad = newId;
                             sessions.push({
                                 sessionId: newId,
-                                templateNum: templateCounter++,
+                                templateNum: nextTemplateNum(),
                                 config: configToUse,
                                 dataset: importedSession.dataset || [],
                                 selectedIds: new Set(importedSession.selectedIdsArray || [])
@@ -8009,9 +8783,1176 @@ Kind regards,`;
         </script>
     <script>
         /* =====================================================================
+           LP DESIGNER PRO v2 — UI MODULE
+           Adds the v2 shell behaviour (menus, rail, profile drawer, header
+           facts) and the plan timeline. Reads app state only through the
+           existing globals (workspaceDataset, getStyleRulesForCourseType,
+           navigateToTableRow, toggleControlPanel); never mutates row data.
+           Hooks into v1 by wrapping renderWorkspaceView / updateSummaryBlock /
+           startGuidedTour: the originals always run first and unchanged.
+           ===================================================================== */
+        const LPv2 = (() => {
+            'use strict';
+
+            const $ = (id) => document.getElementById(id);
+            const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            const DAY_MS = 86400000;
+            const MAX_WEEKS = 26;
+
+            // ---------- Date helpers (ISO yyyy-mm-dd, local time) ----------
+            function parseISO(str) {
+                if (!str || typeof str !== 'string') return null;
+                const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(str);
+                if (!m) return null;
+                const d = new Date(+m[1], +m[2] - 1, +m[3]);
+                return isNaN(d.getTime()) ? null : d;
+            }
+            function mondayOf(d) {
+                const r = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+                const dow = r.getDay();
+                r.setDate(r.getDate() - (dow === 0 ? 6 : dow - 1));
+                return r;
+            }
+            function addDays(d, n) { const r = new Date(d); r.setDate(r.getDate() + n); return r; }
+            function weeksBetween(a, b) { return Math.round((mondayOf(b) - mondayOf(a)) / (7 * DAY_MS)); }
+            function weekdayIndex(d) { const dow = d.getDay(); return (dow === 0 || dow === 6) ? 4 : dow - 1; } // weekends sit on Friday
+            function fmtShort(d) { return `${d.getDate()} ${MONTHS[d.getMonth()]}`; }
+            function fmtLong(d) { return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; }
+            function fmtRange(a, b) {
+                return a.getMonth() === b.getMonth()
+                    ? `${a.getDate()}–${b.getDate()} ${MONTHS[b.getMonth()]}`
+                    : `${fmtShort(a)} – ${fmtShort(b)}`;
+            }
+
+            // ---------- Safe access to v1 state ----------
+            function getRows() {
+                try { return Array.isArray(workspaceDataset) ? workspaceDataset : []; } catch (e) { return []; }
+            }
+            function typeStyle(type) {
+                try { return getStyleRulesForCourseType(type) || { bg: '#5C5D5F', text: '#fff' }; } catch (e) { return { bg: '#5C5D5F', text: '#fff' }; }
+            }
+            // Same date choice as the v1 calendar (generateCalendarSessionMap).
+            function rowDateStr(row) {
+                if (!row) return '';
+                if (row.type === 'Live Session') return row.liveSessionDate || '';
+                if (row.type === 'External Learning (no CSOD assignment)') return row.liveSessionDate || row.dueDate || '';
+                return row.dueDate || '';
+            }
+
+            // =================================================================
+            // MOTION: only where it shows what changed. Measures positions before a
+            // redraw and animates the difference afterwards. Never touches data.
+            // =================================================================
+            const Motion = (() => {
+                const calm = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return true; } };
+                const currentSession = () => { try { return activeSessionId; } catch (e) { return null; } };
+                const EASE = 'cubic-bezier(.2, .8, .2, 1)';
+                const MAX_ROWS = 200;
+
+                // Slide an element from where it was (dx, dy) to where it is now.
+                function slide(el, dx, dy, ms) {
+                    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+                    el.style.transition = 'none';
+                    el.style.transform = `translate(${dx}px, ${dy}px)`;
+                    requestAnimationFrame(() => requestAnimationFrame(() => {
+                        el.style.transition = `transform ${ms}ms ${EASE}`;
+                        el.style.transform = '';
+                        const done = () => { el.style.transition = ''; el.removeEventListener('transitionend', done); };
+                        el.addEventListener('transitionend', done);
+                        setTimeout(done, ms + 80);
+                    }));
+                }
+                function flash(el, cls, ms) {
+                    el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+                    setTimeout(() => el.classList.remove(cls), ms);
+                }
+
+                // ---- Table rows: added rows flash, rows that move (delete, sort, drag) slide ----
+                // One user action can redraw the table several times in a row. Keep the
+                // first snapshot of the burst and play once the burst has finished.
+                let rowSnap = null;
+                let rowPlayQueued = false;
+                let shownSession = null;
+                function captureRows() {
+                    if (rowSnap || calm()) return;
+                    try {
+                        const trs = document.querySelectorAll('#matrixViewport tbody tr[data-id]');
+                        const tops = new Map();
+                        if (trs.length <= MAX_ROWS) trs.forEach((tr) => { const r = tr.getBoundingClientRect(); if (r.height) tops.set(tr.dataset.id, r.top); });
+                        rowSnap = { domCount: trs.length, tops };
+                    } catch (e) { rowSnap = null; }
+                }
+                function playRows() {
+                    if (rowPlayQueued) return;
+                    rowPlayQueued = true;
+                    queueMicrotask(() => {
+                        rowPlayQueued = false;
+                        const snap = rowSnap; rowSnap = null;
+                        const session = currentSession();
+                        const switched = shownSession !== null && shownSession !== session;
+                        shownSession = session;
+                        if (!snap || calm()) return;
+                        try {
+                            if (switched) { swapIn(); return; }
+                            const trs = Array.from(document.querySelectorAll('#matrixViewport tbody tr[data-id]'));
+                            if (trs.length > MAX_ROWS) return;
+                            const added = trs.length > snap.domCount && snap.tops.size > 0;
+                            trs.forEach((tr) => {
+                                const r = tr.getBoundingClientRect();
+                                if (!r.height) return;
+                                const old = snap.tops.get(tr.dataset.id);
+                                if (old == null) { if (added) flash(tr, 'v2-row-new', 1500); }
+                                else slide(tr, 0, old - r.top, 280);
+                            });
+                        } catch (e) { /* motion is optional */ }
+                    });
+                }
+
+                // ---- Switching plans: a short fade so the change of table is clear ----
+                function swapIn() {
+                    if (calm()) return;
+                    ['.v2-hire', '#v2Timeline', '#v2TableBar', '#matrixViewport'].forEach((sel) => {
+                        const el = document.querySelector(sel);
+                        if (el) flash(el, 'v2-swap-in', 400);
+                    });
+                }
+
+                // ---- Timeline: blocks slide to their new day or week ----
+                let tlSession = null;
+                function captureTimeline(host) {
+                    if (calm() || !host || host.hidden) return null;
+                    const map = new Map();
+                    host.querySelectorAll('.v2-tl__chip[data-row-id]').forEach((c) => {
+                        const r = c.getBoundingClientRect();
+                        map.set(c.dataset.rowId, { x: r.left, y: r.top });
+                    });
+                    return { session: tlSession, map };
+                }
+                function playTimeline(host, before) {
+                    const session = currentSession();
+                    const same = before && before.session === session;
+                    tlSession = session;
+                    if (!same || !before.map.size || calm()) return;
+                    try {
+                        host.querySelectorAll('.v2-tl__chip[data-row-id]').forEach((c) => {
+                            const old = before.map.get(c.dataset.rowId);
+                            if (!old) return;
+                            const r = c.getBoundingClientRect();
+                            slide(c, old.x - r.left, old.y - r.top, 360);
+                        });
+                    } catch (e) { /* motion is optional */ }
+                }
+
+                // ---- Checklist: fixed items fade out, the count pops ----
+                let lastTotal = null, lastTotalSession = null;
+                function checkCountChanged(total) {
+                    const session = currentSession();
+                    const changed = lastTotal !== null && lastTotalSession === session && total !== lastTotal;
+                    lastTotal = total; lastTotalSession = session;
+                    return changed && !calm();
+                }
+                function pop(el) { if (!calm()) flash(el, 'v2-pop', 450); }
+                let checkSession = null;
+                function captureChecklist(host) {
+                    const groups = [];
+                    if (!host) return { session: checkSession, groups };
+                    host.querySelectorAll('.v2-chk[data-key]:not(.is-leaving)').forEach((g) => groups.push(g.cloneNode(true)));
+                    return { session: checkSession, groups };
+                }
+                function playChecklist(host, before) {
+                    const session = currentSession();
+                    const same = before && before.session === session;
+                    checkSession = session;
+                    if (!same || calm()) return;
+                    try {
+                        const nowGroups = Array.from(host.querySelectorAll('.v2-chk[data-key]'));
+                        const find = (key) => nowGroups.find((g) => g.dataset.key === key);
+                        before.groups.forEach((oldG, index) => {
+                            const now = find(oldG.dataset.key);
+                            if (!now) {
+                                // Whole item fixed: show it once more, then fold it away.
+                                oldG.classList.add('is-leaving');
+                                oldG.setAttribute('aria-hidden', 'true');
+                                oldG.querySelectorAll('button').forEach((b) => { b.tabIndex = -1; });
+                                host.insertBefore(oldG, host.children[index] || null);
+                                oldG.style.height = oldG.offsetHeight + 'px';
+                                requestAnimationFrame(() => requestAnimationFrame(() => { oldG.style.height = '0px'; }));
+                                setTimeout(() => oldG.remove(), 520);
+                                return;
+                            }
+                            // Some rows fixed: fade out just those row buttons.
+                            const nowKeys = new Set(Array.from(now.querySelectorAll('.v2-check__row')).map((b) => b.dataset.v2Row || b.dataset.v2Field));
+                            const rowsHost = now.querySelector('.v2-chk__rows');
+                            if (!rowsHost) return;
+                            Array.from(oldG.querySelectorAll('.v2-check__row')).forEach((b, i) => {
+                                const key = b.dataset.v2Row || b.dataset.v2Field;
+                                if (nowKeys.has(key)) return;
+                                b.classList.add('is-leaving');
+                                b.setAttribute('aria-hidden', 'true');
+                                b.tabIndex = -1;
+                                rowsHost.insertBefore(b, rowsHost.children[i] || null);
+                                setTimeout(() => b.remove(), 420);
+                            });
+                        });
+                    } catch (e) { /* motion is optional */ }
+                }
+
+                return { captureRows, playRows, captureTimeline, playTimeline, checkCountChanged, pop, captureChecklist, playChecklist };
+            })();
+
+            // =================================================================
+            // TIMELINE
+            // =================================================================
+            const LANES = [
+                { label: 'Live sessions', types: ['Live Session'] },
+                { label: 'eLearning', types: ['eLearning'] },
+                { label: 'Video', types: ['Video'] },
+                { label: 'Quizzes', types: ['Quiz', 'Material'] },
+                { label: 'External', types: ['Curriculum', 'External Learning (no CSOD assignment)'] },
+                { label: 'No type yet', types: [''] }
+            ];
+            const TIMELINE_PREF = 'v2TimelineHidden';
+
+            function renderTimeline() {
+                const host = $('v2Timeline');
+                if (!host) return;
+                const before = Motion.captureTimeline(host);
+                try {
+                    const startStr = $('metaStartDate') ? $('metaStartDate').value : '';
+                    const start = parseISO(startStr);
+                    const dated = [];
+                    getRows().forEach((row) => {
+                        const d = parseISO(rowDateStr(row));
+                        if (d) dated.push({ row, d });
+                    });
+
+                    if (!dated.length) {
+                        host.innerHTML = `<div class="v2-tl__empty"><svg class="v2-i" aria-hidden="true"><use href="#v2i-timeline"/></svg>${start
+                            ? 'Sessions with a live date or due date will appear here, week by week.'
+                            : 'Set a start date and add dated sessions to see the plan week by week.'}</div>`;
+                        return;
+                    }
+
+                    let first = start || dated[0].d;
+                    let last = start || dated[0].d;
+                    dated.forEach(({ d }) => { if (d < first) first = d; if (d > last) last = d; });
+                    const rangeStart = mondayOf(first);
+                    let weeks = weeksBetween(rangeStart, last) + 1;
+                    const truncated = weeks > MAX_WEEKS;
+                    weeks = Math.max(1, Math.min(weeks, MAX_WEEKS));
+                    const days = weeks * 5;
+                    const startWeekIdx = start ? weeksBetween(rangeStart, start) : 0;
+
+                    // Group rows into lane/day cells
+                    const lanes = LANES.map((l) => ({ ...l, cells: new Map() }));
+                    dated.forEach(({ row, d }) => {
+                        const w = weeksBetween(rangeStart, d);
+                        if (w < 0 || w >= weeks) return;
+                        const day = w * 5 + weekdayIndex(d);
+                        const lane = lanes.find((l) => l.types.includes(row.type || '')) || lanes[lanes.length - 1];
+                        if (!lane.cells.has(day)) lane.cells.set(day, { d, rows: [] });
+                        lane.cells.get(day).rows.push(row);
+                    });
+
+                    // Week headers
+                    let weekHtml = '';
+                    for (let w = 0; w < weeks; w++) {
+                        const mon = addDays(rangeStart, w * 7);
+                        const num = w - startWeekIdx + 1;
+                        const label = num >= 1 ? `Week ${num}` : 'Before start';
+                        weekHtml += `<div title="${esc(label)}: ${esc(fmtRange(mon, addDays(mon, 4)))}"><b>${label}</b>${esc(fmtRange(mon, addDays(mon, 4)))}</div>`;
+                    }
+
+                    // Lanes
+                    let laneHtml = '';
+                    lanes.forEach((lane) => {
+                        if (!lane.cells.size) return;
+                        const sw = typeStyle(lane.types[0]);
+                        let chips = '';
+                        lane.cells.forEach((cell, day) => {
+                            const st = typeStyle(cell.rows[0].type);
+                            const locked = cell.rows.some((r) => r.isDateLocked);
+                            const early = start && cell.d < start;
+                            const titles = cell.rows.map((r) => (r.title || 'Untitled session') + (r.startTime ? ` (${r.startTime})` : '')).join('; ');
+                            let text = '';
+                            if (cell.rows.length > 1) text = String(cell.rows.length);
+                            const flags = (locked ? ' Date locked.' : '') + (early ? ' Before the start date.' : '');
+                            const label = `${fmtLong(cell.d)}, ${lane.label}: ${titles}.${flags}`;
+                            chips += `<button type="button" class="v2-tl__chip${locked ? ' is-locked' : ''}${early ? ' is-early' : ''}" data-row-id="${esc(cell.rows[0].id)}"
+                                style="left:${(day / days) * 100}%;width:${100 / days}%;background:${esc(st.bg)};color:${esc(st.text)}"
+                                title="${esc(label)}" aria-label="${esc(label)}">${esc(text)}</button>`;
+                        });
+                        laneHtml += `<div class="v2-tl__lane"><span class="v2-tl__lname"><i class="v2-tl__sw" style="background:${esc(sw.bg)}"></i>${esc(lane.label)}</span><div class="v2-tl__track">${chips}</div></div>`;
+                    });
+
+                    // Markers
+                    const markerLeft = (date) => {
+                        const w = weeksBetween(rangeStart, date);
+                        if (w < 0 || w >= weeks) return null;
+                        const frac = (w * 5 + weekdayIndex(date)) / days;
+                        return `calc(148px + (100% - 164px) * ${frac.toFixed(5)})`;
+                    };
+                    let markers = '';
+                    if (start) {
+                        const left = markerLeft(start);
+                        if (left) markers += `<span class="v2-tl__marker v2-tl__marker--start" style="left:${left}" data-label="Start ${esc(fmtShort(start))}"></span>`;
+                    }
+                    const today = new Date(); today.setHours(0, 0, 0, 0);
+                    const tLeft = today.getDay() % 6 !== 0 ? markerLeft(today) : null;
+                    if (tLeft) markers += `<span class="v2-tl__marker v2-tl__marker--today" style="left:${tLeft}"></span>`;
+
+                    const total = dated.length;
+                    const sub = `${total} dated session${total === 1 ? '' : 's'}${truncated ? `, first ${MAX_WEEKS} weeks shown` : ''}`;
+                    const hasLock = dated.some(({ row }) => row.isDateLocked);
+                    const hasEarly = start && dated.some(({ d }) => d < start);
+                    let legend = '';
+                    if (hasLock || hasEarly) {
+                        legend = `<div class="v2-tl__legend">${hasLock ? '<span><i style="outline:2px solid var(--mri-warn)"></i>Locked date</span>' : ''}${hasEarly ? '<span><i style="outline:2px solid var(--mri-err)"></i>Before start date</span>' : ''}</div>`;
+                    }
+
+                    host.innerHTML = `<div class="v2-tl" style="--v2-weeks:${weeks};--v2-days:${days};--v2-tl-min:${164 + days * 22}px">
+                        <div class="v2-tl__head"><div class="v2-tl__title">Timeline<span>${esc(sub)}</span></div><div class="v2-tl__weeks">${weekHtml}</div></div>
+                        ${laneHtml}${legend}${markers}</div>`;
+                    Motion.playTimeline(host, before);
+                } catch (err) {
+                    console.error('LPv2 timeline error:', err);
+                    host.innerHTML = '<div class="v2-tl__empty">The timeline could not be drawn. The schedule table below is unaffected.</div>';
+                }
+            }
+
+            function setupTimeline() {
+                const host = $('v2Timeline');
+                const toggle = $('v2TimelineToggle');
+                if (!host || !toggle) return;
+                const apply = (hidden) => {
+                    host.hidden = hidden;
+                    toggle.setAttribute('aria-pressed', String(!hidden));
+                    try { localStorage.setItem(TIMELINE_PREF, String(hidden)); } catch (e) { /* storage unavailable */ }
+                };
+                apply(localStorage.getItem(TIMELINE_PREF) === 'true');
+                toggle.addEventListener('click', () => apply(!host.hidden));
+                host.addEventListener('click', (e) => {
+                    const chip = e.target.closest('.v2-tl__chip');
+                    if (chip && typeof navigateToTableRow === 'function') navigateToTableRow(chip.dataset.rowId);
+                });
+            }
+
+            // =================================================================
+            // BEFORE YOU EXPORT CHECKLIST (read-only: never changes the data)
+            // =================================================================
+            const LIVE = 'Live Session';
+            const EXTERNAL = 'External Learning (no CSOD assignment)';
+            const CALC_RE = /^[1-9]\d*\.[1-7]$/;
+            const MAX_ROW_CHIPS = 12;
+            const blank = (s) => s == null || String(s).trim() === '';
+            const isLive = (r) => r.type === LIVE;
+
+            // level: 'fix' = the export will be incomplete; 'warn' = worth a look
+            const ROW_RULES = [
+                { level: 'fix', field: 'type', text: 'Choose a type', sub: 'Rows with a title but no type.', test: (r) => !blank(r.title) && blank(r.type) },
+                { level: 'fix', field: 'title', text: 'Add a title', sub: 'Rows with a type but no title.', test: (r) => blank(r.title) && !blank(r.type) },
+                { level: 'fix', field: 'liveSessionDate', text: 'Add the session date', sub: 'Live sessions without a date.', test: (r) => isLive(r) && blank(r.liveSessionDate) },
+                { level: 'fix', field: 'startTime', text: 'Add the start time', sub: 'Live sessions without a start time.', test: (r) => isLive(r) && blank(r.startTime) },
+                { level: 'fix', field: 'duration', text: 'Add the duration', sub: 'Live sessions without a duration.', test: (r) => isLive(r) && blank(r.duration) },
+                { level: 'fix', field: 'instructor', text: 'Add the instructor', sub: 'Live sessions without an instructor.', test: (r) => isLive(r) && blank(r.instructor) },
+                { level: 'fix', field: 'eventStatus', text: 'Set the event status', sub: 'Live sessions not marked as existing or to be created in Cornerstone.', test: (r) => isLive(r) && blank(r.eventStatus) },
+                { level: 'fix', field: 'locatorNumber', text: 'Add the locator number', sub: 'Live sessions that exist in Cornerstone.', test: (r) => isLive(r) && r.eventStatus === 'Exists in Cornerstone' && blank(r.locatorNumber) },
+                { level: 'fix', field: 'calc', text: 'Fix the Calc value', sub: 'Use week.day, for example 2.3 for week 2, day 3.', test: (r) => !blank(r.calc) && !CALC_RE.test(String(r.calc).trim()) },
+                { level: 'warn', field: 'title', text: 'Remove empty rows', sub: 'Rows with no title and no type export as blank lines.', test: (r) => blank(r.title) && blank(r.type) },
+                { level: 'warn', field: 'eventStatus', text: 'Create these sessions in Cornerstone', sub: 'Marked as needing to be created.', test: (r) => isLive(r) && r.eventStatus === 'Needs to be created in Cornerstone' },
+                { level: 'warn', field: 'liveSessionDate', text: 'Sessions before the start date', sub: 'Check the date or the new hire\'s start date.', test: (r, ctx) => (isLive(r) || r.type === EXTERNAL) && ctx.start && !blank(r.liveSessionDate) && r.liveSessionDate < ctx.start },
+                { level: 'warn', field: 'calc', text: 'Locked dates that differ from Calc', sub: 'Use Update Calc to match Calc to the locked date.', test: (r) => { try { const s = LPDateLock.getCalcStatus(r); return !!(s && /mismatch/.test(s.className)); } catch (e) { return false; } } },
+                { level: 'warn', field: 'startTime', text: 'Outside business hours', sub: 'These convert to a time outside 8 AM to 6 PM.', test: (r) => !!r.outsideBusinessHours }
+            ];
+            const PROFILE_FIELDS = [
+                { id: 'metaPrideName', label: 'Name', level: 'fix' },
+                { id: 'metaStartDate', label: 'Start date', level: 'fix' },
+                { id: 'paramB7', label: 'Region', level: 'warn' },
+                { id: 'metaPrideEmail', label: 'Email', level: 'warn' }
+            ];
+
+            function evaluateChecks() {
+                const rows = getRows();
+                const ctx = { start: val('metaStartDate') };
+                const groups = [];
+                const missing = PROFILE_FIELDS.filter((f) => !val(f.id));
+                if (missing.length) {
+                    groups.push({
+                        level: missing.some((f) => f.level === 'fix') ? 'fix' : 'warn',
+                        text: 'Complete the new hire profile',
+                        sub: 'Missing: ' + missing.map((f) => f.label.toLowerCase()).join(', ') + '.',
+                        profile: missing
+                    });
+                }
+                if (!rows.length) {
+                    groups.push({ level: 'fix', text: 'Add sessions to the plan', sub: 'The schedule is empty.', rows: [] });
+                }
+                ROW_RULES.forEach((rule) => {
+                    const hits = [];
+                    rows.forEach((r, i) => {
+                        if (!r) return;
+                        try { if (rule.test(r, ctx)) hits.push({ n: i + 1, id: r.id, title: r.title }); } catch (e) { /* skip a row the rule cannot read */ }
+                    });
+                    if (hits.length) groups.push({ level: rule.level, text: rule.text, sub: rule.sub, field: rule.field, rows: hits });
+                });
+                try { clashGroups(rows.filter(Boolean)).forEach((g) => groups.push(g)); } catch (e) { console.error('LPv2 clash check error:', e); }
+                groups.sort((a, b) => (a.level === b.level ? 0 : a.level === 'fix' ? -1 : 1));
+                return groups;
+            }
+
+            // ---------- Clash check: overlapping live sessions ----------
+            function minutesOf(str) {
+                try { if (typeof parseDurationToMinutes === 'function') return parseDurationToMinutes(String(str || '')); } catch (e) { /* fall through */ }
+                const m = /(\d+(?:\.\d+)?)/.exec(String(str || ''));
+                return m ? parseFloat(m[1]) : 0;
+            }
+            function clockOf(str) {
+                try { if (typeof parseTimeToMinutes === 'function') return parseTimeToMinutes(String(str || '')); } catch (e) { /* fall through */ }
+                return 0;
+            }
+            // Offset of an IANA zone from UTC on a given day, in minutes (same method as v1's target-time column).
+            function zoneOffset(iana, dateStr) {
+                const anchor = new Date(`${dateStr}T12:00:00Z`);
+                const local = new Date(anchor.toLocaleString('en-US', { timeZone: iana }));
+                const utc = new Date(anchor.toLocaleString('en-US', { timeZone: 'UTC' }));
+                return (local - utc) / 60000;
+            }
+            // A live session as a time span. Uses UTC when the session time zone is known,
+            // so plans in different zones compare correctly; otherwise compares clock time
+            // only with sessions in the same (unknown) zone.
+            function spanOf(row) {
+                if (!row || row.type !== LIVE || blank(row.liveSessionDate) || blank(row.startTime)) return null;
+                const day = parseISO(row.liveSessionDate);
+                if (!day) return null;
+                const start = clockOf(row.startTime);
+                const length = minutesOf(row.duration) || 60; // v1 calendar treats a missing duration as 60 min
+                let zone = 'local:' + String(row.sessionTimezone || '');
+                let base = Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()) / 60000;
+                try {
+                    const tz = (appLookups.cornerstoneTimezones || []).find((z) => z.label === row.sessionTimezone);
+                    if (tz && tz.iana) { base -= zoneOffset(tz.iana, row.liveSessionDate); zone = 'utc'; }
+                } catch (e) { /* keep clock time */ }
+                return { start: base + start, end: base + start + length, zone };
+            }
+            const overlaps = (a, b) => a && b && a.zone === b.zone && a.start < b.end && b.start < a.end;
+            // The same event booked into two plans (new hires attending one class) is not a clash.
+            function sameEvent(a, b) {
+                if (!blank(a.locatorNumber) && String(a.locatorNumber).trim() === String(b.locatorNumber || '').trim()) return true;
+                return String(a.title || '').trim().toLowerCase() === String(b.title || '').trim().toLowerCase()
+                    && a.liveSessionDate === b.liveSessionDate && a.startTime === b.startTime;
+            }
+            const NOT_A_PERSON = /^(self[- ]?led|tbd|tba|n\/a|quiz|none|-)$/i;
+            const personKey = (s) => { const k = String(s || '').trim().toLowerCase().replace(/\s+/g, ' '); return k && !NOT_A_PERSON.test(k) ? k : ''; };
+
+            function planName(s) {
+                const name = s && s.config && String(s.config.prideName || '').trim();
+                return name ? `${name}'s plan` : `Template #${s && s.templateNum}`;
+            }
+
+            function clashGroups(rows) {
+                const groups = [];
+                const spans = rows.map(spanOf);
+
+                // 1. Live sessions in this plan that overlap each other
+                const inPlan = new Set();
+                for (let i = 0; i < rows.length; i++) {
+                    for (let j = i + 1; j < rows.length; j++) {
+                        if (overlaps(spans[i], spans[j]) && !sameEvent(rows[i], rows[j])) { inPlan.add(i); inPlan.add(j); }
+                    }
+                }
+                if (inPlan.size) {
+                    groups.push({
+                        level: 'warn', field: 'startTime', text: 'Live sessions that overlap',
+                        sub: 'The new hire can\'t attend both. Change a date or start time.',
+                        rows: [...inPlan].sort((a, b) => a - b).map((i) => ({ n: i + 1, id: rows[i].id, title: rows[i].title }))
+                    });
+                }
+
+                // 2. Instructors teaching something else at the same time in another open plan
+                let others = [];
+                try {
+                    others = (Array.isArray(sessions) ? sessions : [])
+                        .filter((s) => s && s.sessionId !== activeSessionId && Array.isArray(s.dataset))
+                        .map((s) => ({ name: planName(s), rows: s.dataset.map((r) => ({ r, span: spanOf(r), who: personKey(r && r.instructor) })).filter((x) => x.span && x.who) }));
+                } catch (e) { others = []; }
+                if (others.length) {
+                    const hits = [];
+                    const where = new Set();
+                    rows.forEach((r, i) => {
+                        const who = personKey(r.instructor);
+                        if (!who || !spans[i]) return;
+                        let found = false;
+                        others.forEach((plan) => plan.rows.forEach((x) => {
+                            if (x.who === who && overlaps(spans[i], x.span) && !sameEvent(r, x.r)) { found = true; where.add(plan.name); }
+                        }));
+                        if (found) hits.push({ n: i + 1, id: r.id, title: r.title });
+                    });
+                    if (hits.length) {
+                        const names = [...where];
+                        groups.push({
+                            level: 'warn', field: 'instructor', text: 'Instructor booked twice',
+                            sub: `Teaching another session at the same time in ${names.slice(0, 2).join(' and ')}${names.length > 2 ? ` and ${names.length - 2} more` : ''}.`,
+                            rows: hits
+                        });
+                    }
+                }
+                return groups;
+            }
+
+            function itemCount(g) { return g.profile ? g.profile.length : (g.rows.length || 1); }
+
+            function renderChecklist() {
+                const host = $('v2Checklist');
+                if (!host) return;
+                try {
+                    const groups = evaluateChecks();
+                    const fix = groups.filter((g) => g.level === 'fix').reduce((n, g) => n + itemCount(g), 0);
+                    const warn = groups.filter((g) => g.level === 'warn').reduce((n, g) => n + itemCount(g), 0);
+                    const total = fix + warn;
+
+                    const summary = [fix ? `${fix} to fix` : '', warn ? `${warn} to review` : ''].filter(Boolean).join(', ');
+                    const countChanged = Motion.checkCountChanged(total);
+                    [$('v2CheckCount'), $('v2ExportBadge'), $('v2RailCheckBadge')].forEach((b) => {
+                        if (!b) return;
+                        if (countChanged && total) Motion.pop(b);
+                        b.hidden = !total;
+                        b.textContent = total > 99 ? '99+' : String(total);
+                        b.classList.toggle('is-fix', fix > 0);
+                        b.setAttribute('aria-label', summary || 'Nothing to check');
+                    });
+                    const railBtn = document.querySelector('.v2-rail__btn[data-v2-go="checklist"]');
+                    if (railBtn) railBtn.setAttribute('aria-label', 'Before you export' + (total ? `: ${summary}` : ': ready'));
+                    const exportItem = $('v2ExportCheck');
+                    if (exportItem) {
+                        exportItem.hidden = !total;
+                        $('v2ExportCheckText').textContent = `${total} thing${total === 1 ? '' : 's'} to check first`;
+                        $('v2ExportCheckSub').textContent = `${summary}. You can still export.`;
+                    }
+
+                    if (!total) {
+                        if (host.querySelector('.v2-check-ok')) return;
+                        host.innerHTML = `<div class="v2-check-ok${countChanged ? ' is-new' : ''}"><svg class="v2-i" aria-hidden="true"><use href="#v2i-ok"/></svg><span>Ready to export<small>Every row has what Cornerstone needs.</small></span></div>`;
+                        return;
+                    }
+                    const prevGroups = Motion.captureChecklist(host);
+                    const html = groups.map((g) => {
+                        let chips = '';
+                        if (g.profile) {
+                            chips = g.profile.map((f) => `<button type="button" class="v2-chk__row" data-v2-field="${esc(f.id)}" aria-label="Edit ${esc(f.label.toLowerCase())} in the profile">${esc(f.label)}</button>`).join('');
+                        } else if (g.rows.length) {
+                            chips = g.rows.slice(0, MAX_ROW_CHIPS).map((h) => {
+                                const label = `Go to row ${h.n}${blank(h.title) ? '' : ': ' + h.title}`;
+                                return `<button type="button" class="v2-chk__row" data-v2-row="${esc(h.id)}" data-v2-cell="${esc(g.field)}" title="${esc(label)}" aria-label="${esc(label)}">${h.n}</button>`;
+                            }).join('');
+                            if (g.rows.length > MAX_ROW_CHIPS) chips += `<span class="v2-chk__more">+${g.rows.length - MAX_ROW_CHIPS} more</span>`;
+                        }
+                        const icon = g.level === 'fix' ? 'v2i-flag' : 'v2i-alert';
+                        const n = g.rows && g.rows.length ? ` (${g.rows.length})` : '';
+                        return `<div class="v2-chk v2-chk--${g.level}" data-key="${esc(g.text)}"><svg class="v2-i" aria-hidden="true"><use href="#${icon}"/></svg>
+                            <div class="v2-chk__text"><span class="v2-sr">${g.level === 'fix' ? 'Fix: ' : 'Review: '}</span>${esc(g.text)}${esc(n)}<small>${esc(g.sub)}</small></div>
+                            ${chips ? `<div class="v2-chk__rows">${chips}</div>` : ''}</div>`;
+                    }).join('');
+                    // The checklist is redrawn by several hooks per change: skip identical redraws
+                    // so the fade-out of a fixed item isn't cut short.
+                    if (html === host.dataset.v2Html && !host.querySelector('.v2-check-ok')) return;
+                    host.innerHTML = html;
+                    host.dataset.v2Html = html;
+                    Motion.playChecklist(host, prevGroups);
+                } catch (err) {
+                    console.error('LPv2 checklist error:', err);
+                    host.innerHTML = '<p class="v2-checks__head">The checklist could not be built. Exporting still works.</p>';
+                }
+            }
+
+            function setupChecklist() {
+                const host = $('v2Checklist');
+                if (host) {
+                    host.addEventListener('click', (e) => {
+                        const rowBtn = e.target.closest('[data-v2-row]');
+                        const fieldBtn = e.target.closest('[data-v2-field]');
+                        if (rowBtn && typeof navigateToTableRow === 'function') {
+                            const id = rowBtn.dataset.v2Row;
+                            const cell = rowBtn.dataset.v2Cell;
+                            navigateToTableRow(id);
+                            setTimeout(() => {
+                                const tr = Array.from(document.querySelectorAll('tr[data-id]')).find((t) => t.dataset.id === id);
+                                const input = tr && tr.querySelector(`[data-field="${cell}"]:not([disabled])`);
+                                if (input) input.focus({ preventScroll: true });
+                            }, 450);
+                        } else if (fieldBtn) {
+                            setProfileOpen(true, false);
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                            setTimeout(() => { const f = $(fieldBtn.dataset.v2Field); if (f) f.focus(); }, 200);
+                        }
+                    });
+                }
+                // Cell edits update the data without a re-render, so listen for them directly.
+                let timer = null;
+                const refresh = () => {
+                    clearTimeout(timer);
+                    timer = setTimeout(() => { renderChecklist(); renderTimeline(); renderLoad(); }, 250);
+                };
+                ['input', 'change', 'focusout'].forEach((ev) => {
+                    const vp = $('matrixViewport'); if (vp) vp.addEventListener(ev, refresh);
+                    const grid = $('globalConfigGrid'); if (grid) grid.addEventListener(ev, refresh);
+                });
+            }
+
+            // =================================================================
+            // HOURS PER WEEK (bar chart, one series, read-only)
+            // =================================================================
+            function fmtMins(m) {
+                const t = Math.round(m);
+                const h = Math.floor(t / 60), mm = t % 60;
+                if (!h) return `${mm}m`;
+                return mm ? `${h}h ${mm}m` : `${h}h`;
+            }
+            function niceTop(hours) {
+                if (hours <= 0) return 1;
+                const steps = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100];
+                return steps.find((s) => s >= hours) || Math.ceil(hours / 50) * 50;
+            }
+
+            function renderLoad() {
+                const host = $('v2Load');
+                if (!host) return;
+                try {
+                    const rows = getRows();
+                    const start = parseISO(val('metaStartDate'));
+                    const dated = [];
+                    let undatedMins = 0, undatedCount = 0;
+                    rows.forEach((r) => {
+                        if (!r || blank(r.title) && blank(r.type)) return;
+                        const d = parseISO(rowDateStr(r));
+                        const mins = minutesOf(r.duration);
+                        if (d) dated.push({ r, d, mins });
+                        else if (mins) { undatedMins += mins; undatedCount++; }
+                    });
+                    if (!dated.length) {
+                        host.innerHTML = '<p class="v2-load__empty">Add dates to the sessions to see how the hours spread across the weeks.</p>';
+                        return;
+                    }
+                    const first = dated.reduce((a, x) => (x.d < a ? x.d : a), dated[0].d);
+                    const last = dated.reduce((a, x) => (x.d > a ? x.d : a), dated[0].d);
+                    const rangeStart = mondayOf(start && start < first ? start : first);
+                    const weekOne = mondayOf(start || first);
+                    const total = Math.min(weeksBetween(rangeStart, last) + 1, MAX_WEEKS);
+                    const weeks = Array.from({ length: total }, (_, i) => ({ i, mins: 0, count: 0, firstId: null, firstN: Infinity, monday: addDays(rangeStart, i * 7) }));
+                    dated.forEach(({ r, d, mins }) => {
+                        const w = weeksBetween(rangeStart, d);
+                        if (w < 0 || w >= total) return;
+                        const wk = weeks[w];
+                        wk.mins += mins; wk.count++;
+                        const n = rows.indexOf(r);
+                        if (n < wk.firstN) { wk.firstN = n; wk.firstId = r.id; }
+                    });
+                    const truncated = weeksBetween(rangeStart, last) + 1 > MAX_WEEKS;
+                    const peak = weeks.reduce((a, w) => (w.mins > a.mins ? w : a), weeks[0]);
+                    const topH = niceTop(peak.mins / 60);
+                    const active = weeks.filter((w) => w.count);
+                    const avg = active.length ? active.reduce((n, w) => n + w.mins, 0) / active.length : 0;
+                    const every = total > 16 ? 4 : total > 8 ? 2 : 1;
+
+                    const label = (w) => {
+                        const n = weeksBetween(weekOne, w.monday) + 1;
+                        return n >= 1 ? `Week ${n}` : 'Before start';
+                    };
+                    const short = (w) => {
+                        const n = weeksBetween(weekOne, w.monday) + 1;
+                        return n >= 1 ? String(n) : '–';
+                    };
+
+                    const cols = weeks.map((w) => {
+                        const pct = Math.min(100, (w.mins / 60 / topH) * 100);
+                        const range = fmtRange(w.monday, addDays(w.monday, 4));
+                        const desc = `${label(w)}, ${range}: ${w.count ? `${fmtMins(w.mins)} across ${w.count} session${w.count === 1 ? '' : 's'}` : 'nothing scheduled'}`;
+                        const isPeak = w === peak && w.mins > 0;
+                        return `<button type="button" class="v2-load__col${isPeak ? ' is-peak' : ''}" ${w.firstId ? `data-row-id="${esc(w.firstId)}"` : 'disabled'}
+                            aria-label="${esc(desc)}" data-tip-a="${esc(label(w) + ', ' + range)}" data-tip-b="${esc(w.count ? `${fmtMins(w.mins)}, ${w.count} session${w.count === 1 ? '' : 's'}` : 'Nothing scheduled')}">
+                            ${isPeak ? `<span class="v2-load__val" aria-hidden="true">${esc(fmtMins(w.mins))}</span>` : ''}
+                            <span class="v2-load__bar" style="height:${w.mins > 0 ? Math.max(pct, 2).toFixed(2) : 0}%"></span>
+                        </button>`;
+                    }).join('');
+                    const ticks = weeks.map((w, i) => `<span>${i % every === 0 ? esc(short(w)) : ''}</span>`).join('');
+
+                    const notes = [];
+                    if (peak.mins > 0) notes.push(`Busiest: ${esc(label(peak))} with ${esc(fmtMins(peak.mins))}. Average ${esc(fmtMins(avg))} a week.`);
+                    if (undatedCount) notes.push(`${esc(fmtMins(undatedMins))} from ${undatedCount} session${undatedCount === 1 ? '' : 's'} with no date isn't shown.`);
+                    if (truncated) notes.push(`First ${MAX_WEEKS} weeks shown.`);
+
+                    host.innerHTML = `<div class="v2-load__chart" style="--v2-load-n:${total}">
+                            <span class="v2-load__grid" aria-hidden="true"><span>${topH}h</span></span>
+                            <div class="v2-load__plot" role="group" aria-label="Hours per week. Select a week to go to its first session.">${cols}</div>
+                            <div class="v2-load__ticks" aria-hidden="true">${ticks}</div>
+                            <div class="v2-load__tip" role="presentation" hidden></div>
+                        </div>
+                        <p class="v2-load__note">${notes.join(' ')}</p>`;
+                } catch (err) {
+                    console.error('LPv2 load chart error:', err);
+                    host.innerHTML = '<p class="v2-load__empty">The chart could not be drawn. The schedule is unaffected.</p>';
+                }
+            }
+
+            function setupLoad() {
+                const host = $('v2Load');
+                if (!host) return;
+                const show = (col) => {
+                    const tip = host.querySelector('.v2-load__tip');
+                    const chart = host.querySelector('.v2-load__chart');
+                    if (!tip || !chart) return;
+                    if (!col) { tip.hidden = true; return; }
+                    tip.innerHTML = `<b>${esc(col.dataset.tipA)}</b>${esc(col.dataset.tipB)}`;
+                    tip.hidden = false;
+                    const c = chart.getBoundingClientRect(), b = col.getBoundingClientRect();
+                    const x = b.left - c.left + b.width / 2;
+                    tip.style.left = Math.max(tip.offsetWidth / 2, Math.min(c.width - tip.offsetWidth / 2, x)) + 'px';
+                    const bar = col.querySelector('.v2-load__bar');
+                    const markTop = Math.min(bar ? bar.getBoundingClientRect().top : b.bottom, (col.querySelector('.v2-load__val') || bar || col).getBoundingClientRect().top) - c.top;
+                    tip.style.top = Math.max(0, markTop - tip.offsetHeight - 6) + 'px';
+                };
+                host.addEventListener('mouseover', (e) => show(e.target.closest('.v2-load__col')));
+                host.addEventListener('mouseleave', () => show(null));
+                host.addEventListener('focusin', (e) => show(e.target.closest('.v2-load__col')));
+                host.addEventListener('focusout', () => show(null));
+                host.addEventListener('click', (e) => {
+                    const col = e.target.closest('.v2-load__col[data-row-id]');
+                    if (col && typeof navigateToTableRow === 'function') navigateToTableRow(col.dataset.rowId);
+                });
+            }
+
+            // =================================================================
+            // FROZEN COLUMNS: measure the real header widths so the offsets stay right
+            // =================================================================
+            // Below this table width the frozen block would take too much of the view, so the
+            // drag handle scrolls away and the title column narrows (about a third of the width).
+            const COMPACT_BELOW = 1240;
+            function syncFrozenColumns() {
+                try {
+                    const table = $('matrixTable') || document.querySelector('table.matrix-table');
+                    if (!table) return;
+                    const vp = $('matrixViewport');
+                    const compact = !!(vp && vp.clientWidth && vp.clientWidth < COMPACT_BELOW);
+                    table.classList.toggle('v2-fz-compact', compact);
+                    // Each frozen column sticks at the total width of the frozen columns before it.
+                    const frozen = compact ? ['num', 'select', 'title'] : ['num', 'select', 'drag', 'title'];
+                    let left = 0;
+                    frozen.forEach((key) => {
+                        const th = table.querySelector(`thead th.col-${key}`);
+                        if (!th) return;
+                        table.style.setProperty(`--v2-fz-${key}`, left + 'px');
+                        left += th.offsetWidth;
+                    });
+                    table.classList.toggle('v2-is-scrolled', !!(vp && vp.scrollLeft > 0));
+                    syncHScroll();
+                    headY = -1;
+                    syncStickyHeader();
+                } catch (err) {
+                    console.error('LPv2 frozen columns error:', err);
+                }
+            }
+            // Size the bottom scrollbar to the table (v1 sizes it on render, but the compact
+            // layout can change the table width afterwards) and hide it when nothing overflows.
+            function syncHScroll() {
+                const vp = $('matrixViewport');
+                const bar = $('topScrollContainer');
+                const dummy = $('topScrollDummy');
+                if (!vp || !bar || !dummy) return;
+                dummy.style.width = vp.scrollWidth + (bar.clientWidth - vp.clientWidth) + 'px';
+                bar.classList.toggle('is-idle', vp.scrollWidth <= vp.clientWidth + 1);
+                if (Math.abs(bar.scrollLeft - vp.scrollLeft) > 1) bar.scrollLeft = vp.scrollLeft;
+            }
+
+            // The table no longer scrolls on its own (the page does), so CSS sticky can't
+            // hold the header row. Slide the header cells down to sit under the table strip.
+            let headY = -1;
+            let headFrame = 0;
+            function syncStickyHeader() {
+                headFrame = 0;
+                try {
+                    const table = document.querySelector('table.matrix-table');
+                    const vp = $('matrixViewport');
+                    if (!table || !vp) return;
+                    const ths = table.querySelectorAll('thead th');
+                    if (!ths.length) return;
+                    const bar = $('v2TableBar');
+                    const stickAt = bar && getComputedStyle(bar).position === 'sticky' ? bar.getBoundingClientRect().bottom : 0;
+                    const box = vp.getBoundingClientRect();
+                    const headH = ths[0].offsetHeight;
+                    const y = Math.round(Math.max(0, Math.min(stickAt - box.top, box.height - headH * 2)));
+                    if (y === headY) return;
+                    headY = y;
+                    ths.forEach((th) => { th.style.transform = y ? `translateY(${y}px)` : ''; });
+                    table.classList.toggle('v2-head-stuck', y > 0);
+                } catch (err) {
+                    console.error('LPv2 sticky header error:', err);
+                }
+            }
+            function queueStickyHeader() { if (!headFrame) headFrame = requestAnimationFrame(syncStickyHeader); }
+
+            function setupFrozenColumns() {
+                window.addEventListener('scroll', queueStickyHeader, { passive: true });
+                window.addEventListener('resize', queueStickyHeader);
+                const vp = $('matrixViewport');
+                if (vp) vp.addEventListener('scroll', () => {
+                    const table = document.querySelector('table.matrix-table');
+                    if (table) table.classList.toggle('v2-is-scrolled', vp.scrollLeft > 0);
+                }, { passive: true });
+                window.addEventListener('resize', syncFrozenColumns);
+                syncFrozenColumns();
+            }
+
+            // =================================================================
+            // HEADER (name, role line, facts) + PROFILE DRAWER
+            // =================================================================
+            function val(id) { const el = $(id); return el && el.value ? String(el.value).trim() : ''; }
+
+            function renderHeader() {
+                try {
+                    const nameEl = $('v2HireName');
+                    const metaEl = $('v2HireMeta');
+                    if (!nameEl || !metaEl) return;
+                    const name = val('metaPrideName');
+                    nameEl.textContent = name || 'New learning plan';
+                    nameEl.classList.toggle('is-empty', !name);
+
+                    const role = val('metaRoleTitle');
+                    const bits = [];
+                    if (val('metaProduct')) bits.push(esc(val('metaProduct')));
+                    if (val('paramB7')) bits.push(esc(val('paramB7')));
+                    let line = role ? `<b>${esc(role)}</b>${bits.length ? ', ' + bits.join(', ') : ''}.` : (bits.length ? bits.join(', ') + '.' : '');
+                    const people = [];
+                    if (val('metaManagerName')) people.push(`Manager ${esc(val('metaManagerName'))}`);
+                    if (val('metaLPOwner')) people.push(`plan owner ${esc(val('metaLPOwner'))}`);
+                    if (people.length) line += (line ? ' ' : '') + people.join(', ').replace(/^./, (c) => c.toUpperCase()) + '.';
+                    metaEl.innerHTML = line || "Add the new hire's details to get started.";
+
+                    const startEl = $('v2FactStart');
+                    const start = parseISO(val('metaStartDate'));
+                    startEl.textContent = start ? fmtLong(start) : 'Not set';
+                    startEl.classList.toggle('is-empty', !start);
+
+                    const period = $('miniStatPeriod') ? $('miniStatPeriod').textContent.trim() : 'N/A';
+                    const periodEl = $('v2FactPeriod');
+                    const m = /^(\d+)\s*Day/i.exec(period);
+                    periodEl.textContent = m ? `${m[1]} working day${m[1] === '1' ? '' : 's'}` : 'N/A';
+                    periodEl.classList.toggle('is-empty', !m);
+                    $('v2FactTime').textContent = $('miniStatTime') ? $('miniStatTime').textContent.trim() : '0m';
+                } catch (err) {
+                    console.error('LPv2 header error:', err);
+                }
+            }
+
+            function setProfileOpen(open, focus) {
+                const panel = $('v2Profile');
+                const btn = $('v2ProfileToggle');
+                if (!panel || !btn) return;
+                panel.classList.toggle('is-open', open);
+                btn.setAttribute('aria-expanded', String(open));
+                btn.querySelector('.v2-hire__toggle-text').textContent = open ? 'Hide profile' : 'Edit profile';
+                if (open && focus) setTimeout(() => { const f = $('metaPrideName'); if (f) f.focus(); }, 120);
+            }
+
+            function setupProfile() {
+                const btn = $('v2ProfileToggle');
+                if (btn) btn.addEventListener('click', () => setProfileOpen(!$('v2Profile').classList.contains('is-open'), true));
+                const grid = $('globalConfigGrid');
+                if (grid) {
+                    grid.addEventListener('input', renderHeader);
+                    grid.addEventListener('change', renderHeader);
+                }
+            }
+
+            // =================================================================
+            // MENUS, RAIL, INSPECTOR, KEYBOARD
+            // =================================================================
+            function setupMenus() {
+                const menus = Array.from(document.querySelectorAll('.v2-menu'));
+                menus.forEach((m) => {
+                    m.addEventListener('toggle', () => {
+                        if (m.open) {
+                            menus.forEach((o) => { if (o !== m) o.open = false; });
+                            const first = m.querySelector('.v2-menu__item:not(:disabled):not([hidden])');
+                            if (first) first.focus();
+                        }
+                    });
+                    m.addEventListener('click', (e) => { if (e.target.closest('.v2-menu__item')) m.open = false; });
+                    m.addEventListener('keydown', (e) => {
+                        const items = Array.from(m.querySelectorAll('.v2-menu__item:not(:disabled):not([hidden])'));
+                        const i = items.indexOf(document.activeElement);
+                        if (e.key === 'Escape') { m.open = false; m.querySelector('summary').focus(); }
+                        else if (e.key === 'ArrowDown' && items.length) { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+                        else if (e.key === 'ArrowUp' && items.length) { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+                    });
+                });
+                document.addEventListener('click', (e) => {
+                    menus.forEach((m) => { if (m.open && !m.contains(e.target)) m.open = false; });
+                });
+            }
+
+            const SECTION_FOR = { checklist: 'v2SecChecks', templates: 'v2SecTemplates', metrics: 'v2SecMetrics', calendar: 'calendarBlock', links: 'v2SecLinks' };
+
+            function setRailActive(key) {
+                document.querySelectorAll('.v2-rail__btn[data-v2-go]').forEach((b) => b.classList.toggle('is-active', b.dataset.v2Go === key));
+            }
+
+            function go(key) {
+                if (key === 'schedule') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    const vp = $('matrixViewport'); if (vp) vp.scrollTop = 0;
+                } else if (key === 'profile') {
+                    setProfileOpen(true, true);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (SECTION_FOR[key]) {
+                    const wrapper = $('controlPanelWrapper');
+                    if (wrapper && wrapper.classList.contains('collapsed') && typeof toggleControlPanel === 'function') toggleControlPanel(false);
+                    const sec = $(SECTION_FOR[key]);
+                    if (sec) {
+                        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        sec.classList.remove('is-flash'); void sec.offsetWidth; sec.classList.add('is-flash');
+                        const focusable = sec.querySelector('input, select, a, button');
+                        if (focusable) setTimeout(() => focusable.focus({ preventScroll: true }), 350);
+                    }
+                }
+                setRailActive(key);
+            }
+
+            function setupNav() {
+                document.addEventListener('click', (e) => {
+                    const t = e.target.closest('[data-v2-go]');
+                    if (t) go(t.dataset.v2Go);
+                });
+                setRailActive('schedule');
+            }
+
+            function syncInspector() {
+                const wrapper = $('controlPanelWrapper');
+                const body = document.querySelector('.v2-body');
+                const btn = $('controlPanelHeader');
+                if (!wrapper || !body) return;
+                const hidden = wrapper.classList.contains('collapsed');
+                body.classList.toggle('is-insp-hidden', hidden);
+                if (btn) btn.setAttribute('aria-expanded', String(!hidden));
+                requestAnimationFrame(syncFrozenColumns);
+            }
+
+            function setupInspector() {
+                const wrapper = $('controlPanelWrapper');
+                if (!wrapper) return;
+                new MutationObserver(syncInspector).observe(wrapper, { attributes: true, attributeFilter: ['class'] });
+                syncInspector();
+            }
+
+            // On wide screens the tabs share the top bar; if they no longer fit (many plans open),
+            // give them their own row. Measured with the class removed, in one frame, so no flicker.
+            const TABS_ROW_MQ = window.matchMedia('(max-width: 1440px)');
+            function fitTabs() {
+                try {
+                    const app = document.querySelector('.container.v2-app');
+                    const tabs = $('workspaceTabsContainer');
+                    if (!app || !tabs) return;
+                    const was = app.classList.contains('v2-tabs-row');
+                    app.classList.remove('v2-tabs-row');
+                    let need = false;
+                    if (!TABS_ROW_MQ.matches && !window.matchMedia('(max-width: 760px)').matches) {
+                        need = tabs.scrollWidth > tabs.clientWidth + 1;
+                    }
+                    app.classList.toggle('v2-tabs-row', need);
+                    if (need !== was) requestAnimationFrame(syncFrozenColumns);
+                } catch (err) {
+                    console.error('LPv2 tabs layout error:', err);
+                }
+            }
+
+            // The splash page links to ?plan=<sessionId> for "Continue where you left off".
+            function openPlanFromLink() {
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    const id = params.get('plan');
+                    if (!id) return;
+                    params.delete('plan');
+                    const clean = window.location.pathname + (params.toString() ? '?' + params : '') + window.location.hash;
+                    history.replaceState(null, '', clean);
+                    if (id !== activeSessionId && Array.isArray(sessions) && sessions.some((s) => s.sessionId === id) && typeof loadSessionIntoUI === 'function') {
+                        loadSessionIntoUI(id);
+                    }
+                } catch (err) {
+                    console.error('LPv2 open plan error:', err);
+                }
+            }
+
+            function setupKeys() {
+                document.addEventListener('keydown', (e) => {
+                    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+                    const t = e.target;
+                    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+                    const s = $('matrixSearchInput');
+                    if (s) { e.preventDefault(); s.focus(); s.select(); }
+                });
+            }
+
+            // =================================================================
+            // NON-DESTRUCTIVE HOOKS INTO v1
+            // =================================================================
+            function wrapGlobal(name, after, before) {
+                const original = window[name];
+                if (typeof original !== 'function') { console.warn('LPv2: cannot hook ' + name); return; }
+                window[name] = function () {
+                    if (before) { try { before.apply(this, arguments); } catch (e) { console.error('LPv2 hook (before ' + name + '):', e); } }
+                    const result = original.apply(this, arguments);
+                    if (after) { try { after.apply(this, arguments); } catch (e) { console.error('LPv2 hook (' + name + '):', e); } }
+                    return result;
+                };
+            }
+
+            wrapGlobal('renderWorkspaceView', () => { renderTimeline(); renderHeader(); renderChecklist(); renderLoad(); syncFrozenColumns(); });
+            wrapGlobal('renderWorkspaceView', Motion.playRows, Motion.captureRows);
+            wrapGlobal('renderTabs', fitTabs);
+            wrapGlobal('updateSummaryBlock', () => { renderHeader(); renderChecklist(); renderLoad(); });
+            wrapGlobal('startGuidedTour', null, () => {
+                setProfileOpen(true, false);
+                const host = $('v2Timeline'); if (host && host.hidden) $('v2TimelineToggle').click();
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                setupMenus();
+                setupNav();
+                setupProfile();
+                setupTimeline();
+                setupInspector();
+                setupKeys();
+                setupChecklist();
+                window.addEventListener('resize', fitTabs);
+                setupLoad();
+                setupFrozenColumns();
+                try { TabSync.setup(); } catch (err) { console.error('LPv2 tab sync setup error:', err); }
+                // Open the profile for a brand-new plan so the first step is obvious.
+                setTimeout(() => {
+                    openPlanFromLink();
+                    fitTabs();
+                    setProfileOpen(!val('metaPrideName') && !val('metaStartDate'), false);
+                    renderHeader();
+                    renderTimeline();
+                    renderChecklist();
+                    renderLoad();
+                    syncFrozenColumns();
+                }, 0);
+            });
+
+            // =================================================================
+            // OTHER-TAB CHECK
+            // Every tab saves all plans to one browser slot, so the last tab to save wins.
+            // When another tab saves, this tab loads the latest plans before it saves again.
+            // If someone is mid-edit here, nothing is replaced until they choose.
+            // =================================================================
+            const SAVE_KEY = 'learningPlanMatrixSave';
+            const TabSync = (() => {
+                let stale = false, asking = false, noteTimer = 0;
+
+                function editing() {
+                    const el = document.activeElement;
+                    if (!el || el === document.body || el.id === 'matrixSearchInput') return false;
+                    if (el.isContentEditable || el.tagName === 'TEXTAREA') return true;
+                    // Text-like fields only: a ticked checkbox or picked option is already saved.
+                    return el.tagName === 'INPUT' && /^(text|search|email|number|date|time|datetime-local|tel|url)$/.test(el.type);
+                }
+
+                function note(text) {
+                    let box = $('v2SyncNote');
+                    if (!box) {
+                        box = document.createElement('div');
+                        box.id = 'v2SyncNote';
+                        box.className = 'v2-sync-note';
+                        box.setAttribute('role', 'status');
+                        document.body.appendChild(box);
+                    }
+                    box.textContent = text;
+                    box.classList.add('is-on');
+                    clearTimeout(noteTimer);
+                    noteTimer = setTimeout(() => box.classList.remove('is-on'), 4500);
+                }
+
+                // Same reading rules as v1's start-up loader; keeps the open plan if it still exists.
+                function loadLatest() {
+                    const raw = localStorage.getItem(SAVE_KEY);
+                    let parsed = null;
+                    try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
+                    stale = false;
+                    if (!Array.isArray(parsed) || !parsed.length || !Object.prototype.hasOwnProperty.call(parsed[0], 'sessionId')) return false;
+                    parsed.forEach((x) => { x.selectedIds = new Set(x.selectedIdsArray || []); });
+                    sessions = parsed;
+                    templateCounter = Math.max(...sessions.map((x) => x.templateNum || 0)) + 1;
+                    // Undo snapshots describe the old copy; undoing one would bring the other tab's changes back out.
+                    undoStack = [];
+                    redoStack = [];
+                    if (typeof updateUndoRedoUI === 'function') updateUndoRedoUI();
+                    const id = sessions.some((x) => x.sessionId === activeSessionId) ? activeSessionId : sessions[0].sessionId;
+                    loadSessionIntoUI(id);
+                    return true;
+                }
+
+                function catchUp() {
+                    if (!stale || asking || editing()) return;
+                    if (loadLatest()) note('Updated with changes made in another tab.');
+                }
+
+                function setup() {
+                    window.addEventListener('storage', (e) => {
+                        try {
+                            if (e.key !== SAVE_KEY || e.newValue === null || e.newValue === e.oldValue) return;
+                            stale = true;
+                            catchUp();
+                        } catch (err) { console.error('LPv2 tab sync error:', err); }
+                    });
+                    // Someone who was typing here when the other tab saved gets the update once they leave the field.
+                    document.addEventListener('focusout', () => setTimeout(() => { try { catchUp(); } catch (err) { console.error('LPv2 tab sync error:', err); } }, 0));
+                    document.addEventListener('visibilitychange', () => { try { if (!document.hidden) catchUp(); } catch (err) { console.error('LPv2 tab sync error:', err); } });
+
+                    // Guard the save: while this tab is behind, ask before replacing the other tab's work.
+                    const save = window.saveStateToLocalStorage;
+                    if (typeof save !== 'function') { console.warn('LPv2: cannot guard saveStateToLocalStorage'); return; }
+                    window.saveStateToLocalStorage = function () {
+                        if (!stale) return save.apply(this, arguments);
+                        try { if (typeof saveCurrentUIIntoSession === 'function') saveCurrentUIIntoSession(); } catch (err) { /* keep going: the choice below still applies */ }
+                        // If another message box replaced this question, ask again rather than skip saves silently.
+                        const overlay = $('customConfirmOverlay');
+                        if (asking && overlay && overlay.style.display === 'flex') return;
+                        asking = true;
+                        const self = this, args = arguments;
+                        showCustomModal(
+                            'These plans were changed in another tab. Load the latest version, or keep the changes made here? Keeping yours replaces what was saved in the other tab.',
+                            false,
+                            () => { asking = false; try { loadLatest(); note('Loaded the latest plans.'); } catch (err) { console.error('LPv2 tab sync error:', err); } },
+                            () => { asking = false; stale = false; save.apply(self, args); note('Kept the changes made in this tab.'); },
+                            'Load latest',
+                            'Keep mine'
+                        );
+                    };
+                }
+
+                return { setup, loadLatest };
+            })();
+
+            return { renderTimeline, renderHeader, renderChecklist, renderLoad, syncFrozenColumns, setProfileOpen, go };
+        })();
+    </script>
+    <script>
+        /* =====================================================================
            RELEASE NOTES — add each new version at the TOP of this list
            ===================================================================== */
         const RELEASE_NOTES = [
+            {
+                version: '2.0',
+                date: '3 Dec 2026',
+                items: [
+                    "New layout: the schedule now starts at the top of the page. Tools sit in the left rail and the toolbar, and Session, Email and Export each have their own menu.",
+                    "New hire header: the name, role, start date, learning period and total time are always in view. Use Edit profile to show or hide the details form.",
+                    "Timeline: see the plan week by week above the table. Select a block to jump to its row. The green line marks the start date, amber outlines mark locked dates and red outlines mark sessions before the start date.",
+                    "Side panel: Summary, LP templates, Calendar and Quick links now sit to the right of the table. Use Side panel in the toolbar to hide it.",
+                    "Press / to jump to search. New MRI look in light and dark themes."
+                ]
+            },
             {
                 version: '1.14',
                 date: '4 Nov 2026',

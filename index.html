@@ -4,613 +4,614 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LP Designer Pro - Trainer Learning Plan Creator</title>
+    <title>LP Designer Pro</title>
     <meta name="description"
-        content="LP Designer Pro: The professional tool for trainer-led learning plan creation and precision milestone scheduling.">
+        content="LP Designer Pro: build a new hire's learning plan in minutes, with every session on the right day.">
     <link rel="icon" type="image/png" href="assets/trend_watermark.png">
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600&family=Sora:wght@700;800&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        // Same theme key as the app, applied before first paint.
+        (function () {
+            try { document.documentElement.setAttribute('data-theme', localStorage.getItem('appTheme') === 'dark' ? 'dark' : 'light'); } catch (e) { }
+        })();
+    </script>
 
     <style>
         :root {
-            --bg-base: #f8fafc;
-            --bg-card: rgba(255, 255, 255, 0.85);
-            --border-subtle: rgba(226, 232, 240, 0.8);
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --text-muted: #64748b;
-            --color-accent: #2563eb;
-            --color-accent-hover: #1d4ed8;
-            --shadow-subtle: 0 4px 30px rgba(0, 0, 0, 0.02);
-            --shadow-premium: 0 20px 50px rgba(13, 59, 102, 0.06);
+            --bright: #007AC6;
+            --bright-dk: #0076A9;
+            --navy: #044D66;
+            --green: #BBD437;
+            --cool: #0F845A;
+            --grey: #5C5D5F;
+
+            --bg: #F5F8F9;
+            --panel: #FFFFFF;
+            --line: #DCE5E9;
+            --line-soft: #EBF0F2;
+            --heading: #044D66;
+            --text: #5C5D5F;
+            --tint: rgba(0, 122, 198, .08);
+            --shadow: 0 1px 2px rgba(4, 77, 102, .06), 0 12px 32px rgba(4, 77, 102, .08);
+            --radius: 14px;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+        [data-theme="dark"] {
+            --bg: #04202B;
+            --panel: #062C3B;
+            --line: #134457;
+            --line-soft: #0D3A4B;
+            --heading: #FFFFFF;
+            --text: #B5C6CD;
+            --tint: rgba(58, 154, 214, .14);
+            --bright: #3A9AD6;
+            --bright-dk: #59A9DA;
+            --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px rgba(0, 0, 0, .35);
         }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { background: var(--bg); }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg-base);
-            color: var(--text-primary);
+            font-family: 'Roboto', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            align-items: center;
-            overflow-x: hidden;
-            position: relative;
-            padding: 40px 24px;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Ambient background glow */
-        body::before {
-            content: '';
-            position: absolute;
-            width: 600px;
-            height: 600px;
-            top: -200px;
-            left: -200px;
-            background: radial-gradient(circle, rgba(37, 99, 235, 0.05) 0%, rgba(255, 255, 255, 0) 70%);
-            z-index: -2;
-            pointer-events: none;
+        a { color: inherit; }
+
+        :focus-visible { outline: 2px solid var(--bright); outline-offset: 2px; }
+
+        .sp-wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+
+        /* --- Top bar ---------------------------------------------------- */
+        .sp-top { display: flex; align-items: center; justify-content: space-between; padding-top: 28px; padding-bottom: 28px; }
+        .sp-logo { width: 132px; height: auto; display: block; }
+        .sp-logo--dark { display: none; }
+        [data-theme="dark"] .sp-logo--light { display: none; }
+        [data-theme="dark"] .sp-logo--dark { display: block; width: 120px; }
+
+        .sp-theme {
+            width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line);
+            background: var(--panel); color: var(--heading); display: grid; place-items: center; cursor: pointer;
+        }
+        .sp-theme:hover { border-color: var(--bright); color: var(--bright); }
+        .sp-theme .i-sun { display: none; }
+        [data-theme="dark"] .sp-theme .i-sun { display: block; }
+        [data-theme="dark"] .sp-theme .i-moon { display: none; }
+
+        .i { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+        /* --- Hero ------------------------------------------------------- */
+        .sp-hero {
+            flex: 1;
+            display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center;
+            padding-top: 24px; padding-bottom: 56px;
         }
 
-        body::after {
-            content: '';
-            position: absolute;
-            width: 600px;
-            height: 600px;
-            bottom: -200px;
-            right: -200px;
-            background: radial-gradient(circle, rgba(5, 168, 170, 0.05) 0%, rgba(255, 255, 255, 0) 70%);
-            z-index: -2;
-            pointer-events: none;
-        }
+        .sp-mark { width: 64px; height: auto; display: block; margin-bottom: 22px; }
+        /* The icon's dark strokes need a light tile on the dark theme, as in the app's rail */
+        [data-theme="dark"] .sp-mark { width: 68px; padding: 8px; border-radius: 14px; background: #fff; }
 
-        /* Watermark Background */
-        .bg-watermark {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 75%;
-            max-width: 800px;
-            opacity: 0.04;
-            z-index: -1;
-            pointer-events: none;
-            user-select: none;
-            animation: pulse-watermark 8s ease-in-out infinite;
-        }
-
-        @keyframes pulse-watermark {
-
-            0%,
-            100% {
-                transform: translate(-50%, -50%) scale(1);
-                opacity: 0.04;
-            }
-
-            50% {
-                transform: translate(-50%, -50%) scale(1.03);
-                opacity: 0.06;
-            }
-        }
-
-        /* Top Brand Header */
-        header {
-            width: 100%;
-            max-width: 1100px;
-            display: flex;
-            justify-content: center;
-            /* Aligned logo back to center */
-            align-items: center;
-            margin-bottom: 4px;
-            /* Brought closer to the title container */
-            animation: fade-in-down 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .mri-brand-logo {
-            max-width: 100%;
-            height: 95px;
-            /* Increased size by 30% from 73px */
-            width: auto;
-            opacity: 0.8;
-            /* Set opacity to 80% */
-            transition: opacity 0.3s ease;
-        }
-
-        .mri-brand-logo:hover {
-            opacity: 1;
-        }
-
-        /* Main Container Card */
-        main {
-            width: 100%;
-            max-width: 680px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 28px;
-            padding: 56px 40px;
-            text-align: center;
-            box-shadow: var(--shadow-subtle), var(--shadow-premium);
-            z-index: 10;
-            animation: scale-up-fade 1s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        /* Brand Title styling */
         h1 {
-            font-family: 'Sora', sans-serif;
-            font-size: 3.9rem;
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            background: linear-gradient(135deg, #0f172a 20%, #1e40af 80%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin: 0 auto 6px auto;
-            line-height: 1.1;
-            display: block;
-            width: fit-content;
+            font-size: clamp(2.6rem, 4.6vw, 3.9rem); line-height: 1.02; font-weight: 700;
+            letter-spacing: -.035em; color: var(--heading);
         }
+        h1 .sp-pro { color: var(--bright); }
 
-        .app-tagline {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: var(--text-muted);
-            margin: 0 auto 40px auto;
-            display: block;
-            width: fit-content;
+        .sp-lede { margin-top: 18px; font-size: 1.125rem; line-height: 1.55; max-width: 30em; }
+
+        .sp-actions { display: flex; align-items: center; gap: 16px; margin-top: 32px; flex-wrap: wrap; }
+
+        .sp-launch {
+            display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px;
+            border-radius: 10px; background: var(--bright); color: #fff; text-decoration: none;
+            font-weight: 700; font-size: 1rem; box-shadow: 0 6px 16px rgba(0, 122, 198, .28);
+            transition: background-color .15s ease, box-shadow .15s ease;
         }
+        .sp-launch:hover { background: var(--bright-dk); box-shadow: 0 8px 20px rgba(0, 122, 198, .34); }
+        .sp-launch .i { transition: transform .2s ease; }
+        .sp-launch:hover .i { transform: translateX(3px); }
+        [data-theme="dark"] .sp-launch { background: #007AC6; }
+        [data-theme="dark"] .sp-launch:hover { background: #0076A9; }
 
-        /* Logo Container */
-        .logo-wrapper {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 40px;
+        .sp-version { font-size: .875rem; }
+        .sp-version b { color: var(--heading); font-weight: 500; }
+
+        /* Continue where you left off */
+        .sp-resume { margin-top: 36px; max-width: 30rem; }
+        .sp-resume h2 { font-size: .9375rem; font-weight: 500; color: var(--heading); margin-bottom: 10px; }
+        .sp-plans { list-style: none; display: grid; gap: 8px; }
+        .sp-plan {
+            display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 12px;
+            padding: 10px 14px 10px 10px; border-radius: 10px; text-decoration: none;
+            background: var(--panel); border: 1px solid var(--line);
+            transition: border-color .15s ease, background-color .15s ease;
         }
-
-        .app-logo {
-            height: 156px;
-            width: auto;
-            display: block;
+        .sp-plan:hover { border-color: var(--bright); }
+        .sp-plan__avatar {
+            width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+            background: var(--tint); color: var(--bright); font-weight: 700; font-size: .8125rem;
         }
+        .sp-plan__name { display: block; font-weight: 500; color: var(--heading); font-size: .9375rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .sp-plan__meta { display: block; font-size: .8125rem; margin-top: 1px; }
+        .sp-plan .i { color: var(--bright); width: 18px; height: 18px; }
+        .sp-plans__more { font-size: .8125rem; margin-top: 8px; }
 
-        /* Launch Action Button */
-        .btn-container {
-            margin-bottom: 12px;
+        /* --- Demo timeline (the one animated moment) ------------------- */
+        .sp-demo {
+            background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+            box-shadow: var(--shadow); padding: 22px 22px 18px; position: relative;
         }
+        .sp-demo__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line-soft); }
+        .sp-demo__who b { display: block; font-size: 1.25rem; color: var(--heading); letter-spacing: -.01em; }
+        .sp-demo__who span { font-size: .8125rem; }
+        .sp-facts { display: flex; gap: 22px; text-align: right; }
+        .sp-facts span { display: block; font-size: .6875rem; }
+        .sp-facts b { display: block; font-size: .9375rem; color: var(--heading); font-weight: 500; white-space: nowrap; }
 
-        .launch-btn {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: flex-start;
-            width: 240px;
-            height: 52px;
-            border: none;
-            padding: 0 24px;
-            font-family: 'Inter', sans-serif;
-            font-weight: 700;
-            font-size: 1.05rem;
-            cursor: pointer;
-            border-radius: 8px;
-            background-color: var(--color-accent) !important;
-            --btn-shadow: #1e3a8a;
-            box-shadow: 4px 4px 0px var(--btn-shadow);
-            transition: all 0.2s ease-in-out;
-            box-sizing: border-box;
-            overflow: hidden;
-            white-space: nowrap;
-            text-decoration: none;
-            color: #ffffff !important;
+        .sp-tl { --lane-w: 92px; position: relative; margin-top: 14px; }
+        .sp-tl__weeks { display: grid; grid-template-columns: var(--lane-w) repeat(4, 1fr); font-size: .75rem; }
+        .sp-tl__weeks > span { padding: 0 0 8px 6px; border-left: 1px solid var(--line-soft); white-space: nowrap; overflow: hidden; }
+        .sp-tl__weeks b { display: block; color: var(--heading); font-weight: 500; }
+        .sp-tl__dates { display: block; font-size: .6875rem; margin-top: 1px; }
+        .sp-tl__lane { display: grid; grid-template-columns: var(--lane-w) 1fr; align-items: center; height: 34px; }
+        .sp-tl__name { font-size: .75rem; display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+        .sp-tl__name i { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+        .sp-tl__track {
+            position: relative; height: 100%;
+            background-image: linear-gradient(to right, var(--line-soft) 1px, transparent 1px);
+            background-size: 25% 100%;
         }
-
-        .launch-btn .btn-text {
-            color: #ffffff;
-            transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
-            display: inline-block;
+        .sp-chip {
+            position: absolute; top: 7px; height: 20px; border-radius: 4px;
+            display: grid; place-items: center; font-size: .6875rem; font-weight: 700;
+            transform-origin: 50% 100%;
         }
-
-        .launch-btn .btn-icon {
-            position: absolute;
-            right: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.25s ease-in-out;
-            pointer-events: none;
+        .sp-marker {
+            position: absolute; top: 40px; bottom: 30px; width: 2px; background: var(--green);
+            transform-origin: 50% 0;
         }
-
-        .launch-btn:hover:not(:disabled) {
-            background-color: var(--color-accent-hover) !important;
+        .sp-marker span {
+            position: absolute; bottom: -24px; left: -2px; white-space: nowrap;
+            background: var(--green); color: var(--navy); font-size: .6875rem; font-weight: 700;
+            padding: 2px 7px; border-radius: 4px;
         }
+        .sp-tl__foot { height: 30px; }
 
-        .launch-btn:hover:not(:disabled) .btn-text {
-            opacity: 0;
-            transform: scale(0.9);
+        /* Hover: a week column highlight and one tooltip (styled like the app's tooltips) */
+        .sp-tl__weeks, .sp-tl__lane { position: relative; z-index: 1; }
+        .sp-tl__hl {
+            position: absolute; top: 0; bottom: 30px; z-index: 0; pointer-events: none;
+            background: rgba(0, 122, 198, .07); border-radius: 4px; opacity: 0;
         }
-
-        .launch-btn:hover:not(:disabled) .btn-icon {
-            right: calc(50% - 10px);
-            /* Center icon horizontally */
-            transform: scale(1.2);
+        .sp-tl.has-week .sp-tl__hl { opacity: 1; }
+        [data-theme="dark"] .sp-tl__hl { background: rgba(255, 255, 255, .06); }
+        .sp-chip.is-hot { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(4, 77, 102, .28); z-index: 2; }
+        .sp-tip {
+            position: absolute; z-index: 5; transform: translateX(-50%); pointer-events: none;
+            background: #044D66; color: #fff; font-size: .75rem; line-height: 1.4; white-space: nowrap;
+            padding: 6px 10px; border-radius: 6px; box-shadow: 0 6px 18px rgba(4, 77, 102, .25);
         }
-
-        .launch-btn:active:not(:disabled) {
-            transform: translate(2px, 2px);
-            box-shadow: 2px 2px 0px var(--btn-shadow);
+        .sp-tip b { display: block; font-weight: 500; }
+        [data-theme="dark"] .sp-tip { background: #0E4760; box-shadow: 0 6px 18px rgba(0, 0, 0, .4); }
+        .sp-replay {
+            position: absolute; left: 22px; bottom: 16px;
+            display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px 6px 9px;
+            border: 1px solid var(--line); border-radius: 999px; background: var(--panel);
+            font: inherit; font-size: .8125rem; color: var(--text); cursor: pointer;
         }
+        .sp-replay .i { width: 15px; height: 15px; }
+        .sp-replay:hover { color: var(--heading); border-color: var(--bright); }
+        .sp-replay:focus-visible { outline: 2px solid var(--bright); outline-offset: 2px; }
+        .sp-demo:not(.sp-anim) .sp-replay { display: none; }
 
-        /* Features Section */
-        .features-section {
-            width: 100%;
-            max-width: 1100px;
-            margin-top: 48px;
-            animation: fade-in-up 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+        .sp-ready {
+            position: absolute; right: 18px; bottom: 16px;
+            display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px 6px 8px;
+            border-radius: 999px; background: var(--panel); border: 1px solid var(--line);
+            font-size: .8125rem; font-weight: 500; color: var(--heading); box-shadow: var(--shadow);
         }
+        .sp-ready .i { width: 18px; height: 18px; color: var(--cool); }
+        [data-theme="dark"] .sp-ready .i { color: var(--green); }
 
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
-        }
-
-        .feature-card {
-            background: rgba(255, 255, 255, 0.6);
-            border: 1px solid rgba(226, 232, 240, 0.5);
-            border-radius: 20px;
-            padding: 24px 20px;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        .feature-card:hover {
-            background: #ffffff;
-            transform: translateY(-4px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
-            border-color: rgba(37, 99, 235, 0.15);
-        }
-
-        .feature-icon {
-            font-size: 1.75rem;
-            margin-bottom: 12px;
-            display: inline-block;
-            filter: drop-shadow(0 2px 8px rgba(37, 99, 235, 0.1));
-        }
-
-        .feature-card h3 {
-            font-family: 'Sora', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 8px;
-        }
-
-        .feature-card p {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            line-height: 1.5;
-        }
-
-        /* Footer Branding */
-        footer {
-            width: 100%;
-            max-width: 1100px;
-            text-align: center;
-            margin-top: 48px;
-            padding-top: 24px;
-            border-top: 1px solid rgba(226, 232, 240, 0.6);
-            animation: fade-in 1s ease 0.4s both;
-        }
-
-        .footer-text {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            letter-spacing: 0.02em;
-        }
-
-        /* Animations */
-        @keyframes fade-in-down {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
+        /* Motion: chips drop in week by week, then the start line draws, then the ready pill */
+        @media (prefers-reduced-motion: no-preference) {
+            .sp-anim .sp-chip { opacity: 0; transform: translateY(-8px) scaleY(.6); }
+            .sp-anim .sp-marker { transform: scaleY(0); }
+            .sp-anim .sp-marker span { opacity: 0; }
+            .sp-anim .sp-ready { opacity: 0; transform: translateY(6px); }
+            .sp-anim.is-playing .sp-chip {
+                opacity: 1; transform: none;
+                transition: opacity .35s ease var(--d), transform .45s cubic-bezier(.2, .9, .3, 1.2) var(--d);
             }
+            .sp-anim.is-playing .sp-marker { transform: none; transition: transform .5s cubic-bezier(.2, .8, .2, 1) var(--d-marker); }
+            .sp-anim.is-playing .sp-marker span { opacity: 1; transition: opacity .3s ease calc(var(--d-marker) + .35s); }
+            .sp-anim.is-playing.is-built .sp-chip { transition: transform .18s ease, box-shadow .18s ease; }
+            .sp-anim.is-playing.is-built .sp-chip.is-hot { transform: translateY(-2px); }
+            .sp-tl__hl { transition: left .18s ease, opacity .18s ease; }
+            .sp-anim.is-playing .sp-ready { opacity: 1; transform: none; transition: opacity .4s ease var(--d-ready), transform .4s ease var(--d-ready); }
 
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            .sp-copy > * { animation: sp-rise .6s cubic-bezier(.16, 1, .3, 1) both; }
+            .sp-copy > :nth-child(2) { animation-delay: .05s; }
+            .sp-copy > :nth-child(3) { animation-delay: .1s; }
+            .sp-copy > :nth-child(4) { animation-delay: .15s; }
+            .sp-copy > :nth-child(5) { animation-delay: .2s; }
+        }
+        @keyframes sp-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+        /* --- Features --------------------------------------------------- */
+        .sp-features { border-top: 1px solid var(--line); padding-top: 36px; padding-bottom: 40px; }
+        .sp-features ul { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+        .sp-features .i { width: 22px; height: 22px; color: var(--bright); }
+        .sp-features h3 { font-size: 1rem; font-weight: 700; color: var(--heading); margin: 12px 0 6px; }
+        .sp-features p { font-size: .875rem; line-height: 1.55; }
+
+        footer { border-top: 1px solid var(--line); padding-top: 20px; padding-bottom: 28px; font-size: .8125rem; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+        footer b { font-weight: 500; color: var(--heading); }
+
+        /* --- Launch transition ------------------------------------------ */
+        .sp-portal {
+            position: fixed; inset: 0; z-index: 100; pointer-events: none;
+            background: var(--bg); opacity: 0; transition: opacity .5s cubic-bezier(.16, 1, .3, 1);
+        }
+        .sp-portal.is-active { opacity: 1; pointer-events: all; }
+        .sp-portal img {
+            position: fixed; transform: translate(-50%, -50%); opacity: 1;
+            transition: left .6s cubic-bezier(.16, 1, .3, 1), top .6s cubic-bezier(.16, 1, .3, 1), transform .6s cubic-bezier(.16, 1, .3, 1), opacity .6s cubic-bezier(.16, 1, .3, 1);
         }
 
-        @keyframes scale-up-fade {
-            from {
-                opacity: 0;
-                transform: scale(0.96);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
+        /* --- Responsive ------------------------------------------------- */
+        @media (max-width: 1000px) {
+            .sp-hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 8px; }
+            .sp-features ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
-
-        @keyframes fade-in-up {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fade-in {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
-        }
-
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-
-            main {
-                padding: 40px 24px;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-
-            body {
-                padding: 24px 16px;
-            }
-
-            .bg-watermark {
-                width: 90%;
-            }
-        }
-
-        @media (max-width: 1024px) and (min-width: 769px) {
-            .features-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 20px;
-            }
-
-            .features-section {
-                max-width: 90%;
-            }
-        }
-
-        /* Subtle High-Performance Transition Overlay */
-        .portal-transition-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 10000;
-            background: rgba(248, 250, 252, 0);
-            pointer-events: none;
-            transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-            overflow: hidden;
-            will-change: background-color;
-        }
-
-        .portal-transition-container.active {
-            background: rgba(248, 250, 252, 1);
-            pointer-events: all;
-        }
-
-        [data-theme="dark"] .portal-transition-container.active {
-            background: rgba(15, 23, 42, 1);
-        }
-
-        .transition-logo-wrapper {
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-                left 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-                top 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-                opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: transform, left, top, opacity;
+        @media (max-width: 600px) {
+            .sp-wrap { padding-left: 18px; padding-right: 18px; }
+            .sp-top { padding-top: 18px; padding-bottom: 18px; }
+            .sp-demo { padding: 16px 14px 14px; }
+            .sp-demo__head { flex-direction: column; align-items: flex-start; }
+            .sp-facts { text-align: left; gap: 16px; }
+            .sp-tl { --lane-w: 30px; }
+            .sp-tl__name span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+            .sp-tl__weeks .sp-tl__dates { display: none; }
+            .sp-features ul { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+            .sp-ready { position: static; margin-top: 12px; }
+            .sp-replay { position: static; margin: 12px 8px 0 0; }
         }
     </style>
 </head>
 
 <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+        <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></symbol>
+        <symbol id="i-tpl" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+        <symbol id="i-checklist" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></symbol>
+        <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></symbol>
+        <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 9 4a8 8 0 1 0 11 10z"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    </svg>
 
-    <!-- Watermark Brand Graphic -->
-    <img class="bg-watermark" src="assets/trend_watermark.png" alt="" aria-hidden="true">
-
-    <!-- Top Corporate Branding -->
-    <header>
-        <img class="mri-brand-logo" src="assets/mri_lp_logo.png" alt="MRI Learning Plan Logo" />
+    <header class="sp-wrap sp-top">
+        <img class="sp-logo sp-logo--light" src="assets/MRI_Logo_RGB_NoTag.png" alt="MRI Software">
+        <img class="sp-logo sp-logo--dark" src="assets/MRI_Logo_RGB_reversedSM.png" alt="MRI Software">
+        <button type="button" class="sp-theme" id="spTheme" aria-label="Switch to dark theme">
+            <svg class="i i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            <svg class="i i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
     </header>
 
-    <!-- Main Splash Card -->
-    <main>
-        <h1>LP Designer Pro</h1>
-        <p class="app-tagline">Precision scheduling for complex learning paths.
-
-        </p>
-
-        <div class="logo-wrapper">
-            <img class="app-logo" src="assets/trend_watermark.png" alt="LP Designer Pro Branding Logo">
+    <main class="sp-wrap sp-hero">
+        <div class="sp-copy">
+            <img class="sp-mark" id="spMark" src="assets/trend_watermark.png" alt="">
+            <h1>LP Designer <span class="sp-pro">Pro</span></h1>
+            <p class="sp-lede">Build a new hire's learning plan in minutes. Set the start date, apply a regional template, and every session lands on the right day.</p>
+            <div class="sp-actions">
+                <a href="LP-Designer-Pro.html" class="sp-launch" id="launchAppBtn" data-portal>
+                    Launch workspace
+                    <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+                </a>
+                <span class="sp-version"><b>Version 2.0</b>, new layout and timeline</span>
+            </div>
+            <section class="sp-resume" id="spResume" aria-labelledby="spResumeTitle" hidden>
+                <h2 id="spResumeTitle">Continue where you left off</h2>
+                <ul class="sp-plans" id="spPlans"></ul>
+                <p class="sp-plans__more" id="spPlansMore" hidden></p>
+            </section>
         </div>
 
-        <div class="btn-container">
-            <a href="LP-Designer-Pro.html" class="launch-btn" id="launchAppBtn" aria-label="Launch LP Designer Pro Application">
-                <span class="btn-text">Launch Workspace</span>
-                <span class="btn-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true">
-                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </span>
-            </a>
-        </div>
+        <figure class="sp-demo sp-anim" id="spDemo" aria-label="Example: a learning plan laid out across four weeks, with live sessions, eLearning, videos and quizzes, ready to export.">
+            <div class="sp-demo__head" aria-hidden="true">
+                <div class="sp-demo__who"><b>Sample plan</b><span>Support Consultant, Horizon</span></div>
+                <div class="sp-facts">
+                    <div><span>Start date</span><b id="spFactStart">Mon 7 Dec</b></div>
+                    <div><span>Learning period</span><b>20 working days</b></div>
+                    <div><span>Total time</span><b id="spFactTotal">27h 15m</b></div>
+                </div>
+            </div>
+            <div class="sp-tl" id="spTl" aria-hidden="true"></div>
+            <div class="sp-tip" id="spTip" role="presentation" hidden></div>
+            <button type="button" class="sp-replay" id="spReplay" aria-label="Replay the sample plan animation">
+                <svg class="i" aria-hidden="true"><use href="#i-replay"/></svg>Replay
+            </button>
+            <div class="sp-ready" aria-hidden="true"><svg class="i"><use href="#i-ok"/></svg>Ready to export</div>
+        </figure>
     </main>
 
-    <!-- Secondary Product Features Overview -->
-    <section class="features-section" aria-label="Key Product Features">
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon" aria-hidden="true">⏱️</div>
-                <h3>Chronometric Scheduling</h3>
-                <p>Instantly calculate dates and timelines, reducing learning plan creation times from hours to seconds.
-                </p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon" aria-hidden="true">🔌</div>
-                <h3>EMS Importer</h3>
-                <p>Directly ingest EMS Notifications, drastically speeding up new hire profile imports and data
-                    accuracy.</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon" aria-hidden="true">💾</div>
-                <h3>Workspace Templates</h3>
-                <p>Save and load entire learning plan session files to reuse setups and preserve past scheduling states.
-                </p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon" aria-hidden="true">✉️</div>
-                <h3>Automated Workflows</h3>
-                <p>Streamline manager and new-hire communication with pre-populated email templates and one-click CRT
-                    submission forms.</p>
-            </div>
-        </div>
+    <section class="sp-wrap sp-features" aria-label="What LP Designer Pro does">
+        <ul>
+            <li>
+                <svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>
+                <h3>Dates worked out for you</h3>
+                <p>Enter the start date and each session follows its week and day. Lock the dates that can't move.</p>
+            </li>
+            <li>
+                <svg class="i" aria-hidden="true"><use href="#i-up"/></svg>
+                <h3>Import from EMS</h3>
+                <p>Paste an EMS notification to fill in the new hire's details, or import a plan from Excel.</p>
+            </li>
+            <li>
+                <svg class="i" aria-hidden="true"><use href="#i-tpl"/></svg>
+                <h3>Templates and saved plans</h3>
+                <p>Start from a regional template, keep up to ten plans open as tabs, and save any plan to pick up later.</p>
+            </li>
+            <li>
+                <svg class="i" aria-hidden="true"><use href="#i-checklist"/></svg>
+                <h3>Checked before export</h3>
+                <p>See what's missing or clashing before the plan goes to Cornerstone, then export to Excel and send the emails.</p>
+            </li>
+        </ul>
     </section>
 
-    <!-- Page Footer -->
-    <footer>
-        <p class="footer-text">Education Services &bull; MRI Software &copy; 2026. All rights reserved.</p>
-        <p class="footer-text" style="margin-top: 4px; font-weight: 600; opacity: 0.9;">Created by: Joe Jongue</p>
+    <footer class="sp-wrap">
+        <span>Education Services, MRI Software &copy; 2026. All rights reserved.</span>
+        <span>Created by <b>Joe Jongue</b></span>
     </footer>
 
-    <!-- Subtle Portal Transition Overlay -->
-    <div id="portal-transition" class="portal-transition-container pointer-events-none"></div>
+    <div class="sp-portal" id="spPortal" aria-hidden="true"></div>
 
     <script>
-        document.getElementById('launchAppBtn').addEventListener('click', function (e) {
-            e.preventDefault();
-            const targetUrl = this.getAttribute('href');
-
-            const portal = document.getElementById('portal-transition');
-            portal.classList.add('active');
-
-            // Get current splash logo coordinates
-            const splashLogo = document.querySelector('.app-logo');
-            const rect = splashLogo.getBoundingClientRect();
-            const startX = rect.left + rect.width / 2;
-            const startY = rect.top + rect.height / 2;
-            const startWidth = rect.width;
-
-            // Create overlay elements matching splash coordinates
-            const logoWrapper = document.createElement('div');
-            logoWrapper.className = 'transition-logo-wrapper';
-            logoWrapper.style.position = 'fixed';
-            logoWrapper.style.left = `${startX}px`;
-            logoWrapper.style.top = `${startY}px`;
-            logoWrapper.style.width = `${startWidth}px`;
-            logoWrapper.style.transform = 'translate(-50%, -50%) scale(1)';
-            logoWrapper.style.opacity = '1';
-            logoWrapper.style.pointerEvents = 'none';
-            logoWrapper.style.zIndex = '10001';
-
-            const logoImg = document.createElement('img');
-            logoImg.src = 'assets/trend_watermark.png';
-            logoImg.style.width = '100%';
-            logoImg.style.height = 'auto';
-
-            logoWrapper.appendChild(logoImg);
-            portal.appendChild(logoWrapper);
-
-            // Animate scale zoom-in past the viewer and fade out
-            requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    logoWrapper.style.left = '50vw';
-                    logoWrapper.style.top = '50vh';
-                    logoWrapper.style.transform = 'translate(-50%, -50%) scale(4.5)';
-                    logoWrapper.style.opacity = '0';
-                });
-            });
-
-            // hardware-accelerated fade and zoom redirection delay
-            setTimeout(() => {
-                window.location.href = targetUrl;
-            }, 600);
-        });
-
-        // Self-contained logic to dynamically align the title text width with the tagline text width
         (function () {
-            const alignTitleWithTagline = () => {
-                try {
-                    const title = document.querySelector('main h1');
-                    const tagline = document.querySelector('main .app-tagline');
-                    if (!title || !tagline) return;
+            'use strict';
+            const $ = (id) => document.getElementById(id);
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-                    // Reset letter-spacing to calculate natural width
-                    title.style.letterSpacing = '';
-
-                    const taglineWidth = tagline.getBoundingClientRect().width;
-                    const titleWidth = title.getBoundingClientRect().width;
-
-                    if (taglineWidth > titleWidth) {
-                        const titleText = (title.textContent || '').trim();
-                        const numGaps = titleText.length - 1;
-                        if (numGaps > 0) {
-                            const extraSpace = taglineWidth - titleWidth;
-                            const additionalSpacing = extraSpace / numGaps;
-                            
-                            // Get initial negative letter spacing if any (e.g. -0.03em)
-                            const computedStyle = window.getComputedStyle(title);
-                            const initialSpacing = parseFloat(computedStyle.letterSpacing) || 0;
-                            
-                            title.style.letterSpacing = `${initialSpacing + additionalSpacing}px`;
-                        }
-                    }
-                } catch (error) {
-                    console.error('Error during title-tagline alignment:', error);
-                }
-            };
-
-            // Run alignment on DOMContentLoaded, page load, and resize
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', alignTitleWithTagline);
-            } else {
-                alignTitleWithTagline();
+            // ---------- Theme (shared with the app) ----------
+            function setTheme(t) {
+                document.documentElement.setAttribute('data-theme', t);
+                try { localStorage.setItem('appTheme', t); } catch (e) { }
+                $('spTheme').setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
             }
-            window.addEventListener('load', alignTitleWithTagline);
-            window.addEventListener('resize', alignTitleWithTagline);
+            setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+            $('spTheme').addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+            // ---------- Demo timeline: four weeks from next Monday ----------
+            function nextMonday() {
+                const d = new Date(); d.setHours(0, 0, 0, 0);
+                const dow = d.getDay();
+                d.setDate(d.getDate() + (dow === 1 ? 0 : ((8 - dow) % 7 || 7)));
+                return d;
+            }
+            const addDays = (d, n) => { const r = new Date(d); r.setDate(r.getDate() + n); return r; };
+            const range = (a, b) => a.getMonth() === b.getMonth()
+                ? `${a.getDate()}–${b.getDate()} ${MONTHS[b.getMonth()]}`
+                : `${a.getDate()} ${MONTHS[a.getMonth()]} – ${b.getDate()} ${MONTHS[b.getMonth()]}`;
+
+            // Same colours as the app's course types. Days are 0–19 (four weeks of weekdays).
+            const LANES = [
+                { name: 'Live sessions', one: 'Live session', many: 'live sessions', mins: 120, bg: '#3079c3', fg: '#fff', days: { 2: 1, 7: 1, 13: 1, 17: 1 } },
+                { name: 'eLearning', one: 'eLearning module', many: 'eLearning modules', mins: 60, bg: '#bbd437', fg: '#1e293b', days: { 0: 2, 3: 1, 5: 2, 9: 1, 11: 1, 15: 1 } },
+                { name: 'Video', one: 'Video', many: 'videos', mins: 35, bg: '#bbd437', fg: '#1e293b', days: { 0: 3, 1: 3, 4: 1, 6: 2, 8: 1, 10: 2, 12: 1, 14: 1, 16: 1, 18: 2 } },
+                { name: 'Quizzes', one: 'Quiz', many: 'quizzes', mins: 20, bg: '#e87331', fg: '#fff', days: { 4: 1, 9: 1, 14: 1, 19: 1 } }
+            ];
+            const fmtMins = (m) => { const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h}h ${r}m` : `${h}h`) : `${r}m`; };
+            let demoMonday = null;
+
+            function buildDemo() {
+                const tl = $('spTl');
+                const mon = nextMonday();
+                demoMonday = mon;
+                $('spFactStart').textContent = `${DAYS[mon.getDay()]} ${mon.getDate()} ${MONTHS[mon.getMonth()]}`;
+                const total = LANES.reduce((t, l) => t + Object.values(l.days).reduce((a, n) => a + n * l.mins, 0), 0);
+                $('spFactTotal').textContent = fmtMins(total);
+                let html = '<div class="sp-tl__weeks"><span style="border:0"></span>';
+                for (let w = 0; w < 4; w++) {
+                    const a = addDays(mon, w * 7), b = addDays(a, 4);
+                    html += `<span><b>Week ${w + 1}</b><span class="sp-tl__dates">${range(a, b)}</span></span>`;
+                }
+                html += '</div>';
+                LANES.forEach((lane, li) => {
+                    let chips = '';
+                    Object.keys(lane.days).forEach((k) => {
+                        const day = +k, n = lane.days[k];
+                        const week = Math.floor(day / 5);
+                        const delay = (0.25 + week * 0.22 + (day % 5) * 0.035).toFixed(3);
+                        chips += `<span class="sp-chip" data-lane="${li}" data-day="${day}" style="left:calc(${(day / 20) * 100}% + 2px);width:calc(${100 / 20}% - 4px);background:${lane.bg};color:${lane.fg};--d:${delay}s">${n > 1 ? n : ''}</span>`;
+                    });
+                    html += `<div class="sp-tl__lane"><span class="sp-tl__name"><i style="background:${lane.bg}"></i><span>${lane.name}</span></span><div class="sp-tl__track">${chips}</div></div>`;
+                });
+                html += `<div class="sp-tl__foot"></div><span class="sp-marker" style="left:calc(var(--lane-w) + 1px);--d-marker:1.35s"><span>Start ${mon.getDate()} ${MONTHS[mon.getMonth()]}</span></span>`;
+                html += '<span class="sp-tl__hl" aria-hidden="true"></span>';
+                tl.innerHTML = html;
+                const demo = $('spDemo');
+                demo.style.setProperty('--d-ready', '2.05s');
+                if (reduced) { demo.classList.remove('sp-anim'); demo.classList.add('is-built'); return; }
+                play();
+            }
+
+            // Build animation; after it ends, hover effects respond without the build delays.
+            let builtTimer = 0;
+            function play() {
+                const demo = $('spDemo');
+                clearTimeout(builtTimer);
+                demo.classList.remove('is-playing', 'is-built');
+                void demo.offsetWidth;
+                requestAnimationFrame(() => requestAnimationFrame(() => demo.classList.add('is-playing')));
+                builtTimer = setTimeout(() => demo.classList.add('is-built'), 2500);
+            }
+
+            // ---------- Hover: week columns and session blocks ----------
+            function weekStats(w) {
+                let count = 0, mins = 0;
+                LANES.forEach((l) => Object.keys(l.days).forEach((k) => {
+                    if (Math.floor(+k / 5) === w) { count += l.days[k]; mins += l.days[k] * l.mins; }
+                }));
+                return { count, mins };
+            }
+            function setupDemoHover() {
+                const demo = $('spDemo'), tl = $('spTl'), tip = $('spTip');
+                if (!demo || !tl || !tip) return;
+                let hotChip = null;
+                const clear = () => {
+                    tip.hidden = true;
+                    tl.classList.remove('has-week');
+                    if (hotChip) { hotChip.classList.remove('is-hot'); hotChip = null; }
+                };
+                const place = (x, y) => {
+                    const box = demo.getBoundingClientRect();
+                    tip.hidden = false;
+                    const half = tip.offsetWidth / 2;
+                    tip.style.left = Math.max(half + 8, Math.min(box.width - half - 8, x - box.left)) + 'px';
+                    tip.style.top = Math.max(4, y - box.top - tip.offsetHeight - 8) + 'px';
+                };
+                tl.addEventListener('mousemove', (e) => {
+                    if (!demo.classList.contains('is-built')) return;
+                    const track = tl.querySelector('.sp-tl__track');
+                    if (!track) return;
+                    const t = track.getBoundingClientRect();
+                    const chip = e.target.closest('.sp-chip');
+                    if (chip !== hotChip) {
+                        if (hotChip) hotChip.classList.remove('is-hot');
+                        hotChip = chip;
+                        if (chip) chip.classList.add('is-hot');
+                    }
+                    if (e.clientX < t.left || e.clientX > t.right) { clear(); return; }
+                    const w = Math.min(3, Math.floor(((e.clientX - t.left) / t.width) * 4));
+                    const hl = tl.querySelector('.sp-tl__hl');
+                    const tlBox = tl.getBoundingClientRect();
+                    hl.style.left = (t.left - tlBox.left + (t.width / 4) * w) + 'px';
+                    hl.style.width = (t.width / 4) + 'px';
+                    tl.classList.add('has-week');
+                    if (chip) {
+                        const lane = LANES[+chip.dataset.lane], day = +chip.dataset.day;
+                        const n = lane.days[day];
+                        const d = addDays(demoMonday, Math.floor(day / 5) * 7 + (day % 5));
+                        const what = n > 1 ? `${n} ${lane.many}` : lane.one;
+                        tip.innerHTML = `<b>${what}</b>${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}, ${fmtMins(n * lane.mins)}`;
+                        const c = chip.getBoundingClientRect();
+                        place(c.left + c.width / 2, c.top);
+                    } else {
+                        const s = weekStats(w);
+                        const a = addDays(demoMonday, w * 7);
+                        tip.innerHTML = `<b>Week ${w + 1}, ${range(a, addDays(a, 4))}</b>${s.count} sessions, ${fmtMins(s.mins)}`;
+                        place(t.left + (t.width / 4) * (w + 0.5), t.top);
+                    }
+                });
+                tl.addEventListener('mouseleave', clear);
+                $('spReplay').addEventListener('click', () => { clear(); play(); });
+            }
+
+            // ---------- Continue where you left off ----------
+            function initials(name) {
+                const parts = name.trim().split(/\s+/).filter(Boolean);
+                if (!parts.length) return '#';
+                return ((parts[0][0] || '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
+            }
+            function fmtStart(iso) {
+                const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+                if (!m) return '';
+                const d = new Date(+m[1], +m[2] - 1, +m[3]);
+                return isNaN(d) ? '' : `starts ${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+            }
+            function buildResume() {
+                let sessions = [];
+                try { sessions = JSON.parse(localStorage.getItem('learningPlanMatrixSave') || '[]'); } catch (e) { sessions = []; }
+                if (!Array.isArray(sessions)) return;
+                const plans = sessions.filter((s) => s && s.sessionId && ((Array.isArray(s.dataset) && s.dataset.some((r) => r && (r.title || r.type))) || (s.config && s.config.prideName)));
+                if (!plans.length) return;
+                const list = $('spPlans');
+                plans.slice(0, 3).forEach((s) => {
+                    const cfg = s.config || {};
+                    const name = String(cfg.prideName || '').trim();
+                    const rows = Array.isArray(s.dataset) ? s.dataset.filter((r) => r && (r.title || r.type)).length : 0;
+                    const meta = [rows ? `${rows} session${rows === 1 ? '' : 's'}` : 'No sessions yet', fmtStart(cfg.startDate)].filter(Boolean).join(', ');
+
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.className = 'sp-plan';
+                    a.href = 'LP-Designer-Pro.html?plan=' + encodeURIComponent(s.sessionId);
+                    a.setAttribute('data-portal', '');
+                    const av = document.createElement('span');
+                    av.className = 'sp-plan__avatar'; av.setAttribute('aria-hidden', 'true');
+                    av.textContent = name ? initials(name) : '#' + (s.templateNum || '');
+                    const txt = document.createElement('span');
+                    const nm = document.createElement('span');
+                    nm.className = 'sp-plan__name';
+                    nm.textContent = name ? `${name}'s plan` : `Template #${s.templateNum || ''}`;
+                    const mt = document.createElement('span');
+                    mt.className = 'sp-plan__meta';
+                    mt.textContent = meta;
+                    txt.append(nm, mt);
+                    a.append(av, txt);
+                    a.insertAdjacentHTML('beforeend', '<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>');
+                    li.appendChild(a);
+                    list.appendChild(li);
+                });
+                if (plans.length > 3) {
+                    const more = $('spPlansMore');
+                    more.textContent = `${plans.length - 3} more plan${plans.length - 3 === 1 ? '' : 's'} open in the workspace.`;
+                    more.hidden = false;
+                }
+                $('spResume').hidden = false;
+            }
+
+            // ---------- Launch transition: fade to the app's background, logo zooms past ----------
+            function launch(e) {
+                const link = e.target.closest('a[data-portal]');
+                if (!link || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+                if (reduced) return; // follow the link straight away
+                e.preventDefault();
+                const url = link.getAttribute('href');
+                const portal = $('spPortal');
+                const mark = $('spMark').getBoundingClientRect();
+                const img = document.createElement('img');
+                img.src = 'assets/trend_watermark.png';
+                img.alt = '';
+                img.style.width = mark.width + 'px';
+                img.style.left = (mark.left + mark.width / 2) + 'px';
+                img.style.top = (mark.top + mark.height / 2) + 'px';
+                portal.appendChild(img);
+                portal.classList.add('is-active');
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    img.style.left = '50vw';
+                    img.style.top = '50vh';
+                    img.style.transform = 'translate(-50%, -50%) scale(4.5)';
+                    img.style.opacity = '0';
+                }));
+                setTimeout(() => { window.location.href = url; }, 550);
+            }
+            document.addEventListener('click', launch);
+            // Coming back with the browser's back button restores this page from cache: clear the overlay.
+            window.addEventListener('pageshow', () => { const p = $('spPortal'); p.classList.remove('is-active'); p.innerHTML = ''; });
+
+            try { buildDemo(); setupDemoHover(); } catch (err) { console.error('Splash demo error:', err); }
+            try { buildResume(); } catch (err) { console.error('Splash resume error:', err); }
         })();
     </script>
-
 </body>
 
 </html>
