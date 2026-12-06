@@ -7821,7 +7821,7 @@
                 const originalTitle = document.title;
                 document.title = dynamicFilename;
 
-                setTimeout(() => {
+                const openPrintDialog = () => {
                     printIframe.contentWindow.focus();
 
                     const cleanupPrintTitle = () => {
@@ -7834,8 +7834,28 @@
                     window.addEventListener('focus', cleanupPrintTitle);
 
                     printIframe.contentWindow.print();
+                };
 
-                }, 250);
+                // Open the print preview once the cover logo and other images have loaded,
+                // so a slow connection can't print the pages without them. Never waits more than 5 seconds.
+                let printStarted = false;
+                const printOnce = () => {
+                    if (printStarted) return;
+                    printStarted = true;
+                    setTimeout(openPrintDialog, 250);
+                };
+                const pendingImages = Array.from(iframeDoc.images).filter(img => !img.complete);
+                if (pendingImages.length === 0) {
+                    printOnce();
+                } else {
+                    let remaining = pendingImages.length;
+                    const imageSettled = () => { remaining -= 1; if (remaining <= 0) printOnce(); };
+                    pendingImages.forEach(img => {
+                        img.addEventListener('load', imageSettled, { once: true });
+                        img.addEventListener('error', imageSettled, { once: true });
+                    });
+                    setTimeout(printOnce, 5000);
+                }
             }
 
             function copyQuickLink(btnElement, urlString) {
