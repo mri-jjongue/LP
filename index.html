@@ -317,13 +317,13 @@
         <div class="sp-copy">
             <img class="sp-mark" id="spMark" src="assets/trend_watermark.png" alt="">
             <h1>LP Designer <span class="sp-pro">Pro</span></h1>
-            <p class="sp-lede">Build a new hire's learning plan in minutes. Set the start date, apply a regional template, and every session lands on the right day.</p>
+            <p class="sp-lede">Build a new hire's learning plan in minutes. Set the start date, pick courses from your training library, and every session lands on the right day.</p>
             <div class="sp-actions">
                 <a href="LP-Designer-Pro.html" class="sp-launch" id="launchAppBtn" data-portal>
                     Launch workspace
                     <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
                 </a>
-                <span class="sp-version"><b>Version 2.0</b>, new layout and timeline</span>
+                <span class="sp-version"><b>Version 2.3</b>, internal transfer EMS import</span>
             </div>
             <section class="sp-resume" id="spResume" aria-labelledby="spResumeTitle" hidden>
                 <h2 id="spResumeTitle">Continue where you left off</h2>
@@ -364,8 +364,8 @@
             </li>
             <li>
                 <svg class="i" aria-hidden="true"><use href="#i-tpl"/></svg>
-                <h3>Templates and saved plans</h3>
-                <p>Start from a regional template, keep up to ten plans open as tabs, and save any plan to pick up later.</p>
+                <h3>Training library and saved plans</h3>
+                <p>Pick courses from your own training library, keep up to ten plans open as tabs, and save any plan to pick up later.</p>
             </li>
             <li>
                 <svg class="i" aria-hidden="true"><use href="#i-checklist"/></svg>
@@ -541,13 +541,13 @@
                 let sessions = [];
                 try { sessions = JSON.parse(localStorage.getItem('learningPlanMatrixSave') || '[]'); } catch (e) { sessions = []; }
                 if (!Array.isArray(sessions)) return;
-                const plans = sessions.filter((s) => s && s.sessionId && ((Array.isArray(s.dataset) && s.dataset.some((r) => r && (r.title || r.type))) || (s.config && s.config.prideName)));
+                const plans = sessions.filter((s) => s && s.sessionId && ((Array.isArray(s.dataset) && s.dataset.some((r) => r && !r.isSection && (r.title || r.type))) || (s.config && s.config.prideName)));
                 if (!plans.length) return;
                 const list = $('spPlans');
                 plans.slice(0, 3).forEach((s) => {
                     const cfg = s.config || {};
                     const name = String(cfg.prideName || '').trim();
-                    const rows = Array.isArray(s.dataset) ? s.dataset.filter((r) => r && (r.title || r.type)).length : 0;
+                    const rows = Array.isArray(s.dataset) ? s.dataset.filter((r) => r && !r.isSection && (r.title || r.type)).length : 0;
                     const meta = [rows ? `${rows} session${rows === 1 ? '' : 's'}` : 'No sessions yet', fmtStart(cfg.startDate)].filter(Boolean).join(', ');
 
                     const li = document.createElement('li');
